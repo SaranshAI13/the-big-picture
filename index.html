@@ -263,15 +263,20 @@
           <span class="text-[10px] text-emerald-700 font-mono font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Local Memory</span>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs font-mono">
-          <button onclick="exportAllJSON()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition flex items-center justify-center gap-1.5 font-bold">
+          <button onclick="exportAllJSON()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition flex items-center justify-center gap-1.5 font-bold" title="Download backup of all episodes">
             <i class="fa-solid fa-download text-xs text-amber-600"></i>
             <span>Export JSON</span>
           </button>
-          <button onclick="resetCurrentEpisode()" class="py-2.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition flex items-center justify-center gap-1.5 font-bold">
-            <i class="fa-solid fa-rotate-left text-xs"></i>
-            <span>Reset EP</span>
-          </button>
+          <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition flex items-center justify-center gap-1.5 font-bold" title="Restore backup from a JSON file">
+            <i class="fa-solid fa-upload text-xs text-emerald-600"></i>
+            <span>Import JSON</span>
+            <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+          </label>
         </div>
+        <button onclick="resetCurrentEpisode()" class="w-full mt-2 py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition flex items-center justify-center gap-1.5 font-bold text-xs font-mono">
+          <i class="fa-solid fa-rotate-left text-xs"></i>
+          <span>Reset EP to Defaults</span>
+        </button>
       </div>
 
     </aside>
@@ -1196,6 +1201,30 @@ Wall Street ko lagta tha woh jab chahe Bharat ki economy ko hold pe daal sakte h
       a.href = URL.createObjectURL(blob);
       a.download = `TheBigPicture_Studio_Database_${Date.now()}.json`;
       a.click();
+    }
+
+    function importDataJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const data = JSON.parse(evt.target.result);
+          if (data && data.episodes) {
+            store = data;
+            saveStore();
+            renderSidebarEpisodes();
+            loadActiveEpisodeView();
+            alert("✨ Successfully restored all episodes and data from backup!");
+          } else {
+            alert("Invalid backup file: Missing episode database.");
+          }
+        } catch(err) {
+          alert("Error reading JSON file: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
     }
 
     // Boot on page load
