@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BIG PICTURE | Studio OS by Saransh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              gold: '#E5A93B',
+              goldLight: '#F3C068',
+              emerald: '#10B981',
+              dark: '#0B0F17',
+              darker: '#06080D',
+              card: '#111827',
+              border: '#1F2937',
+              accent: '#3B82F6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #06080D;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-input {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F8FAFC;
+    }
+    .glass-input:focus {
+      border-color: #E5A93B;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(229, 169, 59, 0.2);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3C068 0%, #E5A93B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+    .drop-zone.dragover {
+      border-color: #E5A93B !important;
+      background: rgba(229, 169, 59, 0.08) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="glass-panel sticky top-0 z-50 border-b border-gray-800/80 px-4 md:px-8 py-3.5 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center font-bold text-black font-mono shadow-lg shadow-amber-500/20">
+        TBP
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <span class="text-xs uppercase font-mono tracking-widest text-brand-gold font-semibold">Studio OS</span>
+          <span class="text-xs text-gray-400">|</span>
+          <span class="text-xs text-gray-300 font-medium">EP01 Active</span>
+        </div>
+        <h1 class="text-base md:text-lg font-extrabold tracking-tight text-white flex items-center space-x-2">
+          <span>THE BIG PICTURE</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-brand-gold/10 text-brand-gold border border-brand-gold/30">by Saransh</span>
+        </h1>
+      </div>
+    </div>
+
+    <!-- Actions & Profile Links -->
+    <div class="flex items-center space-x-3">
+      <div id="save-status" class="hidden md:flex items-center text-xs text-emerald-400 font-mono space-x-1.5 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">
+        <i class="fa-solid fa-circle-check text-[10px]"></i>
+        <span>Auto-saved to Browser</span>
+      </div>
+
+      <button onclick="saveAllData(true)" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-brand-gold text-black hover:bg-brand-goldLight transition-all flex items-center space-x-1.5 shadow-md shadow-brand-gold/20 font-mono">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>Save Changes</span>
+      </button>
+
+      <a href="https://github.com/SaranshAI13" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-mono rounded-lg bg-gray-800 text-gray-300 hover:text-white hover:bg-gray-700 transition flex items-center space-x-1.5 border border-gray-700">
+        <i class="fa-brands fa-github text-sm"></i>
+        <span class="hidden sm:inline">SaranshAI13</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Body: Two-Column Tree Layout -->
+  <div class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto p-3 md:p-6 gap-6">
+
+    <!-- Left Column: Tree Navigation (Root -> Branch -> Leaves) -->
+    <aside class="w-full md:w-80 flex-shrink-0 flex flex-col space-y-4">
+
+      <!-- Tree Hierarchy Card -->
+      <div class="glass-panel rounded-xl p-4 border border-gray-800">
+        <div class="flex items-center justify-between mb-3 border-b border-gray-800/80 pb-2">
+          <div class="flex items-center space-x-2 text-xs font-mono font-semibold text-gray-300 uppercase tracking-wider">
+            <i class="fa-solid fa-sitemap text-brand-gold"></i>
+            <span>Project Tree</span>
+          </div>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Single Episode</span>
+        </div>
+
+        <!-- Tree Nodes -->
+        <div class="font-mono text-xs space-y-2">
+          <!-- Root -->
+          <div class="flex items-center space-x-2 text-gray-400 font-semibold p-1.5 rounded hover:bg-gray-800/40">
+            <span class="text-brand-gold">●</span>
+            <span class="text-white">THE BIG PICTURE (Root)</span>
+          </div>
+
+          <!-- Branch -->
+          <div class="ml-3 pl-3 border-l-2 border-gray-800 space-y-1.5">
+            <div class="flex items-center space-x-2 bg-brand-gold/10 text-brand-gold px-2.5 py-2 rounded-lg border border-brand-gold/30 font-medium">
+              <i class="fa-solid fa-code-branch text-xs"></i>
+              <div class="truncate">
+                <span class="font-bold">EP01:</span>
+                <span class="text-white text-[11px] block truncate font-sans">The FII vs DII Civil War</span>
+              </div>
+            </div>
+
+            <!-- Leaves (Tabs) -->
+            <div class="ml-2 pl-3 border-l border-gray-800/70 space-y-1 pt-1 font-sans">
+              <button onclick="switchLeaf('dossier')" id="nav-dossier" class="leaf-nav-btn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium flex items-center space-x-2 text-brand-gold bg-brand-gold/10 border border-brand-gold/20">
+                <i class="fa-regular fa-newspaper text-xs"></i>
+                <span class="truncate">Leaf 1: News & Facts Dossier</span>
+              </button>
+
+              <button onclick="switchLeaf('script')" id="nav-script" class="leaf-nav-btn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium flex items-center space-x-2 text-gray-400 hover:text-white hover:bg-gray-800/50">
+                <i class="fa-solid fa-microphone-lines text-xs"></i>
+                <span class="truncate">Leaf 2: Master Audio Script</span>
+              </button>
+
+              <button onclick="switchLeaf('media')" id="nav-media" class="leaf-nav-btn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium flex items-center space-x-2 text-gray-400 hover:text-white hover:bg-gray-800/50">
+                <i class="fa-regular fa-images text-xs"></i>
+                <span class="truncate">Leaf 3: Photos & Visual Board</span>
+              </button>
+
+              <button onclick="switchLeaf('timeline')" id="nav-timeline" class="leaf-nav-btn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium flex items-center space-x-2 text-gray-400 hover:text-white hover:bg-gray-800/50">
+                <i class="fa-solid fa-film text-xs"></i>
+                <span class="truncate">Leaf 4: Scene Timeline</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Episode Meta Card (Editable) -->
+      <div class="glass-panel rounded-xl p-4 border border-gray-800 space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono font-semibold text-gray-300 border-b border-gray-800 pb-2">
+          <span><i class="fa-solid fa-sliders text-brand-gold mr-1.5"></i> Episode Settings</span>
+          <span class="text-[10px] text-gray-500 font-mono">Editable</span>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-mono text-gray-400 block mb-1">Episode Title</label>
+          <input type="text" id="ep-title" oninput="autoSave()" class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs text-white" value="The FII vs DII Civil War: How Indian SIPs Broke Wall Street">
+        </div>
+
+        <div>
+          <label class="text-[11px] font-mono text-gray-400 block mb-1">Target Duration (Seconds)</label>
+          <input type="text" id="ep-duration" oninput="autoSave()" class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" value="85 Seconds (Reel / Shorts)">
+        </div>
+
+        <div>
+          <label class="text-[11px] font-mono text-gray-400 block mb-1">Target Voiceover Persona</label>
+          <input type="text" id="ep-voice" oninput="autoSave()" class="w-full glass-input rounded-lg px-2.5 py-1.5 text-xs text-white" value="Deep Authoritative Hindi (Adam / Marcus Tone)">
+        </div>
+
+        <!-- Backup & Reset Tools -->
+        <div class="pt-2 border-t border-gray-800 flex items-center justify-between gap-2">
+          <button onclick="exportDataJSON()" class="flex-1 py-1.5 px-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded text-[11px] font-mono flex items-center justify-center space-x-1 border border-gray-700">
+            <i class="fa-solid fa-download text-[10px]"></i>
+            <span>Export JSON</span>
+          </button>
+          <button onclick="resetToDefaults()" class="py-1.5 px-2 bg-red-950/40 hover:bg-red-900/60 text-red-400 rounded text-[11px] font-mono flex items-center justify-center space-x-1 border border-red-800/40">
+            <i class="fa-solid fa-rotate-left text-[10px]"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reel Production Stopwatch Guide -->
+      <div class="glass-panel rounded-xl p-4 border border-amber-900/30 bg-amber-950/10">
+        <div class="text-xs font-mono font-bold text-brand-gold flex items-center space-x-1.5 mb-2">
+          <i class="fa-solid fa-bolt"></i>
+          <span>15-Minute Reel Workflow</span>
+        </div>
+        <ul class="text-[11px] text-gray-300 space-y-1.5">
+          <li class="flex items-center justify-between"><span class="text-gray-400">1. Script Copy:</span> <span class="font-mono text-emerald-400">30s</span></li>
+          <li class="flex items-center justify-between"><span class="text-gray-400">2. ElevenLabs TTS:</span> <span class="font-mono text-emerald-400">2m</span></li>
+          <li class="flex items-center justify-between"><span class="text-gray-400">3. Drop Photos & Charts:</span> <span class="font-mono text-emerald-400">8m</span></li>
+          <li class="flex items-center justify-between"><span class="text-gray-400">4. Auto Captions:</span> <span class="font-mono text-emerald-400">2m</span></li>
+          <li class="flex items-center justify-between border-t border-amber-800/30 pt-1 mt-1 font-semibold text-white"><span>Ready to Post:</span> <span class="font-mono text-brand-gold">~14 Mins</span></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- Right Column: Leaf Workstation Active Workspace -->
+    <main class="flex-1 min-w-0">
+
+      <!-- LEAF 1: NEWS & FACTS DOSSIER -->
+      <section id="leaf-dossier" class="leaf-content glass-panel rounded-xl p-5 md:p-6 border border-gray-800 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-800 gap-3">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-xs font-mono text-brand-gold font-semibold uppercase tracking-wider">Leaf 1 / 4</span>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">Editable</span>
+            </div>
+            <h2 class="text-xl font-bold text-white mt-1">Verified News & Quantitative Dossier</h2>
+            <p class="text-xs text-gray-400">Primary economic facts, official dates, and numbers you reference in the video.</p>
+          </div>
+          <button onclick="saveAllData(true)" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-gray-800 text-xs font-mono text-gray-200 hover:text-white hover:bg-gray-700 border border-gray-700 flex items-center space-x-1.5">
+            <i class="fa-solid fa-check text-emerald-400"></i>
+            <span>Update Dossier</span>
+          </button>
+        </div>
+
+        <!-- Key Metrics Grid (All Editable) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
+          <div class="p-3 rounded-lg bg-gray-900/80 border border-red-500/20">
+            <label class="text-[10px] text-red-400 block uppercase">FII Outflow (Oct 2024)</label>
+            <input type="text" id="stat-fii" oninput="autoSave()" class="w-full glass-input rounded mt-1 px-2 py-1 text-sm font-bold text-red-300 font-mono" value="₹1,14,445 Crore">
+            <span class="text-[10px] text-gray-500 mt-1 block">Biggest monthly dump in Indian history</span>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/80 border border-emerald-500/20">
+            <label class="text-[10px] text-emerald-400 block uppercase">DII + SIP Inflow (Oct 2024)</label>
+            <input type="text" id="stat-dii" oninput="autoSave()" class="w-full glass-input rounded mt-1 px-2 py-1 text-sm font-bold text-emerald-300 font-mono" value="₹1,07,251 Crore">
+            <span class="text-[10px] text-gray-500 mt-1 block">Monthly SIP hits record ₹25,322 Cr</span>
+          </div>
+          <div class="p-3 rounded-lg bg-gray-900/80 border border-blue-500/20">
+            <label class="text-[10px] text-blue-400 block uppercase">Total Demat Accounts (Nov 2026)</label>
+            <input type="text" id="stat-demat" oninput="autoSave()" class="w-full glass-input rounded mt-1 px-2 py-1 text-sm font-bold text-blue-300 font-mono" value="18.5+ Crore">
+            <span class="text-[10px] text-gray-500 mt-1 block">Up from 4 Crore in 2020</span>
+          </div>
+        </div>
+
+        <!-- Editable Detailed Notes Textarea -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-mono font-semibold text-gray-300">Detailed Research Notes & Narrative Context</label>
+            <span class="text-[10px] text-gray-500">Full markdown/text support</span>
+          </div>
+          <textarea id="dossier-notes" rows="11" oninput="autoSave()" class="w-full glass-input rounded-xl p-3.5 text-xs text-gray-200 leading-relaxed font-sans"></textarea>
+        </div>
+      </section>
+
+      <!-- LEAF 2: MASTER AUDIO SCRIPT -->
+      <section id="leaf-script" class="leaf-content hidden glass-panel rounded-xl p-5 md:p-6 border border-gray-800 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-800 gap-3">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-xs font-mono text-brand-gold font-semibold uppercase tracking-wider">Leaf 2 / 4</span>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20 font-mono">Voiceover Ready</span>
+            </div>
+            <h2 class="text-xl font-bold text-white mt-1">Master Audio Script (Hinglish / AI TTS)</h2>
+            <p class="text-xs text-gray-400">Directly feed this text into ElevenLabs or CapCut TTS for voiceover generation.</p>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button onclick="copyScriptText()" id="copy-btn" class="px-3.5 py-1.5 rounded-lg bg-brand-gold text-black font-semibold text-xs font-mono hover:bg-brand-goldLight transition flex items-center space-x-1.5 shadow">
+              <i class="fa-regular fa-copy"></i>
+              <span id="copy-btn-text">1-Click Copy Script</span>
+            </button>
+            <button onclick="downloadScriptTxt()" class="px-3 py-1.5 rounded-lg bg-gray-800 text-xs font-mono text-gray-200 hover:text-white hover:bg-gray-700 border border-gray-700 flex items-center space-x-1.5">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>.TXT</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Script Metrics Bar -->
+        <div class="flex flex-wrap items-center gap-4 text-xs font-mono p-3 bg-gray-900/60 rounded-lg border border-gray-800">
+          <div>
+            <span class="text-gray-400">Word Count:</span>
+            <span id="script-word-count" class="text-brand-gold font-bold ml-1">0</span> words
+          </div>
+          <div class="text-gray-600">|</div>
+          <div>
+            <span class="text-gray-400">Est. Duration:</span>
+            <span id="script-est-duration" class="text-emerald-400 font-bold ml-1">0s</span>
+          </div>
+          <div class="text-gray-600">|</div>
+          <div class="text-gray-400">
+            Speaking Rate: <span class="text-gray-300">140 words/min</span>
+          </div>
+        </div>
+
+        <!-- Editable Script Editor -->
+        <div>
+          <label class="text-xs font-mono font-semibold text-gray-300 block mb-1.5">Script Text (Type or Edit Freely)</label>
+          <textarea id="script-text" rows="16" oninput="handleScriptInput()" class="w-full glass-input rounded-xl p-4 text-sm text-gray-100 leading-relaxed font-sans"></textarea>
+        </div>
+      </section>
+
+      <!-- LEAF 3: PHOTOS & VISUAL MEDIA BOARD -->
+      <section id="leaf-media" class="leaf-content hidden glass-panel rounded-xl p-5 md:p-6 border border-gray-800 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-800 gap-3">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-xs font-mono text-brand-gold font-semibold uppercase tracking-wider">Leaf 3 / 4</span>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/20 font-mono">Photos & Graphics</span>
+            </div>
+            <h2 class="text-xl font-bold text-white mt-1">Visual Media & Photo Board</h2>
+            <p class="text-xs text-gray-400">Apni photos, charts, screenshots aur B-Roll images upload karo aur manage karo.</p>
+          </div>
+
+          <label class="cursor-pointer px-3.5 py-1.5 rounded-lg bg-brand-gold text-black font-semibold text-xs font-mono hover:bg-brand-goldLight transition flex items-center space-x-1.5 shadow self-start sm:self-auto">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Upload New Photo</span>
+            <input type="file" id="image-upload-input" accept="image/*" multiple onchange="handleImageUpload(event)" class="hidden">
+          </label>
+        </div>
+
+        <!-- Drag & Drop Upload Zone -->
+        <div id="drop-zone" class="drop-zone border-2 border-dashed border-gray-700 hover:border-brand-gold rounded-xl p-6 text-center transition-all bg-gray-900/40 cursor-pointer" onclick="document.getElementById('image-upload-input').click()">
+          <i class="fa-solid fa-images text-2xl text-gray-500 mb-2"></i>
+          <p class="text-xs font-semibold text-gray-300">Drag & Drop your photos, charts, or infographics here</p>
+          <p class="text-[11px] text-gray-500 mt-1">Support JPG, PNG, WEBP (Directly saved to browser storage for preview)</p>
+        </div>
+
+        <!-- Uploaded Images Gallery -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-mono font-semibold text-gray-300 uppercase tracking-wider">Episode Visual Assets (<span id="photo-count">0</span>)</h3>
+            <span class="text-[10px] text-gray-500 font-mono">Click any photo to delete or inspect</span>
+          </div>
+
+          <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Dynamic Image Cards injected by JS -->
+          </div>
+        </div>
+
+        <!-- Visual Cue Suggestions (Editable) -->
+        <div class="mt-4 p-4 rounded-xl bg-gray-900/60 border border-gray-800">
+          <label class="text-xs font-mono font-semibold text-brand-gold block mb-2">
+            <i class="fa-solid fa-lightbulb mr-1"></i> Recommended B-Roll / Chart Search Queries
+          </label>
+          <textarea id="media-cues" rows="4" oninput="autoSave()" class="w-full glass-input rounded-lg p-2.5 text-xs text-gray-300 font-mono"></textarea>
+        </div>
+      </section>
+
+      <!-- LEAF 4: SCENE-BY-SCENE TIMELINE SEQUENCE -->
+      <section id="leaf-timeline" class="leaf-content hidden glass-panel rounded-xl p-5 md:p-6 border border-gray-800 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-800 gap-3">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-xs font-mono text-brand-gold font-semibold uppercase tracking-wider">Leaf 4 / 4</span>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">Editing Blueprint</span>
+            </div>
+            <h2 class="text-xl font-bold text-white mt-1">Scene-by-Scene Timeline Sequence</h2>
+            <p class="text-xs text-gray-400">CapCut / Premiere mein reel edit karte waqt scene checklist.</p>
+          </div>
+
+          <button onclick="addNewScene()" class="px-3 py-1.5 rounded-lg bg-gray-800 text-xs font-mono text-gray-200 hover:text-white hover:bg-gray-700 border border-gray-700 flex items-center space-x-1.5 self-start sm:self-auto">
+            <i class="fa-solid fa-plus text-brand-gold"></i>
+            <span>Add New Scene</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Timeline Cards -->
+        <div id="scenes-container" class="space-y-3">
+          <!-- Injected via JavaScript -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="glass-panel border-t border-gray-800/80 px-4 md:px-8 py-4 text-center text-xs text-gray-500 font-mono flex flex-col sm:flex-row items-center justify-between gap-2 mt-auto">
+    <div>
+      <span>THE BIG PICTURE Studio</span> &bull; <span>Host: Saransh Nijhawan</span>
+    </div>
+    <div class="flex items-center space-x-4">
+      <a href="https://github.com/SaranshAI13" target="_blank" class="hover:text-brand-gold transition">github.com/SaranshAI13</a>
+      <span>&bull;</span>
+      <span class="text-emerald-400">Offline & GitHub Pages Ready</span>
+    </div>
+  </footer>
+
+  <!-- Application Logic & Local Storage Synchronization -->
+  <script>
+    // Initial Default Data (If nothing in LocalStorage)
+    const DEFAULT_DATA = {
+      title: "The FII vs DII Civil War: How Indian SIPs Broke Wall Street",
+      duration: "85 Seconds (Reel / Shorts)",
+      voice: "Deep Authoritative Hindi (Adam / Marcus Tone)",
+      statFii: "₹1,14,445 Crore",
+      statDii: "₹1,07,251 Crore",
+      statDemat: "18.5+ Crore",
+      dossierNotes: `### Core Economic Premise
+Historically (1997 Asian Financial Crisis, 2008 Lehman Crash, 2013 Taper Tantrum), whenever Foreign Institutional Investors (FIIs) decided to dump Indian equities, Dalal Street faced a catastrophic bloodbath and rupee depreciation of 15-25%.
+
+### What Changed in October-November 2024 / 2026?
+- **October 2024:** FIIs sold a record-shattering ₹1,14,445 Crore ($13.6 Billion) in a single month to chase the China stimulus package.
+- **The Cushion:** In any previous decade, this would have triggered a 20-30% market crash. Instead, Nifty barely corrected 6-7%.
+- **Why?** Domestic Institutional Investors (DIIs), supercharged by retail mutual fund SIPs (Systematic Investment Plans) recording ₹25,322+ Crore monthly, absorbed ₹1,07,251 Crore of that dump head-on.
+- **The Geopolitical Shift:** Indian retail investors turned from passive victims into sovereign liquidity underwriters, effectively breaking Wall Street's monopoly on Indian equity valuations.`,
+      scriptText: `[00:00 - 00:08 | Hook]
+Wall Street ke top bankers ne October mein India se ek lakh chaudah hazaar crore rupaye nikaal liye. Itna bada dump 2008 ke Lehman Brothers crash mein bhi nahi hua tha!
+
+[00:08 - 00:25 | The Trap]
+Hisaab se Indian stock market ko kam se kam 20 se 25 percent crash ho jaana chahiye tha, aur rupee freefall mein girna chahiye tha. Kyunki pichle tees saalon se yahi ho raha tha—FIIs ne button dabaya, aur Dalal Street ghutno par aa gayi.
+
+[00:25 - 00:50 | The Retail Fortress]
+Lekin is baar ek aisi cheez hui jisne New York aur Hong Kong ke fund managers ko shock kar diya. Nifty crash hona toh door, siraf chhe percent hila. Kyun? Kyunki jis waqt foreign funds bech rahe the, theek usi waqt Bharat ke aam logon ne apni monthly SIPs ke zariye ek lakh saat hazaar crore rupaye market mein daal diye!
+
+[00:50 - 01:12 | The Shift]
+2020 mein India mein sirf chaar crore demat accounts the—aaj atharah crore se zyada log market mein hain. Monthly SIP pachchis hazaar crore cross kar chuki hai.
+
+[01:12 - 01:25 | The Big Picture Conclusion]
+Wall Street ko lagta tha woh jab chahe Bharat ki economy ko hold pe daal sakte hain. Unhe nahi pata tha ki Tier-2 aur Tier-3 shehron ke middle class ne milkar duniya ka sabse bada financial fortress khada kar diya hai. This is The Big Picture, follow karo for raw market truths.`,
+      mediaCues: `1. TradingView Nifty 50 October-November 2024 candle chart overlay
+2. Foreign Institutional Investors (FII) vs Domestic Institutional Investors (DII) monthly bar chart
+3. B-Roll of Wall Street New York charging bull in rain
+4. B-Roll of Mumbai BSE Phiroze Jeejeebhoy Towers with Indian Tricolor
+5. Split screen showing SIP monthly growth curve (₹3,000 Cr in 2016 to ₹25,000+ Cr in 2024/2026)`,
+      scenes: [
+        {
+          id: 1,
+          time: "00:00 - 00:10",
+          title: "The Wall Street Dump Shock",
+          visual: "Red flashing ticker showing -₹1,14,445 Crore with Wall Street New York Bull b-roll in dark stormy mood.",
+          audioCue: "Wall Street ke top bankers ne October mein..."
+        },
+        {
+          id: 2,
+          time: "00:10 - 00:30",
+          title: "The Historical 2008 Crash Comparison",
+          visual: "Old archival newspaper clips of 2008 Lehman collapse & 1997 Asian crisis. Red downward arrows.",
+          audioCue: "Hisaab se market ko 20-25% crash hona chahiye tha..."
+        },
+        {
+          id: 3,
+          time: "00:30 - 00:55",
+          title: "The Domestic SIP Shield Absorption",
+          visual: "Green energetic surge bar chart showing DII inflow of ₹1,07,251 Cr counterbalancing the red dump.",
+          audioCue: "Lekin is baar ek aisi cheez hui jisne New York ke fund managers ko shock kar diya..."
+        },
+        {
+          id: 4,
+          time: "00:55 - 01:15",
+          title: "Demographics Revolution (4 Cr to 18 Cr Demat)",
+          visual: "Animated line graph: 4 Crore (2020) shooting vertically to 18+ Crore with Indian map highlights.",
+          audioCue: "2020 mein sirf chaar crore accounts the..."
+        },
+        {
+          id: 5,
+          time: "01:15 - 01:25",
+          title: "The Big Picture Outro",
+          visual: "Cinematic gold logo of THE BIG PICTURE with follow prompt and sound hit.",
+          audioCue: "This is The Big Picture, follow karo."
+        }
+      ],
+      photos: [
+        {
+          id: "photo_sample_1",
+          name: "FII vs DII Net Outflow Comparison Chart",
+          caption: "October 2024: FII -₹1.14L Cr vs DII +₹1.07L Cr",
+          dataUrl: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "photo_sample_2",
+          name: "Dalal Street BSE Building Mumbai",
+          caption: "BSE Phiroze Jeejeebhoy Towers trading center",
+          dataUrl: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=600&q=80"
+        }
+      ]
+    };
+
+    // Global state
+    let state = {};
+
+    function initApp() {
+      const saved = localStorage.getItem('tbp_studio_ep01_data');
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+        } catch (e) {
+          console.error("Failed to parse saved state, falling back to defaults", e);
+          state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+      } else {
+        state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      // Populate UI
+      document.getElementById('ep-title').value = state.title || '';
+      document.getElementById('ep-duration').value = state.duration || '';
+      document.getElementById('ep-voice').value = state.voice || '';
+
+      document.getElementById('stat-fii').value = state.statFii || '';
+      document.getElementById('stat-dii').value = state.statDii || '';
+      document.getElementById('stat-demat').value = state.statDemat || '';
+
+      document.getElementById('dossier-notes').value = state.dossierNotes || '';
+      document.getElementById('script-text').value = state.scriptText || '';
+      document.getElementById('media-cues').value = state.mediaCues || '';
+
+      updateScriptStats();
+      renderPhotos();
+      renderScenes();
+      setupDragAndDrop();
+    }
+
+    function switchLeaf(leafName) {
+      // Hide all leaves
+      document.querySelectorAll('.leaf-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.leaf-nav-btn').forEach(btn => {
+        btn.classList.remove('text-brand-gold', 'bg-brand-gold/10', 'border', 'border-brand-gold/20');
+        btn.classList.add('text-gray-400');
+      });
+
+      // Show selected
+      const target = document.getElementById(`leaf-${leafName}`);
+      if (target) target.classList.remove('hidden');
+
+      const navBtn = document.getElementById(`nav-${leafName}`);
+      if (navBtn) {
+        navBtn.classList.add('text-brand-gold', 'bg-brand-gold/10', 'border', 'border-brand-gold/20');
+        navBtn.classList.remove('text-gray-400');
+      }
+    }
+
+    function autoSave() {
+      state.title = document.getElementById('ep-title').value;
+      state.duration = document.getElementById('ep-duration').value;
+      state.voice = document.getElementById('ep-voice').value;
+
+      state.statFii = document.getElementById('stat-fii').value;
+      state.statDii = document.getElementById('stat-dii').value;
+      state.statDemat = document.getElementById('stat-demat').value;
+
+      state.dossierNotes = document.getElementById('dossier-notes').value;
+      state.scriptText = document.getElementById('script-text').value;
+      state.mediaCues = document.getElementById('media-cues').value;
+
+      localStorage.setItem('tbp_studio_ep01_data', JSON.stringify(state));
+
+      // Visual indicator
+      const indicator = document.getElementById('save-status');
+      if (indicator) {
+        indicator.innerHTML = '<i class="fa-solid fa-circle-check text-[10px]"></i><span>Saved to Browser</span>';
+        indicator.classList.remove('opacity-50');
+      }
+    }
+
+    function saveAllData(showAlert = false) {
+      autoSave();
+      if (showAlert) {
+        alert("✨ All changes for EP01 saved successfully into browser memory!");
+      }
+    }
+
+    // Leaf 2: Script Handling
+    function handleScriptInput() {
+      autoSave();
+      updateScriptStats();
+    }
+
+    function updateScriptStats() {
+      const text = document.getElementById('script-text').value || '';
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('script-word-count').innerText = words;
+
+      // Avg speaking rate in reels: ~140 words per minute (~2.33 words/sec)
+      const estSeconds = Math.round((words / 140) * 60);
+      document.getElementById('script-est-duration').innerText = `${estSeconds}s`;
+    }
+
+    function copyScriptText() {
+      const text = document.getElementById('script-text').value;
+      navigator.clipboard.writeText(text).then(() => {
+        const btnText = document.getElementById('copy-btn-text');
+        const original = btnText.innerText;
+        btnText.innerText = "Copied to Clipboard!";
+        setTimeout(() => {
+          btnText.innerText = original;
+        }, 2000);
+      });
+    }
+
+    function downloadScriptTxt() {
+      const text = document.getElementById('script-text').value;
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = "EP01_FII_vs_DII_Master_Script.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Leaf 3: Photo Upload and Gallery
+    function handleImageUpload(e) {
+      const files = e.target.files;
+      if (!files || files.length === 0) return;
+
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          if (!state.photos) state.photos = [];
+          state.photos.push({
+            id: 'photo_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+            name: file.name,
+            caption: file.name.replace(/\.[^/.]+$/, ""),
+            dataUrl: event.target.result
+          });
+          autoSave();
+          renderPhotos();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function setupDragAndDrop() {
+      const dropZone = document.getElementById('drop-zone');
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('dragover');
+        }, false);
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('dragover');
+        }, false);
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        handleImageUpload({ target: { files: files } });
+      }, false);
+    }
+
+    function renderPhotos() {
+      const container = document.getElementById('photos-grid');
+      const countEl = document.getElementById('photo-count');
+      if (!container) return;
+
+      const photos = state.photos || [];
+      countEl.innerText = photos.length;
+
+      if (photos.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-8 text-center text-xs text-gray-500 font-mono">
+            No photos uploaded yet. Drag & drop or click "Upload New Photo" above.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = photos.map((item, index) => `
+        <div class="glass-panel rounded-xl overflow-hidden border border-gray-800 hover:border-brand-gold/50 transition-all flex flex-col group">
+          <div class="h-44 bg-gray-950 overflow-hidden relative">
+            <img src="${item.dataUrl}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <button onclick="deletePhoto(${index})" class="absolute top-2 right-2 w-7 h-7 bg-red-600/80 hover:bg-red-600 text-white rounded-full flex items-center justify-center text-xs shadow transition">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between">
+            <input type="text" value="${item.caption || item.name}" oninput="updatePhotoCaption(${index}, this.value)" class="glass-input rounded px-2 py-1 text-xs text-white w-full font-medium" placeholder="Add image description...">
+            <span class="text-[10px] text-gray-500 font-mono mt-2 truncate block">${item.name}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updatePhotoCaption(index, val) {
+      if (state.photos && state.photos[index]) {
+        state.photos[index].caption = val;
+        autoSave();
+      }
+    }
+
+    function deletePhoto(index) {
+      if (confirm("Remove this photo from EP01?")) {
+        state.photos.splice(index, 1);
+        autoSave();
+        renderPhotos();
+      }
+    }
+
+    // Leaf 4: Scenes Handling
+    function renderScenes() {
+      const container = document.getElementById('scenes-container');
+      if (!container) return;
+
+      const scenes = state.scenes || [];
+      container.innerHTML = scenes.map((s, index) => `
+        <div class="glass-panel p-4 rounded-xl border border-gray-800 hover:border-gray-700 transition space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="text-xs font-mono font-bold text-brand-gold">Scene #${index + 1}</span>
+              <input type="text" value="${s.time}" oninput="updateScene(${index}, 'time', this.value)" class="glass-input rounded px-2 py-0.5 text-xs text-emerald-400 font-mono w-32" placeholder="00:00 - 00:10">
+            </div>
+            <button onclick="deleteScene(${index})" class="text-xs text-red-400 hover:text-red-300 font-mono">
+              <i class="fa-solid fa-xmark"></i> Remove
+            </button>
+          </div>
+          <div>
+            <input type="text" value="${s.title}" oninput="updateScene(${index}, 'title', this.value)" class="glass-input rounded px-2.5 py-1 text-xs font-bold text-white w-full" placeholder="Scene Title">
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
+            <div>
+              <label class="text-[10px] text-gray-400 font-mono block mb-1">Visual / Camera / Graphics Cue:</label>
+              <textarea rows="2" oninput="updateScene(${index}, 'visual', this.value)" class="glass-input rounded p-2 text-xs text-gray-200 w-full font-sans">${s.visual}</textarea>
+            </div>
+            <div>
+              <label class="text-[10px] text-gray-400 font-mono block mb-1">Audio / Dialogue Cue:</label>
+              <textarea rows="2" oninput="updateScene(${index}, 'audioCue', this.value)" class="glass-input rounded p-2 text-xs text-gray-200 w-full font-sans">${s.audioCue}</textarea>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addNewScene() {
+      if (!state.scenes) state.scenes = [];
+      state.scenes.push({
+        id: Date.now(),
+        time: "00:00 - 00:15",
+        title: "New Scene",
+        visual: "Describe screen graphics or chart...",
+        audioCue: "Voiceover script segment..."
+      });
+      autoSave();
+      renderScenes();
+    }
+
+    function updateScene(index, field, val) {
+      if (state.scenes && state.scenes[index]) {
+        state.scenes[index][field] = val;
+        autoSave();
+      }
+    }
+
+    function deleteScene(index) {
+      if (confirm("Delete this scene?")) {
+        state.scenes.splice(index, 1);
+        autoSave();
+        renderScenes();
+      }
+    }
+
+    // Export and Reset
+    function exportDataJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "TBP_EP01_Studio_Data.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function resetToDefaults() {
+      if (confirm("Reset EP01 back to initial defaults? Any unsaved custom text/photos will be restored to default.")) {
+        localStorage.removeItem('tbp_studio_ep01_data');
+        initApp();
+        alert("Restored to initial EP01 data.");
+      }
+    }
+
+    // Initialize on window load
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
