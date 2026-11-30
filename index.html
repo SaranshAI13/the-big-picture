@@ -414,7 +414,7 @@
             <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
               <button onclick="loadGenZScript()" class="chunky-btn px-4 py-3 bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-mono font-bold flex items-center gap-1.5 border border-amber-300">
                 <i class="fa-solid fa-bolt text-amber-600"></i>
-                <span>Load Gen-Z Script (115s)</span>
+                <span>Load Master Script (105s)</span>
               </button>
               <button onclick="copyScript()" id="btn-copy-script" class="chunky-btn px-5 py-3 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-md shadow-amber-500/20">
                 <i class="fa-regular fa-copy text-base"></i>
@@ -654,28 +654,22 @@
 - Hang Seng crashed 17% (23,240 -> 19,400), trapping foreign capital.
 - Short Squeeze: 80% FII index short positions trapped at 74k floor.
 - Short covering + Retail SIPs triggered explosive V-shape surge from 74,000 to 84,000+.`,
-          scriptText: `[00:00 - 00:25 | Phase 0: The Historic Flex & Rule]
-Pichle 30 saal se Dalal Street ka ek hi unwritten rule tha—Wall Street ke gore fund managers chhinkte the, aur Indian market ko pneumonia ho jaata tha. 
+          scriptText: `[00:00 - 00:08 | The Hook]
+Humaari economy ek aise financial disaster ke aage khadi thi—jo 2008 ke crash ya 1998 ke sanctions se bhi das guna zyada bhayanak hota!
 
-2008 ke crash mein unhone sirf 47,000 crore beche, Sensex 60% dharashayi! 2020 COVID mein 62,000 crore nikale, market 38% straight down! Rule simple tha: FIIs sell button dabayenge, aur Indian retail investors ka portfolio zero ho jayega. But this time... the script completely flipped!
+[00:08 - 00:25 | The Precedent]
+30 saal se Dalal Street ka niyam clear tha: Wall Street sell karega, aur India royega. 1998 mein Pokhran sanctions se Sensex 36% gira, aur 2008 mein sirf 47,000 crore nikaal kar market 64% crash kar diya! Unka dabdaba isliye tha kyunki market ke 50% shares aur 70% daily trading par foreign funds ka hi kabza tha.
 
-[00:25 - 00:55 | Phase 1: The Peak & The FII Tantrum]
-Sensex apne all-time high 86,000 par chill kar raha tha. Tabhi New York aur London ke big bosses ko mirchi lag gayi. 
+[00:25 - 00:50 | The Attack]
+December 2025 mein Sensex 86,159 ke all-time high par tha. Lekin India ke badhte taxes aur SEBI ke offshore shell disclosure rules se foreign institutions bhadak gaye. China ke stimulus ka bahaana lekar unhone record 1.6 lakh crore ka dump mar diya! Unka calculation simple tha: Sensex ko seedha 50,000 par crash karke Bharat ki growth par permanent break lagana.
 
-Pehle toh Indian government ne Budget mein capital gains tax badha diya. Upar se SEBI ne unke mysterious offshore shell accounts par disclosure ke rules tight kar diye. FIIs ne gusse mein aakar history ka sabse ganda revenge dump mara—sirf ek mahine mein ek lakh chaudah hazaar crore rupaye nikaal liye! Unka plan tha: India ko crash karo aur China bhaago!
+[00:50 - 01:15 | The Retail Shield]
+Lekin is baar market 50,000 girne ke bajaye 71,000 par ruk gaya! Foreign funds Bharat ki SIP revolution ko bhool gaye the. 2020 se 2026 ke dauran Demat accounts 4 crore se 18.5 crore cross kar gaye, aur middle class har mahine 25,000 crore SIPs mein daal raha tha! Domestic mutual funds ne unka saara maal discount par absorb kar liya.
 
-[00:55 - 01:25 | Phase 2: The Reverse UNO Card & Retail Fortress]
-Hisaab se market ko bloodbath mein 50,000 par crash ho jaana chahiye tha. Sab ro rahe the ki market khatam! Lekin wahan hua itihaas ka sabse bada Reverse UNO Card moment. 
+[01:15 - 01:35 | The 84,000 Rocket & Conclusion]
+Aur yahan FIIs trap ho gaye! China ka stimulus flop hua, Hang Seng 17% gira, aur FIIs ki shorts phans gayi. Shorts cover karne ki desperate buying aur 25,000 crore ki monthly SIPs ne Sensex ko 71,000 se seedha 84,000 paar phek diya!
 
-FIIs bhool gaye the ki 2020 ke chaar crore Demat accounts aaj 18.5 crore cross kar chuke the! Tier-2 aur Tier-3 shehron ke aam middle class ki har mahine 25,000 crore rupaye ki automated SIPs chal rahi thi. Jis waqt Wall Street dump kar raha tha, aam Indian investors unke har ek share ko discount par dakaar rahe the. Market toota hi nahi, bas ek chhota sa slow bleed ban kar reh gaya!
-
-[01:25 - 01:55 | Phase 3: The China Trap & 84,000 Rocket]
-Aur fir aaya Wall Street ka epic self-goal! China ka stimulus flop ho gaya, unka market 17% crash kiya, aur FIIs wahan trap ho gaye. 
-
-Upar se unhone Indian market mein jo heavy short bets lagayi thi, unke saare stop-loss udd gaye. FIIs ko apni jaan bachane ke liye double price par shares buy back karne pade! Result? Sensex 74,000 ke floor se seedha 84,000 par vertical rocket ban gaya!
-
-[01:55 - 02:05 | Outro: The Mic Drop]
-Moral of the story: Dalal Street par ab New York ka remote control nahi chalta. This is the financial fortress of Indian retail. This is The Big Picture, follow karo for raw market truths.`,
+Dalal Street par ab New York ka remote control nahi chalta. This is The Big Picture.`,
           mediaCues: `1. Historical crash overlays: 2008 (-60%), 2020 (-38%) red candles
 2. Sensex 86,159 peak TradingView chart dropping to 74,000 floor
 3. Nirmala Sitharaman budget tax graphics + SEBI offshore disclosure icons
@@ -946,7 +940,7 @@ Moral of the story: Dalal Street par ab New York ka remote control nahi chalta. 
       ep.scriptText = genZText;
       saveStore();
       calculateScriptMetrics();
-      alert("⚡ Loaded the high-octane 115s Gen-Z script into the editor! You can now edit any dates, text, or lines.");
+      alert("⚡ Loaded the tight 105s Master Hinglish script into the editor! Ready for voice recording or TTS.");
     }
 
     function copyScript() {
