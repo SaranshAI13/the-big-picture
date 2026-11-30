@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BIG PICTURE | EP01 Live 9:16 Reel Player</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top center, #111827 0%, #030712 100%);
+      color: #F8FAFC;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Phone Mockup Glow */
+    .phone-container {
+      box-shadow: 0 0 60px rgba(245, 158, 11, 0.15), 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+      border: 8px solid #1F2937;
+      border-radius: 44px;
+      overflow: hidden;
+      width: 380px;
+      height: 720px;
+      position: relative;
+      background: #000;
+    }
+
+    /* Ken Burns Animation */
+    @keyframes kenburns {
+      0% { transform: scale(1.0) translate(0, 0); }
+      50% { transform: scale(1.08) translate(-1%, -1%); }
+      100% { transform: scale(1.15) translate(1%, 1%); }
+    }
+    .animate-kenburns {
+      animation: kenburns 25s ease-in-out infinite alternate;
+    }
+
+    /* Bouncing Caption Highlight */
+    .caption-word {
+      transition: all 0.15s ease;
+      display: inline-block;
+      margin: 0 3px;
+    }
+    .caption-active {
+      color: #FDE047;
+      transform: scale(1.18);
+      font-weight: 900;
+      text-shadow: 0 0 16px rgba(253, 224, 71, 0.8);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+  <!-- Top Brand Banner -->
+  <header class="text-center mb-6">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold tracking-wider mb-2">
+      <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+      <span>THE BIG PICTURE &bull; LIVE REEL ENGINE</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">EP01: How Indian SIPs Broke Wall Street</h1>
+    <p class="text-xs text-slate-400 mt-1">Real-time 9:16 Video, Voiceover Narration, Kinetic Subtitles & Animated Charts</p>
+  </header>
+
+  <!-- Main Mobile Reel Mockup -->
+  <div class="phone-container relative flex flex-col justify-between">
+    
+    <!-- Top Notch & Story Progress Bars -->
+    <div class="absolute top-0 left-0 w-full z-30 p-3 pt-4 bg-gradient-to-b from-black/80 to-transparent">
+      <!-- 5 Phase Progress Segments -->
+      <div class="grid grid-cols-5 gap-1.5 mb-2">
+        <div class="h-1 bg-white/20 rounded-full overflow-hidden"><div id="seg-0" class="h-full bg-amber-400 w-0 transition-all duration-100"></div></div>
+        <div class="h-1 bg-white/20 rounded-full overflow-hidden"><div id="seg-1" class="h-full bg-amber-400 w-0 transition-all duration-100"></div></div>
+        <div class="h-1 bg-white/20 rounded-full overflow-hidden"><div id="seg-2" class="h-full bg-amber-400 w-0 transition-all duration-100"></div></div>
+        <div class="h-1 bg-white/20 rounded-full overflow-hidden"><div id="seg-3" class="h-full bg-amber-400 w-0 transition-all duration-100"></div></div>
+        <div class="h-1 bg-white/20 rounded-full overflow-hidden"><div id="seg-4" class="h-full bg-amber-400 w-0 transition-all duration-100"></div></div>
+      </div>
+      <!-- Reel Header Info -->
+      <div class="flex items-center justify-between text-xs text-white">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 flex items-center justify-center text-[10px] font-black text-slate-950">TBP</div>
+          <span class="font-bold text-xs">thebigpicture.tv</span>
+          <span class="text-[10px] text-slate-400 font-mono" id="reel-time">00:00 / 01:55</span>
+        </div>
+        <div class="flex items-center gap-3 text-sm">
+          <button onclick="toggleAudio()" id="btn-audio" class="text-slate-300 hover:text-white transition">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Visual Stage (Images / Charts) -->
+    <div class="absolute inset-0 z-10 w-full h-full overflow-hidden bg-slate-950">
+      
+      <!-- Scene 0: 3D Bull vs Shield (0 - 8s) -->
+      <div id="slide-0" class="scene-slide absolute inset-0 transition-opacity duration-700 opacity-100 flex items-center justify-center">
+        <img src="./assets/asset_00_cover_wallstreet_vs_shield.jpg" class="w-full h-full object-cover animate-kenburns" alt="Wall Street Bull vs Indian Shield">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60"></div>
+        <div class="absolute top-20 left-4 right-4">
+          <span class="px-2.5 py-1 bg-red-600/90 text-white font-mono text-[10px] font-bold uppercase rounded tracking-wider">Historical Danger</span>
+          <h2 class="text-2xl font-black text-white mt-2 leading-tight drop-shadow-md">THE 10X FINANCIAL THREAT</h2>
+        </div>
+      </div>
+
+      <!-- Scene 1: Crash Comparison (8s - 30s) -->
+      <div id="slide-1" class="scene-slide absolute inset-0 transition-opacity duration-700 opacity-0 flex flex-col justify-center items-center p-3">
+        <img src="./assets/asset_01_crash_comparison.png" class="w-full h-auto max-h-[85%] object-contain rounded-2xl border border-slate-800 shadow-2xl" alt="Crash Comparison Chart">
+        <div class="absolute top-20 left-4 right-4">
+          <span class="px-2.5 py-1 bg-amber-500/90 text-slate-950 font-mono text-[10px] font-black uppercase rounded tracking-wider">The 30-Year Trap</span>
+          <p class="text-xs text-slate-300 mt-1 font-semibold">1998 (-36%) &bull; 2008 (-64%) &bull; 2026 (-17.2%)</p>
+        </div>
+      </div>
+
+      <!-- Scene 2: The Attack & Mauritius Rule (30s - 55s) -->
+      <div id="slide-2" class="scene-slide absolute inset-0 transition-opacity duration-700 opacity-0 flex flex-col justify-center items-center p-4">
+        <div class="w-full bg-slate-900/90 border border-slate-700 p-5 rounded-2xl backdrop-blur-md space-y-4 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <span class="text-xs font-mono font-bold text-amber-400">ATH: 86,159.02</span>
+            <span class="text-[10px] font-mono text-red-400">FII DUMP TRIGGER</span>
+          </div>
+          <div class="space-y-2">
+            <div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-between">
+              <span class="text-xs text-red-300 font-bold">Record FII Dump</span>
+              <span class="text-sm font-black text-red-400 font-mono">₹1,60,000+ Cr</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between">
+              <span class="text-xs text-slate-300 font-bold">SEBI UBO Rule</span>
+              <span class="text-xs font-mono text-amber-400">Mauritius Shell Crackdown</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between">
+              <span class="text-xs text-slate-300 font-bold">China Bazooka Stimulus</span>
+              <span class="text-xs font-mono text-yellow-400">The Foreign Capital Trap</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center font-mono">Target: Crash Sensex to 50,000 (-45%)</p>
+        </div>
+      </div>
+
+      <!-- Scene 3: Demat & SIP Fortress (55s - 85s) -->
+      <div id="slide-3" class="scene-slide absolute inset-0 transition-opacity duration-700 opacity-0 flex flex-col justify-center items-center p-3">
+        <img src="./assets/asset_03_demat_sip_surge.png" class="w-full h-auto max-h-[85%] object-contain rounded-2xl border border-slate-800 shadow-2xl" alt="Demat and SIP Surge">
+        <div class="absolute top-20 left-4 right-4">
+          <span class="px-2.5 py-1 bg-emerald-500/90 text-slate-950 font-mono text-[10px] font-black uppercase rounded tracking-wider">The Retail Shield</span>
+          <p class="text-xs text-slate-300 mt-1 font-semibold">18.5 Crore Accounts &bull; ₹25,322 Cr/Month Flow</p>
+        </div>
+      </div>
+
+      <!-- Scene 4: 84,000 Rocket (85s - 115s) -->
+      <div id="slide-4" class="scene-slide absolute inset-0 transition-opacity duration-700 opacity-0 flex flex-col justify-center items-center p-3">
+        <img src="./assets/asset_02_sensex_rocket.png" class="w-full h-auto max-h-[85%] object-contain rounded-2xl border border-slate-800 shadow-2xl" alt="Sensex V Shape Rocket">
+        <div class="absolute top-20 left-4 right-4">
+          <span class="px-2.5 py-1 bg-gradient-to-r from-emerald-500 to-green-400 text-slate-950 font-mono text-[10px] font-black uppercase rounded tracking-wider">Short Squeeze Surge</span>
+          <p class="text-xs text-slate-200 mt-1 font-bold">71,292 Floor ➔ 84,328+ Vertical Rocket</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live Kinetic Subtitles Box (Bouncing text in sync with speech) -->
+    <div class="absolute bottom-16 left-0 w-full px-5 z-30 pointer-events-none">
+      <div class="bg-black/85 backdrop-blur-md rounded-2xl p-4 border border-white/10 shadow-2xl text-center">
+        <p id="caption-box" class="text-sm sm:text-base font-extrabold text-white leading-relaxed">
+          <!-- Dynamically highlighted words -->
+          Click "PLAY REEL" to start playback!
+        </p>
+      </div>
+    </div>
+
+    <!-- Reel Bottom Floating Controls -->
+    <div class="absolute bottom-3 left-0 w-full px-4 z-40 flex items-center justify-between">
+      <button onclick="togglePlay()" id="btn-play-pause" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 text-xs font-black rounded-full flex items-center gap-1.5 shadow-lg shadow-amber-500/30">
+        <i class="fa-solid fa-play" id="icon-play"></i>
+        <span id="btn-play-text">PLAY REEL</span>
+      </button>
+
+      <button onclick="restartReel()" class="w-8 h-8 rounded-full bg-slate-800/90 text-slate-300 hover:text-white flex items-center justify-center text-xs">
+        <i class="fa-solid fa-rotate-left"></i>
+      </button>
+
+      <div class="flex items-center gap-1 text-[11px] font-mono text-amber-400 font-bold bg-slate-900/80 px-2 py-1 rounded-md border border-slate-800">
+        <span id="phase-label">Phase 0</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- External Action Bar -->
+  <div class="mt-6 flex items-center gap-4 flex-wrap justify-center">
+    <a href="./assets/asset_00_cover_wallstreet_vs_shield.jpg" download class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-slate-200 border border-slate-700 flex items-center gap-2">
+      <i class="fa-solid fa-download text-amber-400"></i>
+      <span>Download All Assets (.ZIP/PNG)</span>
+    </a>
+    <a href="../../index.html" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black flex items-center gap-2 shadow-md shadow-amber-500/20">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Back to Studio Dashboard</span>
+    </a>
+  </div>
+
+
+  <!-- Script Player & Speech Engine -->
+  <script>
+    const SCRIPT_SEGMENTS = [
+      {
+        id: 0,
+        startSec: 0,
+        endSec: 8,
+        label: "Hook",
+        slideIndex: 0,
+        text: "Humaari economy ke saath pichle mahino mein kuch aisa ho sakta tha... jo 2008 ke crash ya 1998 ke sanctions se bhi 10 guna zyada bhayanak hota!"
+      },
+      {
+        id: 1,
+        startSec: 8,
+        endSec: 30,
+        label: "The Trap",
+        slideIndex: 1,
+        text: "1998 mein jab Bharat ne Pokhran test kiya, America aur West ne sanctions thop kar Sensex ko 36% crash kar diya. 2008 mein unke khud ke bank doobe, lekin unhone India se paisa nikaal kar Sensex ko 64% dharashayi kar diya! Yeh weapon isliye chalta tha kyunki Indian market ke 50% tradable shares aur 70% volume par FIIs ka kabza tha. Rule simple tha—India tarakki kare, foreign capital kheench kar inki economy ko ghutno par le aao."
+      },
+      {
+        id: 2,
+        startSec: 30,
+        endSec: 55,
+        label: "The Attack",
+        slideIndex: 2,
+        text: "December 2025 mein Sensex 86,159 ke all-time high par tha aur India 7% growth ke saath world ki fastest growing economy. Pehle Bharat ne capital gains tax badhaya, phir SEBI ne UBO mandate laakar Mauritius aur Cayman Islands ke shell funds par transparency strict kar di. Isi dauran China ne 'Bazooka Stimulus' announce kiya. China rally aur Indian market ko short karne ke irade se foreign institutions ne 1.6 lakh crore ka record dump mara!"
+      },
+      {
+        id: 3,
+        startSec: 55,
+        endSec: 85,
+        label: "The Shield",
+        slideIndex: 3,
+        text: "2008 ki tarah is baar bhi market ko 40 se 50% crash hokar 50,000 par tootna chahiye tha. Lekin fall sirf 17% par ruk gaya aur Sensex 71,292 ke floor par sambhal gaya! Kyunki FIIs Bharat ka SIP revolution bhool gaye the. 2020 ke 4 crore Demat accounts 18.5 crore cross kar chuke the, aur monthly SIP 25,322 crore rupaye ke all-time high par pahunch chuki thi! Karnal, Indore aur Surat ke middle class ne Domestic Funds ko itna cash diya ki unhone foreign funds ki saari equity holdings discount par absorb kar li."
+      },
+      {
+        id: 4,
+        startSec: 85,
+        endSec: 115,
+        label: "84k Rocket",
+        slideIndex: 4,
+        text: "Aur yahan FIIs ka sabse bada self-goal ho gaya! China ka stimulus flop hua, Hang Seng 17% toota aur foreign funds trap ho gaye. Upar se Indian market par unke derivatives stop-loss trigger ho gaye. Panic short-covering aur retail ki 25,000 crore SIPs ne Sensex ko 71,292 se seedha 84,000 paar ka vertical rocket bana diya! Conclusion saaf hai: Dalal Street par ab New York ka remote control nahi chalta. Wall Street ki 30 saal puraani monopoly khatam. This is The Big Picture."
+      }
+    ];
+
+    const TOTAL_DURATION = 115; // 1 min 55 sec
+    let currentTime = 0;
+    let isPlaying = false;
+    let timerInterval = null;
+    let speechSynth = window.speechSynthesis;
+    let currentUtterance = null;
+    let audioEnabled = true;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateReelUI() {
+      document.getElementById('reel-time').innerText = `${formatTime(currentTime)} / ${formatTime(TOTAL_DURATION)}`;
+
+      // Find current active segment
+      let activeSeg = SCRIPT_SEGMENTS[0];
+      for (let seg of SCRIPT_SEGMENTS) {
+        if (currentTime >= seg.startSec && currentTime < seg.endSec) {
+          activeSeg = seg;
+          break;
+        }
+      }
+
+      // Update Phase Label
+      document.getElementById('phase-label').innerText = `Phase ${activeSeg.id}: ${activeSeg.label}`;
+
+      // Update Segment Progress Bars
+      SCRIPT_SEGMENTS.forEach((seg, idx) => {
+        const bar = document.getElementById(`seg-${idx}`);
+        if (currentTime >= seg.endSec) {
+          bar.style.width = '100%';
+        } else if (currentTime < seg.startSec) {
+          bar.style.width = '0%';
+        } else {
+          const pct = ((currentTime - seg.startSec) / (seg.endSec - seg.startSec)) * 100;
+          bar.style.width = `${pct}%`;
+        }
+      });
+
+      // Show matching visual slide
+      for (let i = 0; i < 5; i++) {
+        const slide = document.getElementById(`slide-${i}`);
+        if (i === activeSeg.slideIndex) {
+          slide.classList.remove('opacity-0');
+          slide.classList.add('opacity-100');
+        } else {
+          slide.classList.remove('opacity-100');
+          slide.classList.add('opacity-0');
+        }
+      }
+
+      // Update Subtitle Words with Bouncing Animation
+      renderBouncingCaptions(activeSeg);
+
+      // Check if finished
+      if (currentTime >= TOTAL_DURATION) {
+        pauseReel();
+        currentTime = TOTAL_DURATION;
+      }
+    }
+
+    function renderBouncingCaptions(seg) {
+      const words = seg.text.split(' ');
+      const segProgress = (currentTime - seg.startSec) / (seg.endSec - seg.startSec);
+      const activeWordIndex = Math.min(Math.floor(segProgress * words.length), words.length - 1);
+
+      // Window of 7 words around active word
+      const start = Math.max(0, activeWordIndex - 3);
+      const end = Math.min(words.length, activeWordIndex + 4);
+
+      let html = "";
+      for (let i = start; i < end; i++) {
+        const isActive = (i === activeWordIndex);
+        html += `<span class="caption-word ${isActive ? 'caption-active' : 'text-slate-300'}">${words[i]}</span> `;
+      }
+
+      document.getElementById('caption-box').innerHTML = html;
+    }
+
+    function playReel() {
+      isPlaying = true;
+      document.getElementById('btn-play-text').innerText = "PAUSE";
+      document.getElementById('icon-play').className = "fa-solid fa-pause";
+
+      timerInterval = setInterval(() => {
+        currentTime += 0.5;
+        updateReelUI();
+      }, 500);
+
+      if (audioEnabled && speechSynth) {
+        speakCurrentSegment();
+      }
+    }
+
+    function pauseReel() {
+      isPlaying = false;
+      document.getElementById('btn-play-text').innerText = "PLAY REEL";
+      document.getElementById('icon-play').className = "fa-solid fa-play";
+
+      if (timerInterval) clearInterval(timerInterval);
+      if (speechSynth) speechSynth.cancel();
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        pauseReel();
+      } else {
+        if (currentTime >= TOTAL_DURATION) currentTime = 0;
+        playReel();
+      }
+    }
+
+    function restartReel() {
+      pauseReel();
+      currentTime = 0;
+      updateReelUI();
+      playReel();
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('btn-audio');
+      if (audioEnabled) {
+        btn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+        btn.classList.remove('text-red-400');
+        speakCurrentSegment();
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+        btn.classList.add('text-red-400');
+        if (speechSynth) speechSynth.cancel();
+      }
+    }
+
+    function speakCurrentSegment() {
+      if (!audioEnabled || !speechSynth) return;
+      speechSynth.cancel();
+
+      let activeSeg = SCRIPT_SEGMENTS[0];
+      for (let seg of SCRIPT_SEGMENTS) {
+        if (currentTime >= seg.startSec && currentTime < seg.endSec) {
+          activeSeg = seg;
+          break;
+        }
+      }
+
+      const utter = new SpeechSynthesisUtterance(activeSeg.text);
+      utter.rate = 1.05;
+      utter.pitch = 0.95; // deeper voice
+
+      // Try picking an Indian English or Hindi voice if installed
+      const voices = speechSynth.getVoices();
+      const indianVoice = voices.find(v => v.lang.includes('IN') || v.name.includes('India') || v.name.includes('Hindi'));
+      if (indianVoice) utter.voice = indianVoice;
+
+      speechSynth.speak(utter);
+    }
+
+    // Initialize UI on load
+    window.onload = () => {
+      updateReelUI();
+      if (speechSynth) {
+        speechSynth.onvoiceschanged = () => {};
+      }
+    };
+  </script>
+</body>
+</html>
