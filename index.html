@@ -411,8 +411,12 @@
             </div>
 
             <!-- Big Chunky Copy & Download Buttons -->
-            <div class="flex items-center gap-3">
-              <button onclick="copyScript()" id="btn-copy-script" class="chunky-btn px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-md shadow-amber-500/20">
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+              <button onclick="loadGenZScript()" class="chunky-btn px-4 py-3 bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-mono font-bold flex items-center gap-1.5 border border-amber-300">
+                <i class="fa-solid fa-bolt text-amber-600"></i>
+                <span>Load Gen-Z Script (115s)</span>
+              </button>
+              <button onclick="copyScript()" id="btn-copy-script" class="chunky-btn px-5 py-3 bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-md shadow-amber-500/20">
                 <i class="fa-regular fa-copy text-base"></i>
                 <span id="btn-copy-script-text">1-Click Copy Script</span>
               </button>
@@ -629,65 +633,89 @@
           stat3Label: "Demat Accounts (2026)",
           stat3Val: "18.5+ Crore",
           stat3Sub: "Surged from 4 Crore in 2020",
-          dossierNotes: `### Core Quantitative Dossier
-- In October 2024, Foreign Institutional Investors (FIIs) dumped ₹1,14,445 Crore ($13.6 Billion) in Indian equities in a single calendar month.
-- Historically (1997 Asian Financial Crisis, 2008 Lehman Brothers collapse), an FII dump of this magnitude led to catastrophic 20% to 30% crashes on Dalal Street.
-- In 2024/2026, Domestic Institutional Investors (DIIs) funded by monthly retail Systematic Investment Plans (SIPs) recording ₹25,322+ Crore absorbed ₹1,07,251 Crore of that dump head-on.
-- Result: Nifty corrected only ~6.2%, proving Indian retail investors have built an impregnable sovereign liquidity fortress against Wall Street shocks.`,
-          scriptText: `[00:00 - 00:08 | Hook]
-Wall Street ke top bankers ne October mein India se ek lakh chaudah hazaar crore rupaye nikaal liye. Itna bada dump 2008 ke Lehman Brothers crash mein bhi nahi hua tha!
+          dossierNotes: `### Phase 0: The Historic Flex & Old Rule
+- 2008 Lehman Crash: FII Selling -₹47,706 Cr -> Sensex crashed -60% (21,200 -> 7,700).
+- 2020 COVID Crash: FII Selling -₹61,973 Cr -> Sensex plunged -38% (42,000 -> 25,600).
+- The Law: Whenever FIIs pressed the sell button, Dalal Street bled uncontrollably.
 
-[00:08 - 00:25 | The Trap]
-Hisaab se Indian stock market ko kam se kam 20 se 25 percent crash ho jaana chahiye tha, aur rupee freefall mein girna chahiye tha. Kyunki pichle tees saalon se yahi ho raha tha—FIIs ne button dabaya, aur Dalal Street ghutno par aa gayi.
+### Phase 1: Peak 86,000 & The FII Tantrum (Why the Fall Started)
+- Peak: Sensex hit all-time high 86,159 (PE Ratio 24-25x, extremely expensive).
+- Budget 2024 Tax Shock: STCG increased 15% -> 20%, LTCG increased 10% -> 12.5%.
+- SEBI Offshore Disclosure Norms: Strict ultimate beneficial ownership rules for foreign shell funds.
+- FII Dump: Record -₹1,14,445 Crore in a single month (highest in Indian history).
 
-[00:25 - 00:50 | The Retail Fortress]
-Lekin is baar ek aisi cheez hui jisne New York aur Hong Kong ke fund managers ko shock kar diya. Nifty crash hona toh door, siraf chhe percent hila. Kyun? Kyunki jis waqt foreign funds bech rahe the, theek usi waqt Bharat ke aam logon ne apni monthly SIPs ke zariye ek lakh saat hazaar crore rupaye market mein daal diye!
+### Phase 2: The Mystery Solved — Indian Retail Reverse UNO Card
+- Demat Boom: 4.09 Crore (2020) -> 18.5+ Crore (2025/2026) [4.5x surge].
+- Monthly SIP: ₹8,000 Cr -> ₹25,322+ Crore auto-debit floor.
+- Absorption: DIIs/Retail bought +₹1,07,251 Cr, stopping a 50k crash into a mild 74k slow bleed.
 
-[00:50 - 01:12 | The Shift]
-2020 mein India mein sirf chaar crore demat accounts the—aaj atharah crore se zyada log market mein hain. Monthly SIP pachchis hazaar crore cross kar chuki hai.
+### Phase 3: The China Trap & The 84k Vertical Rocket
+- China Stimulus Flop: Nov 8 NPC debt-swap package disappointed global funds (no direct consumer cash).
+- Hang Seng crashed 17% (23,240 -> 19,400), trapping foreign capital.
+- Short Squeeze: 80% FII index short positions trapped at 74k floor.
+- Short covering + Retail SIPs triggered explosive V-shape surge from 74,000 to 84,000+.`,
+          scriptText: `[00:00 - 00:25 | Phase 0: The Historic Flex & Rule]
+Pichle 30 saal se Dalal Street ka ek hi unwritten rule tha—Wall Street ke gore fund managers chhinkte the, aur Indian market ko pneumonia ho jaata tha. 
 
-[01:12 - 01:25 | The Big Picture Conclusion]
-Wall Street ko lagta tha woh jab chahe Bharat ki economy ko hold pe daal sakte hain. Unhe nahi pata tha ki Tier-2 aur Tier-3 shehron ke middle class ne milkar duniya ka sabse bada financial fortress khada kar diya hai. This is The Big Picture, follow karo for raw market truths.`,
-          mediaCues: `1. TradingView Nifty 50 October-November 2024 candle chart overlay
-2. Foreign Institutional Investors (FII) vs Domestic Institutional Investors (DII) monthly bar chart
-3. B-Roll of Wall Street New York charging bull in rain
-4. B-Roll of Mumbai BSE Phiroze Jeejeebhoy Towers with Indian Tricolor
-5. Split screen showing SIP monthly growth curve (₹3,000 Cr in 2016 to ₹25,000+ Cr in 2024/2026)`,
+2008 ke crash mein unhone sirf 47,000 crore beche, Sensex 60% dharashayi! 2020 COVID mein 62,000 crore nikale, market 38% straight down! Rule simple tha: FIIs sell button dabayenge, aur Indian retail investors ka portfolio zero ho jayega. But this time... the script completely flipped!
+
+[00:25 - 00:55 | Phase 1: The Peak & The FII Tantrum]
+Sensex apne all-time high 86,000 par chill kar raha tha. Tabhi New York aur London ke big bosses ko mirchi lag gayi. 
+
+Pehle toh Indian government ne Budget mein capital gains tax badha diya. Upar se SEBI ne unke mysterious offshore shell accounts par disclosure ke rules tight kar diye. FIIs ne gusse mein aakar history ka sabse ganda revenge dump mara—sirf ek mahine mein ek lakh chaudah hazaar crore rupaye nikaal liye! Unka plan tha: India ko crash karo aur China bhaago!
+
+[00:55 - 01:25 | Phase 2: The Reverse UNO Card & Retail Fortress]
+Hisaab se market ko bloodbath mein 50,000 par crash ho jaana chahiye tha. Sab ro rahe the ki market khatam! Lekin wahan hua itihaas ka sabse bada Reverse UNO Card moment. 
+
+FIIs bhool gaye the ki 2020 ke chaar crore Demat accounts aaj 18.5 crore cross kar chuke the! Tier-2 aur Tier-3 shehron ke aam middle class ki har mahine 25,000 crore rupaye ki automated SIPs chal rahi thi. Jis waqt Wall Street dump kar raha tha, aam Indian investors unke har ek share ko discount par dakaar rahe the. Market toota hi nahi, bas ek chhota sa slow bleed ban kar reh gaya!
+
+[01:25 - 01:55 | Phase 3: The China Trap & 84,000 Rocket]
+Aur fir aaya Wall Street ka epic self-goal! China ka stimulus flop ho gaya, unka market 17% crash kiya, aur FIIs wahan trap ho gaye. 
+
+Upar se unhone Indian market mein jo heavy short bets lagayi thi, unke saare stop-loss udd gaye. FIIs ko apni jaan bachane ke liye double price par shares buy back karne pade! Result? Sensex 74,000 ke floor se seedha 84,000 par vertical rocket ban gaya!
+
+[01:55 - 02:05 | Outro: The Mic Drop]
+Moral of the story: Dalal Street par ab New York ka remote control nahi chalta. This is the financial fortress of Indian retail. This is The Big Picture, follow karo for raw market truths.`,
+          mediaCues: `1. Historical crash overlays: 2008 (-60%), 2020 (-38%) red candles
+2. Sensex 86,159 peak TradingView chart dropping to 74,000 floor
+3. Nirmala Sitharaman budget tax graphics + SEBI offshore disclosure icons
+4. Demat growth animation: 4 Crore (2020) rolling to 18.5+ Crore with Tier-2/3 city highlights
+5. China Hang Seng crash (-17%) vs Sensex 74,000 to 84,000+ vertical green rocket surge`,
           scenes: [
             {
               id: 1,
-              time: "00:00 - 00:08",
-              title: "The Wall Street Dump Shock",
-              visual: "Red flashing ticker showing -₹1,14,445 Crore with Wall Street New York Bull in dark moody lighting.",
-              audioCue: "Wall Street ke top bankers ne October mein..."
+              time: "00:00 - 00:25",
+              title: "Phase 0: The Historic Flex & Rule",
+              visual: "Wall Street Bull in dark moody thunderstorm, vintage 2008 & 2020 crash newspaper headlines flashing.",
+              audioCue: "Pichle 30 saal se Dalal Street ka ek hi unwritten rule tha..."
             },
             {
               id: 2,
-              time: "00:08 - 00:25",
-              title: "The Historical 2008 Crash Comparison",
-              visual: "Archival newspaper clippings of 2008 Lehman collapse & 1997 Asian crisis. Falling red charts.",
-              audioCue: "Hisaab se market ko 20-25% crash hona tha..."
+              time: "00:25 - 00:55",
+              title: "Phase 1: Peak 86k & FII Revenge Dump",
+              visual: "Sensex 86,000 peak chart, Budget capital gains tax hike graphics, SEBI offshore surveillance logo.",
+              audioCue: "Sensex apne all-time high 86,000 par chill kar raha tha..."
             },
             {
               id: 3,
-              time: "00:25 - 00:50",
-              title: "The Domestic SIP Shield Absorption",
-              visual: "Green energetic surge bar chart showing DII inflow of ₹1,07,251 Cr counterbalancing the red dump.",
-              audioCue: "Lekin is baar ek aisi cheez hui jisne New York ke fund managers ko shock kiya..."
+              time: "00:55 - 01:25",
+              title: "Phase 2: The Reverse UNO Card (Retail Shield)",
+              visual: "Demat counter rolling from 4 Crore to 18.5 Crore. Green glowing SIP shield absorbing red selling arrows.",
+              audioCue: "Hisaab se market ko bloodbath mein 50,000 par crash ho jaana chahiye tha..."
             },
             {
               id: 4,
-              time: "00:50 - 01:12",
-              title: "Demographics Boom (4 Cr to 18 Cr Demat)",
-              visual: "Animated line graph: 4 Crore (2020) shooting vertically to 18+ Crore with Indian map highlights.",
-              audioCue: "2020 mein sirf chaar crore accounts the..."
+              time: "01:25 - 01:55",
+              title: "Phase 3: The China Trap & 84k Rocket",
+              visual: "China Hang Seng chart crashing -17%. FII short squeeze animation, Sensex vertical green candle to 84k.",
+              audioCue: "Aur fir aaya Wall Street ka epic self-goal..."
             },
             {
               id: 5,
-              time: "01:12 - 01:25",
-              title: "The Big Picture Outro",
-              visual: "Cinematic gold logo of THE BIG PICTURE with follow prompt and dramatic sonic boom hit.",
-              audioCue: "This is The Big Picture, follow karo."
+              time: "01:55 - 02:05",
+              title: "Outro: The Mic Drop",
+              visual: "THE BIG PICTURE gold glowing logo, follow prompt, dramatic cinematic sound hit.",
+              audioCue: "Moral of the story: Dalal Street par ab New York ka remote control nahi chalta..."
             }
           ],
           photos: [
@@ -908,6 +936,17 @@ Wall Street ko lagta tha woh jab chahe Bharat ki economy ko hold pe daal sakte h
 
       const durationSec = Math.round((words / 140) * 60);
       document.getElementById('script-duration').innerText = `${durationSec} sec`;
+    }
+
+    function loadGenZScript() {
+      const ep = store.episodes[store.activeEpisodeId];
+      if (!ep) return;
+      const genZText = INITIAL_STORE.episodes["EP01"].scriptText;
+      document.getElementById('script-textarea').value = genZText;
+      ep.scriptText = genZText;
+      saveStore();
+      calculateScriptMetrics();
+      alert("⚡ Loaded the high-octane 115s Gen-Z script into the editor! You can now edit any dates, text, or lines.");
     }
 
     function copyScript() {
