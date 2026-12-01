@@ -318,6 +318,8 @@ $('brec').onclick=async()=>{
     recorder.ondataavailable=e=>{if(e.data&&e.data.size>0)ch.push(e.data)};
     recorder.onstop=()=>{
       st.getTracks().forEach(x=>x.stop());
+      document.title='The Big Picture — Motion Player';
+      $('hint').style.display='';
       cin(false);
       if(!ch.length){$('rn').textContent='0 bytes recorded — poori 117s video chalne do, phir Stop dabao!';recorder=null;$('brec').textContent='● Record screen (this tab)';return}
       const blob=new Blob(ch,{type:'video/webm'});
@@ -327,6 +329,9 @@ $('brec').onclick=async()=>{
       recorder=null;$('brec').textContent='● Record screen (this tab)';
     };
     st.getVideoTracks()[0].onended=()=>{if(recorder&&recorder.state==='recording')recorder.stop()};
+    recorder.start(1000);
+    document.title='● REC | The Big Picture';
+    $('hint').style.display='none';
     $('brec').textContent='■ Stop & save';$('rn').textContent='RECORDING LIVE! Poori 117s video khatam hone do, yeh apne aap save karega.';cin(true);setTimeout(()=>{seek(0);setPlay(true)},600);
   }catch(err){$('rn').textContent='Recording error: '+(err&&err.message?err.message:'Blocked — use Win+Alt+R in Cinema Mode.')}
 };
