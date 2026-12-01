@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE BIG PICTURE | EP01 Dual-Layer Documentary Studio</title>
+  <title>THE BIG PICTURE | EP01 Cinema Documentary Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -13,16 +12,16 @@
 
   <style>
     :root {
-      --bg-void: #050811;
-      --bg-brightness: 0.42;
-      --bg-blur: 1.5px;
+      --bg-void: #04060d;
+      --bg-brightness: 0.48;
+      --bg-blur: 1.0px;
     }
 
     * { box-sizing: border-box; }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #03050c;
+      background: #020308;
       color: #f8fafc;
       margin: 0;
       overflow-x: hidden;
@@ -31,7 +30,6 @@
     .font-mono { font-family: 'JetBrains Mono', monospace; }
     .font-serif-news { font-family: 'Playfair Display', Georgia, serif; }
 
-    /* Fixed internal 9:16 coordinate canvas (450 x 800 = exact 9:16) */
     #stage-wrapper {
       position: relative;
       display: flex;
@@ -45,9 +43,9 @@
       height: 800px;
       background: var(--bg-void);
       overflow: hidden;
-      border-radius: 24px;
-      box-shadow: 0 0 80px rgba(245, 158, 11, 0.16), 0 25px 60px rgba(0, 0, 0, 0.92);
-      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 0 90px rgba(245, 158, 11, 0.14), 0 30px 70px rgba(0, 0, 0, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       transform-origin: center center;
       flex-shrink: 0;
     }
@@ -66,113 +64,120 @@
       box-shadow: none;
     }
 
-    /* LAYER 1: FULL-BLEED ARCHIVAL NEWS SNAPSHOT LAYER */
+    /* LAYER 1: FULL-BLEED REAL PHOTO / ARCHIVAL NEWS LAYER */
     #bg-news-layer {
       position: absolute;
-      inset: -24px;
+      inset: -16px;
       z-index: 1;
       overflow: hidden;
       pointer-events: none;
-      filter: brightness(var(--bg-brightness)) blur(var(--bg-blur));
+      filter: brightness(var(--bg-brightness)) blur(var(--bg-blur)) contrast(1.08);
       transition: filter 0.25s ease;
     }
 
-    /* Vintage Halftone + Paper Grain Overlay */
-    .paper-halftone {
+    /* 35mm Analog Film Grain Overlay */
+    .film-grain {
       position: absolute;
-      inset: 0;
-      z-index: 3;
-      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
-      background-size: 6px 6px;
-      pointer-events: none;
-    }
-
-    /* Continuously moving fintech grid over background news */
-    .fintech-grid {
-      position: absolute;
-      inset: -60px;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
       z-index: 4;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-      background-size: 38px 38px;
-      animation: gridDrift 14s linear infinite;
+      opacity: 0.075;
       pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grainShift 0.35s steps(4) infinite;
     }
-    @keyframes gridDrift {
+    @keyframes grainShift {
       0% { transform: translate(0, 0); }
-      100% { transform: translate(38px, 38px); }
+      25% { transform: translate(-2%, 2%); }
+      50% { transform: translate(2%, -1%); }
+      75% { transform: translate(-1%, -2%); }
+      100% { transform: translate(1%, 1%); }
     }
 
-    /* Vignette + Subtle Scanline */
-    .stage-vignette {
+    /* Subtle Cinema Vignette (heavy top & bottom feathering so borderless text pops) */
+    .cinema-vignette {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at 50% 45%, transparent 25%, rgba(3, 5, 12, 0.86) 100%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
-      pointer-events: none;
       z-index: 6;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(4,6,13,0.85) 0%, rgba(4,6,13,0.12) 22%, rgba(4,6,13,0.18) 65%, rgba(4,6,13,0.95) 100%),
+        radial-gradient(circle at 50% 45%, transparent 32%, rgba(2, 4, 10, 0.85) 100%);
     }
 
-    /* Ken Burns Slow Pan/Zoom for News Snapshots */
-    @keyframes bgKenBurnsA {
-      0% { transform: scale(1.06) rotate(-2deg) translate(0%, 0%); }
-      100% { transform: scale(1.18) rotate(0.5deg) translate(-2%, -2.5%); }
+    /* Camera Motion Presets for Real Photos & Wide Charts */
+    @keyframes camZoomIn {
+      0% { transform: scale(1.03) translate(0%, 0%); }
+      100% { transform: scale(1.17) translate(-1%, -1.5%); }
     }
-    @keyframes bgKenBurnsB {
-      0% { transform: scale(1.15) rotate(1.5deg) translate(-2%, 1%); }
-      100% { transform: scale(1.04) rotate(-1deg) translate(2%, -1.5%); }
+    @keyframes camZoomOut {
+      0% { transform: scale(1.18) translate(1%, -1%); }
+      100% { transform: scale(1.03) translate(-1%, 1%); }
     }
-    .bg-pan-a { animation: bgKenBurnsA 7.5s ease-out forwards; }
-    .bg-pan-b { animation: bgKenBurnsB 7.5s ease-out forwards; }
+    @keyframes camScrollVertical {
+      0% { transform: scale(1.04) translateY(4%); }
+      100% { transform: scale(1.08) translateY(-16%); }
+    }
+    /* Targeted Camera Pans across Wide 1Y Sensex Chart */
+    @keyframes panChartPeak {
+      0% { transform: scale(2.15) translate(28%, 6%); }
+      100% { transform: scale(2.35) translate(23%, 3%); }
+    }
+    @keyframes panChartFloor {
+      0% { transform: scale(2.3) translate(-12%, -10%); }
+      100% { transform: scale(2.5) translate(-17%, -14%); }
+    }
+    @keyframes panChartRocket {
+      0% { transform: scale(2.1) translate(-20%, -8%); }
+      100% { transform: scale(2.4) translate(-28%, 5%); }
+    }
 
-    /* Yellow Highlighter Sweep across Background Headlines */
+    .cam-in { animation: camZoomIn 7.5s ease-out forwards; }
+    .cam-out { animation: camZoomOut 7.5s ease-out forwards; }
+    .cam-vscroll { animation: camScrollVertical 6.5s ease-in-out forwards; }
+    .cam-chart-peak { animation: panChartPeak 6.5s ease-out forwards; }
+    .cam-chart-floor { animation: panChartFloor 7.0s ease-out forwards; }
+    .cam-chart-rocket { animation: panChartRocket 8.0s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Archival Paper Cutout Drop Shadow */
+    .paper-cutout {
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Yellow Highlighter Sweep */
     .hl-mark {
       position: relative;
       display: inline-block;
       z-index: 1;
-      padding: 0 6px;
+      padding: 0 5px;
     }
     .hl-mark::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 10%;
+      top: 12%;
       bottom: 8%;
       width: 0%;
       background: rgba(250, 204, 21, 0.72);
       z-index: -1;
       transform: skewX(-6deg);
-      animation: highlighterSwipe 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+      animation: hlSwipe 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
     }
-    @keyframes highlighterSwipe {
-      to { width: 100%; }
-    }
+    @keyframes hlSwipe { to { width: 100%; } }
 
-    /* Continuous top ticker */
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: tickerMove 22s linear infinite;
-    }
-    @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* Kinetic foreground animations */
+    /* Typography Motion Blur & Kinetic Drops */
     @keyframes dropFadeDown {
-      0% { opacity: 0; transform: translateY(-38px) scale(0.96); filter: blur(6px); }
+      0% { opacity: 0; transform: translateY(-42px) scale(0.95); filter: blur(8px); }
       100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
     @keyframes slideUpPop {
-      0% { opacity: 0; transform: translateY(32px) scale(0.94); filter: blur(4px); }
+      0% { opacity: 0; transform: translateY(34px) scale(0.95); filter: blur(6px); }
       100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
     @keyframes stampSlam {
-      0% { opacity: 0; transform: scale(2.1) rotate(-10deg); filter: blur(5px); }
-      65% { opacity: 1; transform: scale(0.94) rotate(-2deg); filter: blur(0); }
+      0% { opacity: 0; transform: scale(2.3) rotate(-10deg); filter: blur(6px); }
+      65% { opacity: 1; transform: scale(0.93) rotate(-2deg); filter: blur(0); }
       100% { opacity: 1; transform: scale(1) rotate(-2deg); }
     }
     @keyframes glitchShake {
@@ -184,39 +189,28 @@
     }
 
     .anim-drop-1 { animation: dropFadeDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
-    .anim-drop-2 { animation: dropFadeDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards; opacity: 0; }
-    .anim-drop-3 { animation: dropFadeDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards; opacity: 0; }
-    .anim-up-1 { animation: slideUpPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards; opacity: 0; }
-    .anim-up-2 { animation: slideUpPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards; opacity: 0; }
-    .anim-stamp { animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards; opacity: 0; }
-    .anim-glitch { animation: glitchShake 0.32s ease-in-out infinite; }
+    .anim-drop-2 { animation: dropFadeDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards; opacity: 0; }
+    .anim-drop-3 { animation: dropFadeDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; opacity: 0; }
+    .anim-up-1 { animation: slideUpPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards; opacity: 0; }
+    .anim-up-2 { animation: slideUpPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; opacity: 0; }
+    .anim-stamp { animation: stampSlam 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards; opacity: 0; }
+    .anim-glitch { animation: glitchShake 0.3s ease-in-out infinite; }
 
     /* Live SVG Draw */
-    .svg-draw {
-      stroke-dasharray: 1200;
-      stroke-dashoffset: 1200;
-      animation: drawStroke 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .svg-draw-fast {
-      stroke-dasharray: 1200;
-      stroke-dashoffset: 1200;
-      animation: drawStroke 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .svg-draw-delay {
-      stroke-dasharray: 1200;
-      stroke-dashoffset: 1200;
-      animation: drawStroke 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-    }
+    .svg-draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawStroke 2.0s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .svg-draw-fast { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawStroke 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .svg-draw-delay { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawStroke 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
     @keyframes drawStroke { to { stroke-dashoffset: 0; } }
 
-    .bar-grow-x {
-      transform-origin: left center;
-      transform: scaleX(0);
-      animation: scaleXGrow 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
-    }
+    .bar-grow-x { transform-origin: left center; transform: scaleX(0); animation: scaleXGrow 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
     @keyframes scaleXGrow { to { transform: scaleX(1); } }
 
-    /* Word-by-word kinetic captions */
+    /* Cinema Typography Shadow (No UGLY Box Borders!) */
+    .cine-shadow {
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Borderless Word-by-Word Kinetic Subtitles */
     .caption-word {
       display: inline-block;
       margin: 0 3px;
@@ -226,14 +220,7 @@
       color: #FDE047;
       transform: scale(1.14) translateY(-1px);
       font-weight: 900;
-      text-shadow: 0 0 18px rgba(253, 224, 71, 0.9);
-    }
-
-    /* Translucent Frosted Card for Foreground Over News Backdrop */
-    .fg-glass {
-      background: rgba(5, 8, 17, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      text-shadow: 0 0 20px rgba(253, 224, 71, 0.85), 0 3px 10px rgba(0,0,0,0.95);
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -243,7 +230,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Header (Hidden in Cinema Mode) -->
+  <!-- Top Studio Header -->
   <header id="top-header-bar" class="w-full px-5 py-3 border-b border-slate-800/80 bg-[#050811]/95 backdrop-blur-md flex flex-wrap items-center justify-between gap-3 z-50">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-300 flex items-center justify-center text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20">
@@ -251,10 +238,10 @@
       </div>
       <div>
         <div class="flex items-center gap-2 flex-wrap">
-          <h1 class="text-sm sm:text-base font-black tracking-tight text-white">THE BIG PICTURE <span class="text-amber-400">&bull; DUAL-LAYER STUDIO</span></h1>
-          <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">NEWS BACKDROP + LIVE SVG</span>
+          <h1 class="text-sm sm:text-base font-black tracking-tight text-white">THE BIG PICTURE <span class="text-amber-400">&bull; CINEMA CUT</span></h1>
+          <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">REAL PHOTOS + SFX ENGINE</span>
         </div>
-        <p class="text-[11px] text-slate-400">Vox / Johnny Harris Style: Archival News Clippings Behind Kinetic Graphs</p>
+        <p class="text-[11px] text-slate-400">Pokhran 1998, NSDL FII Outflows &amp; Kosha Capital Sensex 1Y Chart Integrated</p>
       </div>
     </div>
 
@@ -277,72 +264,51 @@
   <!-- Main Workspace -->
   <main class="flex-1 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6 p-4 lg:p-6 max-w-[1460px] w-full mx-auto">
 
-    <!-- LEFT / CENTER: THE 9:16 DUAL-LAYER STAGE -->
+    <!-- LEFT / CENTER: THE 9:16 BORDERLESS CINEMA STAGE -->
     <div id="stage-wrapper" class="flex-1 flex items-center justify-center min-h-[540px]">
       <div id="reel-viewport">
-        <!-- LAYER 1: FULL-BLEED ARCHIVAL NEWS SNAPSHOT / UPLOADED PHOTO -->
+        <!-- LAYER 1: FULL-BLEED REAL PHOTO / ARCHIVAL NEWS -->
         <div id="bg-news-layer"></div>
 
-        <!-- Halftone / Fintech Grid / Particle Canvas / Vignette -->
-        <div class="paper-halftone"></div>
-        <div class="fintech-grid"></div>
-        <canvas id="bg-particles" width="450" height="800" class="absolute inset-0 pointer-events-none z-[5]"></canvas>
-        <div id="ambient-glow" class="absolute -top-24 left-1/2 -translate-x-1/2 w-[360px] h-[360px] rounded-full blur-[95px] opacity-25 transition-colors duration-700 pointer-events-none z-[5]" style="background:#F59E0B;"></div>
-        <div class="stage-vignette"></div>
+        <!-- 35mm Film Grain + Subtle Vignette -->
+        <div class="film-grain"></div>
+        <div id="ambient-glow" class="absolute -top-24 left-1/2 -translate-x-1/2 w-[380px] h-[380px] rounded-full blur-[100px] opacity-25 transition-colors duration-700 pointer-events-none z-[5]" style="background:#F59E0B;"></div>
+        <div class="cinema-vignette"></div>
 
-        <!-- Top Micro HUD -->
-        <div class="absolute top-0 left-0 right-0 z-30 pt-3 px-4">
+        <!-- Minimal Top Progress & Discrete Brand Mark (No boxy ticker!) -->
+        <div class="absolute top-0 left-0 right-0 z-30 pt-3.5 px-4">
           <div class="grid grid-cols-5 gap-1.5 mb-2.5">
-            <div class="h-1 bg-white/15 rounded-full overflow-hidden"><div id="prog-0" class="h-full bg-amber-400 w-0"></div></div>
-            <div class="h-1 bg-white/15 rounded-full overflow-hidden"><div id="prog-1" class="h-full bg-amber-400 w-0"></div></div>
-            <div class="h-1 bg-white/15 rounded-full overflow-hidden"><div id="prog-2" class="h-full bg-amber-400 w-0"></div></div>
-            <div class="h-1 bg-white/15 rounded-full overflow-hidden"><div id="prog-3" class="h-full bg-amber-400 w-0"></div></div>
-            <div class="h-1 bg-white/15 rounded-full overflow-hidden"><div id="prog-4" class="h-full bg-amber-400 w-0"></div></div>
+            <div class="h-[3px] bg-white/20 rounded-full overflow-hidden"><div id="prog-0" class="h-full bg-amber-400 w-0"></div></div>
+            <div class="h-[3px] bg-white/20 rounded-full overflow-hidden"><div id="prog-1" class="h-full bg-amber-400 w-0"></div></div>
+            <div class="h-[3px] bg-white/20 rounded-full overflow-hidden"><div id="prog-2" class="h-full bg-amber-400 w-0"></div></div>
+            <div class="h-[3px] bg-white/20 rounded-full overflow-hidden"><div id="prog-3" class="h-full bg-amber-400 w-0"></div></div>
+            <div class="h-[3px] bg-white/20 rounded-full overflow-hidden"><div id="prog-4" class="h-full bg-amber-400 w-0"></div></div>
           </div>
 
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-md bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-[9px] font-black text-slate-950">TBP</span>
-              <span class="text-[11px] font-extrabold tracking-wide text-white/95 drop-shadow">THE BIG PICTURE</span>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 opacity-85">
+              <span class="w-4 h-4 rounded bg-amber-400 flex items-center justify-center text-[8px] font-black text-slate-950">TBP</span>
+              <span class="text-[10px] font-extrabold tracking-[0.18em] text-white cine-shadow">THE BIG PICTURE</span>
             </div>
-            <span id="hud-scene-tag" class="px-2 py-0.5 rounded bg-black/60 border border-white/15 text-[9px] font-mono font-bold text-amber-300 uppercase tracking-wider">HOOK &bull; 01/18</span>
-          </div>
-
-          <div class="w-full overflow-hidden border-y border-white/10 bg-black/55 backdrop-blur-sm py-1">
-            <div class="ticker-track text-[9px] font-mono font-bold tracking-wider text-slate-300 gap-6">
-              <span>SENSEX ATH <span class="text-amber-400">86,159</span></span>
-              <span>FII DUMP <span class="text-red-400">-₹1.60L CR</span></span>
-              <span>FLOOR <span class="text-emerald-400">71,292 (-17.2%)</span></span>
-              <span>DEMAT <span class="text-emerald-400">18.5 CR+</span></span>
-              <span>MONTHLY SIP <span class="text-emerald-400">₹25,322 CR</span></span>
-              <span>RECOVERY <span class="text-emerald-400">84,328+</span></span>
-              <span>SENSEX ATH <span class="text-amber-400">86,159</span></span>
-              <span>FII DUMP <span class="text-red-400">-₹1.60L CR</span></span>
-              <span>FLOOR <span class="text-emerald-400">71,292 (-17.2%)</span></span>
-              <span>DEMAT <span class="text-emerald-400">18.5 CR+</span></span>
-              <span>MONTHLY SIP <span class="text-emerald-400">₹25,322 CR</span></span>
-              <span>RECOVERY <span class="text-emerald-400">84,328+</span></span>
-            </div>
+            <span id="hud-scene-tag" class="text-[9px] font-mono font-bold text-amber-300/80 tracking-widest uppercase cine-shadow">HOOK &bull; 01/18</span>
           </div>
         </div>
 
-        <!-- LAYER 2: FOREGROUND KINETIC MOTION GRAPHICS -->
-        <div id="motion-stage" class="absolute inset-0 z-20 pt-24 pb-36 px-5 flex flex-col justify-center transition-opacity duration-300">
-          <!-- Dynamically injected SVG graphs, rolling counters & titles -->
+        <!-- LAYER 2: BORDERLESS FLOATING FOREGROUND KINETIC GRAPHICS -->
+        <div id="motion-stage" class="absolute inset-0 z-20 pt-20 pb-36 px-6 flex flex-col justify-center transition-opacity duration-300">
+          <!-- Dynamically injected SVG graphs, rolling counters & floating typography -->
         </div>
 
-        <!-- Kinetic Word-by-Word Subtitles -->
-        <div class="absolute bottom-8 left-0 right-0 px-5 z-30 pointer-events-none">
-          <div class="bg-[#050811]/88 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3.5 shadow-2xl text-center">
-            <p id="kinetic-caption" class="text-[17px] leading-snug font-extrabold text-white tracking-tight">
-              Press <span class="text-amber-400">PLAY</span> to launch Dual-Layer Engine
-            </p>
-          </div>
+        <!-- Borderless Cinema Subtitles -->
+        <div class="absolute bottom-9 left-0 right-0 px-6 z-30 pointer-events-none text-center">
+          <p id="kinetic-caption" class="text-[19px] leading-snug font-black text-white tracking-tight cine-shadow">
+            Press <span class="text-amber-400">PLAY</span> to start Cinema Cut
+          </p>
         </div>
       </div>
     </div>
 
-    <!-- Exit Cinema Mode Floating Pill (outside transformed viewport) -->
+    <!-- Exit Cinema Pill -->
     <button id="exit-cinema-btn" onclick="toggleCinemaMode()" class="hidden fixed top-4 right-4 z-[999] px-3 py-1.5 rounded-full bg-black/75 hover:bg-black text-white/85 hover:text-white text-xs font-mono border border-white/25 backdrop-blur-md transition opacity-45 hover:opacity-100">
       Exit Cinema (H / Esc)
     </button>
@@ -383,11 +349,11 @@
         </div>
       </section>
 
-      <!-- 2. Voiceover Audio Upload & Sync -->
+      <!-- 2. Voiceover Audio & Built-In SFX Engine -->
       <section class="bg-[#050811] border border-slate-800/90 rounded-xl p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">2. My Voiceover Audio</span>
-          <span id="audio-status-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">No File Uploaded</span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">2. Audio &amp; Cinema SFX</span>
+          <span id="audio-status-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">No Voiceover File</span>
         </div>
 
         <label class="w-full py-2.5 px-3 rounded-xl border border-dashed border-emerald-500/50 bg-emerald-500/5 hover:bg-emerald-500/15 text-emerald-300 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition">
@@ -398,50 +364,47 @@
 
         <audio id="custom-audio-el" class="hidden"></audio>
 
-        <div class="flex flex-col gap-1.5 text-[11px] text-slate-400 pt-1">
+        <div class="grid grid-cols-1 gap-1.5 text-[11px] text-slate-300 pt-1">
           <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" id="chk-auto-fit" checked onchange="toggleAutoFit()" class="accent-emerald-500 rounded" />
-            <span>Auto-fit 18 scenes to my audio duration</span>
+            <input type="checkbox" id="chk-sfx-enabled" checked onchange="toggleSfx()" class="accent-amber-500 rounded" />
+            <span><strong class="text-amber-400">Cinema SFX Engine ON</strong> (Bass booms, whooshes, ticks)</span>
           </label>
           <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chk-auto-fit" checked onchange="toggleAutoFit()" class="accent-emerald-500 rounded" />
+            <span>Auto-fit 18 scenes to my voiceover length</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer text-slate-400">
             <input type="checkbox" id="chk-tts-fallback" onchange="toggleTtsFallback()" class="accent-amber-500 rounded" />
-            <span>Preview with Browser TTS (if no file uploaded)</span>
+            <span>Preview with Browser TTS (if no voiceover uploaded)</span>
           </label>
         </div>
       </section>
 
-      <!-- 3. Dual-Layer News Snapshot Controls -->
-      <section class="bg-[#050811] border border-slate-800/90 rounded-xl p-4 space-y-3 flex-1 flex flex-col min-h-[300px]">
+      <!-- 3. Real Photos & Background Snapshot Controls -->
+      <section class="bg-[#050811] border border-slate-800/90 rounded-xl p-4 space-y-3 flex-1 flex flex-col min-h-[290px]">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">3. Background News Snapshots</span>
-          <button onclick="loadBundledCover()" class="px-2 py-1 rounded bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[10px] font-mono font-bold transition">
-            <i class="fa-solid fa-image mr-1"></i>Use Cover BG
-          </button>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">3. Real Photos &amp; Charts (1–18)</span>
+          <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">4 Assets Auto-Loaded</span>
         </div>
 
-        <!-- Global Backdrop Brightness & Blur Sliders -->
         <div class="grid grid-cols-2 gap-3 p-2.5 rounded-lg bg-slate-900/70 border border-slate-800">
           <div>
             <div class="flex justify-between text-[10px] font-mono text-slate-400 mb-1">
               <span>BG BRIGHTNESS</span>
-              <span id="val-brightness" class="text-amber-400 font-bold">42%</span>
+              <span id="val-brightness" class="text-amber-400 font-bold">48%</span>
             </div>
-            <input type="range" min="15" max="95" value="42" oninput="updateBgStyle('brightness', this.value)" class="w-full accent-sky-400 h-1.5 bg-slate-800 rounded cursor-pointer" />
+            <input type="range" min="20" max="100" value="48" oninput="updateBgStyle('brightness', this.value)" class="w-full accent-sky-400 h-1.5 bg-slate-800 rounded cursor-pointer" />
           </div>
           <div>
             <div class="flex justify-between text-[10px] font-mono text-slate-400 mb-1">
               <span>BG BLUR</span>
-              <span id="val-blur" class="text-amber-400 font-bold">1.5px</span>
+              <span id="val-blur" class="text-amber-400 font-bold">1.0px</span>
             </div>
-            <input type="range" min="0" max="6" step="0.5" value="1.5" oninput="updateBgStyle('blur', this.value)" class="w-full accent-sky-400 h-1.5 bg-slate-800 rounded cursor-pointer" />
+            <input type="range" min="0" max="6" step="0.5" value="1.0" oninput="updateBgStyle('blur', this.value)" class="w-full accent-sky-400 h-1.5 bg-slate-800 rounded cursor-pointer" />
           </div>
         </div>
 
-        <p class="text-[11px] text-slate-400 leading-snug">
-          Upload real newspaper screenshots / photos per scene. They pan smoothly <strong class="text-white">BEHIND</strong> the live SVG graphs! Toggle <strong class="text-amber-400">FG</strong> off for a pure photo moment.
-        </p>
-
-        <div id="scene-manager-list" class="space-y-2 overflow-y-auto pr-1 max-h-[260px]">
+        <div id="scene-manager-list" class="space-y-1.5 overflow-y-auto pr-1 max-h-[260px]">
           <!-- Populated for all 18 scenes -->
         </div>
       </section>
@@ -454,9 +417,89 @@
 
   <script>
     // =========================================================================
-    // HELPER: STYLIZED ARCHIVAL NEWSPAPER & TERMINAL SNAPSHOT GENERATOR
+    // WEB AUDIO API CINEMA SFX SYNTHESIZER (BOOMS, WHOOSHES, TICKS - ZERO DEPS)
     // =========================================================================
-    function makeNewspaperBG({ paper = "THE FINANCIAL CHRONICLE", date = "ARCHIVAL EDITION", tag = "BREAKING NEWS", headline = "", highlight = "", sub = "", tone = "vintage", pan = "a" }) {
+    let audioCtx = null;
+    let sfxEnabled = true;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playBassBoom(intensity = 0.35) {
+      if (!sfxEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(95, now);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 0.55);
+      gain.gain.setValueAtTime(intensity, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.65);
+    }
+
+    function playWhoosh(duration = 0.28) {
+      if (!sfxEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const bufferSize = audioCtx.sampleRate * duration;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(450, now);
+      filter.frequency.exponentialRampToValueAtTime(2400, now + duration);
+      filter.Q.value = 1.8;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + duration * 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(now);
+    }
+
+    function playShutterTick() {
+      if (!sfxEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(1400, now);
+      osc.frequency.exponentialRampToValueAtTime(180, now + 0.04);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    }
+
+    // =========================================================================
+    // ARCHIVAL NEWSPAPER FALLBACK FOR SCENES WITHOUT REAL PHOTO UPLOADED YET
+    // =========================================================================
+    function makeNewspaperBG({ paper, date, tag, headline, highlight, sub, tone = "terminal", pan = "in" }) {
       const tones = {
         vintage: { bg: "#d9ccb4", text: "#141414", accent: "#991b1b", border: "#78716c" },
         crimson: { bg: "#1c0a0d", text: "#f8fafc", accent: "#ef4444", border: "#7f1d1d" },
@@ -464,15 +507,12 @@
         terminal: { bg: "#0a101f", text: "#e2e8f0", accent: "#f59e0b", border: "#1e293b" }
       };
       const t = tones[tone] || tones.terminal;
-      const panClass = pan === "a" ? "bg-pan-a" : "bg-pan-b";
-
-      // Wrap highlighted phrase with animated yellow marker sweep
       const renderedHeadline = highlight && headline.includes(highlight)
         ? headline.replace(highlight, `<span class="hl-mark">${highlight}</span>`)
         : `<span class="hl-mark">${headline}</span>`;
 
       return `
-        <div class="w-full h-full flex flex-col justify-between p-10 ${panClass}" style="background:${t.bg}; color:${t.text};">
+        <div class="w-full h-full flex flex-col justify-between p-10 ${pan === 'in' ? 'cam-in' : 'cam-out'}" style="background:${t.bg}; color:${t.text};">
           <div class="border-b-4 pb-3" style="border-color:${t.border};">
             <div class="flex justify-between items-center font-mono text-[11px] font-bold tracking-widest opacity-80 mb-1.5">
               <span>${paper}</span>
@@ -480,95 +520,69 @@
             </div>
             <div class="inline-block px-2 py-0.5 font-mono text-[10px] font-black uppercase text-white rounded-sm" style="background:${t.accent};">${tag}</div>
           </div>
-
           <div class="my-auto py-6 space-y-4">
             <h2 class="font-serif-news text-4xl font-black leading-[1.12] tracking-tight">${renderedHeadline}</h2>
             <p class="font-sans text-sm font-semibold opacity-75 leading-relaxed border-l-4 pl-3" style="border-color:${t.accent};">${sub}</p>
           </div>
-
-          <div class="grid grid-cols-3 gap-3 opacity-45 pt-4 border-t" style="border-color:${t.border};">
-            <div class="space-y-1.5">
-              <div class="h-2 w-full bg-current opacity-60"></div>
-              <div class="h-2 w-5/6 bg-current opacity-40"></div>
-              <div class="h-2 w-4/6 bg-current opacity-40"></div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="h-2 w-full bg-current opacity-60"></div>
-              <div class="h-2 w-3/4 bg-current opacity-40"></div>
-              <div class="h-2 w-5/6 bg-current opacity-40"></div>
-            </div>
-            <div class="space-y-1.5">
-              <div class="h-2 w-full bg-current opacity-60"></div>
-              <div class="h-2 w-5/6 bg-current opacity-40"></div>
-              <div class="h-2 w-2/3 bg-current opacity-40"></div>
-            </div>
+          <div class="grid grid-cols-3 gap-3 opacity-35 pt-4 border-t" style="border-color:${t.border};">
+            <div class="space-y-1.5"><div class="h-2 bg-current"></div><div class="h-2 w-4/5 bg-current"></div></div>
+            <div class="space-y-1.5"><div class="h-2 bg-current"></div><div class="h-2 w-3/4 bg-current"></div></div>
+            <div class="space-y-1.5"><div class="h-2 bg-current"></div><div class="h-2 w-5/6 bg-current"></div></div>
           </div>
         </div>`;
     }
 
     // =========================================================================
-    // 18-SCENE CHOREOGRAPHY (4-8s EACH, DUAL LAYER: BG SNAPSHOT + FG GRAPHICS)
+    // 18 CINEMA SCENES (REAL SAVED ASSETS PRE-WIRED + BORDERLESS TYPOGRAPHY)
     // =========================================================================
     const BASE_DURATION = 115;
 
     const SCENES = [
-      // HOOK (0-8s)
+      // HOOK
       {
-        id: 1, phase: 0, phaseName: "HOOK", start: 0, end: 4, glow: "#EF4444",
-        title: "Shockwave Alert: 10X Worse",
+        id: 1, phase: 0, phaseName: "HOOK", start: 0, end: 4, glow: "#EF4444", sfx: "boom",
+        defaultBgUrl: "./assets/asset_00_cover_wallstreet_vs_shield.jpg", bgClass: "cam-in",
+        title: "Shockwave: 10X Worse",
         caption: "Humaari economy ke saath pichle mahino mein kuch aisa ho sakta tha...",
-        renderBG: () => makeNewspaperBG({
-          paper: "GLOBAL MACRO WIRE", date: "FLASH BRIEF", tag: "MARKET ALERT",
-          headline: "SYSTEMIC LIQUIDITY SHOCK THREATENS EMERGING MARKETS",
-          highlight: "LIQUIDITY SHOCK",
-          sub: "Capital flight models point to unprecedented volatility across Asian equities.",
-          tone: "crimson", pan: "a"
-        }),
         renderFG: () => `
-          <div class="flex flex-col items-center justify-center text-center space-y-5">
-            <div class="anim-drop-1 px-3 py-1 rounded-full bg-red-500/25 border border-red-500/60 text-red-300 font-mono text-xs font-bold tracking-widest flex items-center gap-2 backdrop-blur-md">
-              <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> SYSTEMIC ALERT
-            </div>
+          <div class="flex flex-col items-center justify-center text-center space-y-4">
+            <div class="anim-drop-1 text-xs font-mono font-bold tracking-[0.25em] text-red-400 uppercase cine-shadow">SYSTEMIC EMERGENCY</div>
             <div class="anim-glitch">
-              <div class="anim-drop-2 text-7xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-red-200 to-red-500 drop-shadow-[0_0_30px_rgba(239,68,68,0.7)]">
+              <div class="anim-drop-2 text-8xl font-black tracking-tighter text-white cine-shadow">
                 <span class="odo" data-target="10" data-suffix="X">0X</span>
               </div>
-              <div class="anim-drop-3 text-3xl font-black tracking-tight text-white uppercase mt-1 drop-shadow-lg">WORSE CRISIS</div>
+              <div class="anim-drop-3 text-3xl font-black tracking-tight text-red-500 uppercase cine-shadow">MORE DEVASTATING</div>
             </div>
-            <div class="anim-up-2 w-full max-w-[340px] h-24 fg-glass rounded-2xl border border-red-500/30 p-3">
+            <div class="anim-up-2 w-full max-w-[330px] h-20">
               <svg viewBox="0 0 340 90" class="w-full h-full overflow-visible">
-                <path d="M 10 18 L 75 24 L 125 14 L 185 48 L 245 42 L 325 82" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round" class="svg-draw-fast" />
+                <path d="M 10 18 L 75 24 L 125 14 L 185 48 L 245 42 L 325 82" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round" class="svg-draw-fast" />
                 <circle cx="325" cy="82" r="6" fill="#EF4444" class="animate-ping" />
               </svg>
             </div>
           </div>`
       },
       {
-        id: 2, phase: 0, phaseName: "HOOK", start: 4, end: 8, glow: "#EF4444",
+        id: 2, phase: 0, phaseName: "HOOK", start: 4, end: 8, glow: "#EF4444", sfx: "shutter",
         title: "2008 Crash vs 1998 Sanctions",
         caption: "jo 2008 ke crash ya 1998 ke sanctions se bhi 10 guna zyada bhayanak hota!",
         renderBG: () => makeNewspaperBG({
-          paper: "MARKET ARCHIVES", date: "1998 & 2008", tag: "HISTORICAL PRECEDENT",
-          headline: "FROM SANCTIONS TO LEHMAN: INDIA'S DARKEST CRASHES",
-          highlight: "DARKEST CRASHES",
-          sub: "Archival records show rapid foreign exits wiped out 36% to 64% of index value.",
-          tone: "vintage", pan: "b"
+          paper: "MARKET ARCHIVES", date: "1998 & 2008", tag: "PRECEDENT",
+          headline: "FROM SANCTIONS TO LEHMAN: INDIA'S DARKEST CRASHES", highlight: "DARKEST CRASHES",
+          sub: "Archival records show rapid foreign exits wiped out 36% to 64% of index value.", tone: "vintage", pan: "out"
         }),
         renderFG: () => `
-          <div class="flex flex-col items-center justify-center space-y-5 w-full">
-            <div class="grid grid-cols-2 gap-3.5 w-full">
-              <div class="anim-drop-2 fg-glass border border-red-500/50 rounded-2xl p-4 text-center shadow-2xl">
-                <div class="text-[11px] font-mono text-red-300 font-bold">2008 CRASH</div>
-                <div class="text-4xl font-black text-red-400 font-mono mt-2 odo" data-target="64" data-prefix="-" data-suffix="%">0%</div>
-                <div class="text-[10px] text-slate-300 mt-1">Lehman Wipeout</div>
+          <div class="flex flex-col items-center justify-center space-y-6 w-full text-center">
+            <div class="grid grid-cols-2 gap-6 w-full">
+              <div class="anim-drop-2">
+                <div class="text-xs font-mono text-red-400 font-bold tracking-widest cine-shadow">2008 CRASH</div>
+                <div class="text-5xl font-black text-white font-mono mt-1 odo cine-shadow" data-target="64" data-prefix="-" data-suffix="%">0%</div>
               </div>
-              <div class="anim-drop-3 fg-glass border border-amber-500/50 rounded-2xl p-4 text-center shadow-2xl">
-                <div class="text-[11px] font-mono text-amber-300 font-bold">1998 SANCTIONS</div>
-                <div class="text-4xl font-black text-amber-400 font-mono mt-2 odo" data-target="36" data-prefix="-" data-suffix="%">0%</div>
-                <div class="text-[10px] text-slate-300 mt-1">Post-Pokhran</div>
+              <div class="anim-drop-3">
+                <div class="text-xs font-mono text-amber-400 font-bold tracking-widest cine-shadow">1998 SANCTIONS</div>
+                <div class="text-5xl font-black text-white font-mono mt-1 odo cine-shadow" data-target="36" data-prefix="-" data-suffix="%">0%</div>
               </div>
             </div>
-            <div class="anim-stamp px-5 py-2.5 rounded-xl bg-red-600 text-white font-black text-sm tracking-wider uppercase shadow-2xl border-2 border-red-200">
+            <div class="anim-stamp px-5 py-2 bg-red-600 text-white font-black text-sm tracking-widest uppercase shadow-2xl">
               10X BIGGER THREAT LOOMING
             </div>
           </div>`
@@ -576,489 +590,380 @@
 
       // THE TRAP (8-30s)
       {
-        id: 3, phase: 1, phaseName: "THE TRAP", start: 8, end: 15, glow: "#F59E0B",
-        title: "1998 Pokhran Sanctions (-36%)",
+        id: 3, phase: 1, phaseName: "THE TRAP", start: 8, end: 15, glow: "#F59E0B", sfx: "shutter",
+        defaultBgUrl: "./assets/images.jpg", bgClass: "cam-in",
+        title: "1998 Pokhran Sanctions (Vajpayee & Kalam)",
         caption: "1998 mein jab Bharat ne Pokhran test kiya, America aur West ne sanctions thop kar Sensex ko 36% crash kar diya.",
-        renderBG: () => makeNewspaperBG({
-          paper: "NEW DELHI TIMES", date: "MAY 12, 1998", tag: "NUCLEAR SANCTIONS",
-          headline: "INDIA TESTS NUCLEAR DEVICE AT POKHRAN; US IMPOSES SANCTIONS",
-          highlight: "US IMPOSES SANCTIONS",
-          sub: "Western powers freeze credit lines and pull capital as Sensex plunges sharply.",
-          tone: "vintage", pan: "a"
-        }),
         renderFG: () => `
-          <div class="w-full space-y-4">
-            <div class="anim-drop-1 fg-glass border-l-4 border-amber-400 rounded-r-xl p-3.5">
-              <div class="text-[10px] font-mono text-amber-300 font-bold">MAY 1998 &bull; POKHRAN TEST</div>
-              <div class="text-lg font-black text-white">WESTERN ECONOMIC SANCTIONS</div>
+          <div class="w-full space-y-6">
+            <div class="anim-drop-1">
+              <span class="px-2 py-0.5 bg-amber-400 text-slate-950 font-mono text-[10px] font-black uppercase">MAY 1998 &bull; POKHRAN-II</span>
+              <div class="text-3xl font-black text-white leading-tight mt-2 cine-shadow">US &amp; WEST IMPOSE SANCTIONS</div>
             </div>
-            <div class="anim-up-1 fg-glass border border-red-500/40 rounded-2xl p-4">
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-xs font-mono text-slate-300">SENSEX DRAWDOWN</span>
-                <span class="text-3xl font-black text-red-400 font-mono odo" data-target="36" data-prefix="-" data-suffix="%">0%</span>
+            <div class="anim-up-1 space-y-2">
+              <div class="flex justify-between items-baseline">
+                <span class="text-xs font-mono font-bold text-slate-200 cine-shadow">BSE SENSEX DROP</span>
+                <span class="text-5xl font-black text-red-500 font-mono odo cine-shadow" data-target="36" data-prefix="-" data-suffix="%">0%</span>
               </div>
-              <svg viewBox="0 0 360 130" class="w-full h-32">
-                <line x1="0" y1="30" x2="360" y2="30" stroke="#475569" stroke-dasharray="4 4" />
-                <path d="M 10 25 L 80 35 L 140 65 L 210 55 L 270 95 L 345 115" fill="none" stroke="#EF4444" stroke-width="4.5" stroke-linecap="round" class="svg-draw" />
-                <circle cx="345" cy="115" r="5.5" fill="#EF4444" />
+              <svg viewBox="0 0 360 110" class="w-full h-28 overflow-visible">
+                <path d="M 10 15 L 85 28 L 145 55 L 210 48 L 275 86 L 345 102" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round" class="svg-draw" />
+                <circle cx="345" cy="102" r="6" fill="#EF4444" />
               </svg>
             </div>
           </div>`
       },
       {
-        id: 4, phase: 1, phaseName: "THE TRAP", start: 15, end: 21, glow: "#EF4444",
+        id: 4, phase: 1, phaseName: "THE TRAP", start: 15, end: 21, glow: "#EF4444", sfx: "boom",
         title: "2008 Lehman Collapse (-64%)",
         caption: "2008 mein unke khud ke bank doobe, lekin unhone India se paisa nikaal kar Sensex ko 64% dharashayi kar diya!",
         renderBG: () => makeNewspaperBG({
           paper: "WALL STREET JOURNAL", date: "SEPT 15, 2008", tag: "BANKING COLLAPSE",
-          headline: "LEHMAN FILES BANKRUPTCY IN HISTORIC WALL STREET MELTDOWN",
-          highlight: "LEHMAN FILES BANKRUPTCY",
-          sub: "Panic forces global hedge funds to liquidate emerging market holdings across Dalal Street.",
-          tone: "crimson", pan: "b"
+          headline: "LEHMAN FILES BANKRUPTCY IN HISTORIC WALL STREET MELTDOWN", highlight: "LEHMAN FILES BANKRUPTCY",
+          sub: "Panic forces global hedge funds to liquidate emerging market holdings.", tone: "crimson", pan: "out"
         }),
         renderFG: () => `
-          <div class="w-full space-y-4">
-            <div class="anim-drop-1 fg-glass border border-red-500/50 rounded-xl p-3.5 flex items-center justify-between">
-              <div>
-                <div class="text-[10px] font-mono text-red-300 uppercase">2008 CONTAGION</div>
-                <div class="text-lg font-black text-white">FII EXIT: ₹47,000 CRORE</div>
-              </div>
-              <i class="fa-solid fa-building-columns text-2xl text-red-400 anim-glitch"></i>
+          <div class="w-full space-y-5">
+            <div class="anim-drop-1">
+              <div class="text-xs font-mono font-bold text-red-400 tracking-widest cine-shadow">2008 GLOBAL CRISIS</div>
+              <div class="text-3xl font-black text-white cine-shadow">FII EXIT: ₹47,000 CRORE</div>
             </div>
-            <div class="anim-up-1 fg-glass border border-red-500/40 rounded-2xl p-4">
-              <div class="flex justify-between items-baseline mb-1">
-                <span class="text-xs font-mono text-slate-300">21,206 ➔ 7,697</span>
-                <span class="text-3xl font-black text-red-500 font-mono odo" data-target="64" data-prefix="-" data-suffix="%">0%</span>
+            <div class="anim-up-1 space-y-2">
+              <div class="flex justify-between items-baseline">
+                <span class="text-sm font-mono text-slate-200 cine-shadow">21,206 ➔ 7,697</span>
+                <span class="text-5xl font-black text-red-500 font-mono odo cine-shadow" data-target="64" data-prefix="-" data-suffix="%">0%</span>
               </div>
-              <svg viewBox="0 0 360 145" class="w-full h-36">
-                <path d="M 10 18 L 65 28 L 125 65 L 185 88 L 250 112 L 345 138" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round" class="svg-draw" />
+              <svg viewBox="0 0 360 135" class="w-full h-32 overflow-visible">
+                <path d="M 10 12 L 65 24 L 125 60 L 185 84 L 250 110 L 345 130" fill="none" stroke="#EF4444" stroke-width="5.5" stroke-linecap="round" class="svg-draw" />
               </svg>
             </div>
           </div>`
       },
       {
-        id: 5, phase: 1, phaseName: "THE TRAP", start: 21, end: 26, glow: "#F59E0B",
+        id: 5, phase: 1, phaseName: "THE TRAP", start: 21, end: 26, glow: "#F59E0B", sfx: "whoosh",
         title: "FII Control: 50% Shares & 70% Volume",
         caption: "Yeh weapon isliye chalta tha kyunki Indian market ke 50% tradable shares aur 70% volume par FIIs ka kabza tha.",
         renderBG: () => makeNewspaperBG({
-          paper: "CAPITAL MARKET DATA", date: "OWNERSHIP STRUCTURE", tag: "FII DOMINANCE",
-          headline: "FOREIGN INSTITUTIONAL INVESTORS DOMINATE DALAL STREET LIQUIDITY",
-          highlight: "DOMINATE DALAL STREET",
-          sub: "Over half of free-float equities and majority daily volume sit in foreign hands.",
-          tone: "terminal", pan: "a"
+          paper: "CAPITAL MARKET DATA", date: "OWNERSHIP STRUCTURE", tag: "FII CONTROL",
+          headline: "FOREIGN INSTITUTIONAL INVESTORS DOMINATE DALAL STREET LIQUIDITY", highlight: "DOMINATE DALAL STREET",
+          sub: "Over half of free-float equities and majority daily volume sit in foreign hands.", tone: "terminal", pan: "in"
         }),
         renderFG: () => `
-          <div class="w-full space-y-5 text-center">
-            <div class="anim-drop-1 inline-block px-3 py-1 rounded bg-amber-500/25 border border-amber-400/50 text-amber-300 font-mono text-[10px] font-bold uppercase tracking-widest backdrop-blur">WALL STREET LEVERAGE</div>
+          <div class="w-full space-y-6 text-center">
+            <div class="anim-drop-1 text-xs font-mono font-bold text-amber-400 tracking-[0.22em] uppercase cine-shadow">WALL STREET LEVERAGE</div>
             <div class="grid grid-cols-2 gap-4">
-              <div class="anim-up-1 fg-glass border border-amber-500/40 rounded-2xl p-4 flex flex-col items-center">
-                <svg viewBox="0 0 120 120" class="w-28 h-28 -rotate-90">
-                  <circle cx="60" cy="60" r="46" fill="none" stroke="#1e293b" stroke-width="12" />
-                  <circle cx="60" cy="60" r="46" fill="none" stroke="#F59E0B" stroke-width="12" stroke-dasharray="289" stroke-dashoffset="144" class="svg-draw-fast" />
+              <div class="anim-up-1 flex flex-col items-center">
+                <svg viewBox="0 0 120 120" class="w-32 h-32 -rotate-90">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="11" />
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#F59E0B" stroke-width="11" stroke-dasharray="289" stroke-dashoffset="144" class="svg-draw-fast" />
                 </svg>
-                <div class="text-3xl font-black text-amber-400 font-mono -mt-20 mb-10 odo" data-target="50" data-suffix="%">0%</div>
-                <div class="text-xs font-bold text-white">Tradable Shares</div>
+                <div class="text-4xl font-black text-amber-400 font-mono -mt-22 mb-10 odo cine-shadow" data-target="50" data-suffix="%">0%</div>
+                <div class="text-xs font-bold text-white uppercase tracking-wider cine-shadow">Tradable Shares</div>
               </div>
-              <div class="anim-up-2 fg-glass border border-red-500/40 rounded-2xl p-4 flex flex-col items-center">
-                <svg viewBox="0 0 120 120" class="w-28 h-28 -rotate-90">
-                  <circle cx="60" cy="60" r="46" fill="none" stroke="#1e293b" stroke-width="12" />
-                  <circle cx="60" cy="60" r="46" fill="none" stroke="#EF4444" stroke-width="12" stroke-dasharray="289" stroke-dashoffset="87" class="svg-draw-fast" />
+              <div class="anim-up-2 flex flex-col items-center">
+                <svg viewBox="0 0 120 120" class="w-32 h-32 -rotate-90">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="11" />
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#EF4444" stroke-width="11" stroke-dasharray="289" stroke-dashoffset="87" class="svg-draw-fast" />
                 </svg>
-                <div class="text-3xl font-black text-red-400 font-mono -mt-20 mb-10 odo" data-target="70" data-suffix="%">0%</div>
-                <div class="text-xs font-bold text-white">Daily Volume</div>
+                <div class="text-4xl font-black text-red-500 font-mono -mt-22 mb-10 odo cine-shadow" data-target="70" data-suffix="%">0%</div>
+                <div class="text-xs font-bold text-white uppercase tracking-wider cine-shadow">Daily Volume</div>
               </div>
             </div>
           </div>`
       },
       {
-        id: 6, phase: 1, phaseName: "THE TRAP", start: 26, end: 30, glow: "#EF4444",
+        id: 6, phase: 1, phaseName: "THE TRAP", start: 26, end: 30, glow: "#EF4444", sfx: "boom",
         title: "Capital Exit = Market on Knees",
         caption: "Rule simple tha—India tarakki kare, foreign capital kheench kar inki economy ko ghutno par le aao.",
         renderBG: () => makeNewspaperBG({
           paper: "GEOPOLITICAL BRIEF", date: "MONETARY LEVERAGE", tag: "CAPITAL WEAPON",
-          headline: "EMERGING ECONOMIES REMAIN VULNERABLE TO HOT MONEY OUTFLOWS",
-          highlight: "HOT MONEY OUTFLOWS",
-          sub: "Sudden capital flight triggers currency pressure and sharp index corrections.",
-          tone: "crimson", pan: "b"
+          headline: "EMERGING ECONOMIES REMAIN VULNERABLE TO HOT MONEY OUTFLOWS", highlight: "HOT MONEY OUTFLOWS",
+          sub: "Sudden capital flight triggers currency pressure and sharp index corrections.", tone: "crimson", pan: "out"
         }),
         renderFG: () => `
-          <div class="w-full flex flex-col items-center justify-center text-center space-y-5">
-            <div class="anim-drop-1 fg-glass border border-red-500/40 rounded-2xl p-6 w-full">
-              <div class="text-xs font-mono font-bold text-red-400 tracking-widest uppercase mb-2">THE 30-YEAR RULE</div>
-              <div class="text-3xl font-black text-white leading-tight">
-                PULL FOREIGN CAPITAL<br/><span class="text-red-500">&darr; &darr; &darr;</span><br/>FORCE INDIA TO ITS KNEES
-              </div>
+          <div class="w-full text-center space-y-3">
+            <div class="anim-drop-1 text-xs font-mono font-bold text-red-400 tracking-[0.25em] uppercase cine-shadow">THE 30-YEAR RULE</div>
+            <div class="anim-drop-2 text-4xl font-black text-white leading-tight cine-shadow">
+              PULL CAPITAL<br/><span class="text-red-500">&darr; &darr; &darr;</span><br/>INDIA ON KNEES
             </div>
           </div>`
       },
 
-      // THE ATTACK & MAURITIUS RULE (30-55s)
+      // THE ATTACK (30-55s)
       {
-        id: 7, phase: 2, phaseName: "THE ATTACK", start: 30, end: 36, glow: "#F59E0B",
-        title: "Dec 2025: 86,159 ATH & 7% GDP",
+        id: 7, phase: 2, phaseName: "THE ATTACK", start: 30, end: 36, glow: "#F59E0B", sfx: "shutter",
+        defaultBgUrl: "./assets/KoshaCapital_SENSEX_1Y_2026-12-01.png", bgClass: "cam-chart-peak",
+        title: "Dec 2025: Sensex 86,159 ATH & 7% GDP",
         caption: "December 2025 mein Sensex 86,159 ke all-time high par tha aur India 7% growth ke saath world ki fastest growing economy.",
-        renderBG: () => makeNewspaperBG({
-          paper: "THE ECONOMIC TIMES", date: "DECEMBER 2025", tag: "RECORD PEAK",
-          headline: "SENSEX TOUCHES HISTORIC 86,159 AS INDIA LEADS WORLD AT 7% GDP",
-          highlight: "HISTORIC 86,159",
-          sub: "Sustained macro expansion puts Mumbai markets at unprecedented valuations.",
-          tone: "terminal", pan: "a"
-        }),
         renderFG: () => `
-          <div class="w-full space-y-4">
-            <div class="fg-glass border border-amber-500/40 rounded-2xl p-4 flex items-center justify-between">
+          <div class="w-full space-y-6">
+            <div class="flex items-end justify-between">
               <div class="anim-drop-1">
-                <div class="text-[10px] font-mono text-amber-400 font-bold">DEC 2025 &bull; ALL-TIME HIGH</div>
-                <div class="text-4xl font-black text-white font-mono odo" data-target="86159" data-comma="true">0</div>
+                <div class="text-xs font-mono text-amber-400 font-bold tracking-wider cine-shadow">DEC 2025 &bull; ALL-TIME HIGH</div>
+                <div class="text-5xl font-black text-white font-mono odo cine-shadow" data-target="86159" data-comma="true">0</div>
               </div>
-              <div class="anim-drop-2 px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-center">
-                <div class="text-2xl font-black text-emerald-400 font-mono odo" data-target="7" data-suffix="%">0%</div>
-                <div class="text-[9px] font-mono font-bold text-emerald-200 uppercase">GDP GROWTH</div>
+              <div class="anim-drop-2 text-right">
+                <div class="text-3xl font-black text-emerald-400 font-mono odo cine-shadow" data-target="7" data-suffix="%">0%</div>
+                <div class="text-[10px] font-mono font-bold text-emerald-200 uppercase cine-shadow">GDP GROWTH</div>
               </div>
             </div>
-            <div class="fg-glass border border-amber-500/30 rounded-2xl p-4">
-              <svg viewBox="0 0 360 140" class="w-full h-36 overflow-visible">
-                <path d="M 10 128 L 75 110 L 135 90 L 205 68 L 270 42 L 342 12" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" class="svg-draw" />
-                <circle cx="342" cy="12" r="7" fill="#FDE047" />
-              </svg>
+            <div class="anim-up-2 inline-block px-3 py-1 bg-amber-400 text-slate-950 font-mono text-xs font-black uppercase shadow-xl">
+              FASTEST GROWING MAJOR ECONOMY
             </div>
           </div>`
       },
       {
-        id: 8, phase: 2, phaseName: "THE ATTACK", start: 36, end: 43, glow: "#F59E0B",
+        id: 8, phase: 2, phaseName: "THE ATTACK", start: 36, end: 43, glow: "#F59E0B", sfx: "whoosh",
         title: "Tax Hike + SEBI UBO (Mauritius/Cayman)",
         caption: "Pehle Bharat ne capital gains tax badhaya, phir SEBI ne UBO mandate laakar Mauritius aur Cayman Islands ke shell funds par transparency strict kar di.",
         renderBG: () => makeNewspaperBG({
-          paper: "SEBI REGULATORY GAZETTE", date: "UBO CIRCULAR", tag: "TRANSPARENCY MANDATE",
-          headline: "SEBI TIGHTENS UBO NORMS ON MAURITIUS AND CAYMAN SHELL FUNDS",
-          highlight: "MAURITIUS AND CAYMAN",
-          sub: "Beneficial ownership disclosures made mandatory alongside higher STCG/LTCG tax rates.",
-          tone: "vintage", pan: "b"
+          paper: "SEBI REGULATORY GAZETTE", date: "UBO CIRCULAR", tag: "TRANSPARENCY",
+          headline: "SEBI TIGHTENS UBO NORMS ON MAURITIUS AND CAYMAN SHELL FUNDS", highlight: "MAURITIUS AND CAYMAN",
+          sub: "Beneficial ownership disclosures made mandatory alongside higher STCG/LTCG tax rates.", tone: "vintage", pan: "in"
         }),
         renderFG: () => `
-          <div class="w-full space-y-3.5">
-            <div class="anim-drop-1 fg-glass border border-amber-500/50 rounded-xl p-3.5 flex items-center justify-between">
-              <div>
-                <div class="text-[10px] font-mono text-amber-400">UNION BUDGET</div>
-                <div class="text-base font-black text-white">CAPITAL GAINS TAX HIKE</div>
-              </div>
-              <span class="px-2 py-1 rounded bg-red-500/25 text-red-300 font-mono text-xs font-black">STCG 20%</span>
+          <div class="w-full space-y-5">
+            <div class="anim-drop-1 border-l-4 border-red-500 pl-4">
+              <div class="text-[11px] font-mono text-red-400 font-bold cine-shadow">SLAP #1 &bull; BUDGET</div>
+              <div class="text-2xl font-black text-white cine-shadow">CAPITAL GAINS TAX HIKE</div>
             </div>
-            <div class="anim-drop-2 fg-glass border border-amber-500/50 rounded-xl p-3.5 flex items-center justify-between">
-              <div>
-                <div class="text-[10px] font-mono text-amber-400">SEBI ORDER</div>
-                <div class="text-base font-black text-white">UBO MANDATE STRICT</div>
-              </div>
-              <span class="px-2 py-1 rounded bg-amber-500/25 text-amber-300 font-mono text-xs font-black">SHELL AUDIT</span>
+            <div class="anim-drop-2 border-l-4 border-amber-400 pl-4">
+              <div class="text-[11px] font-mono text-amber-400 font-bold cine-shadow">SLAP #2 &bull; SEBI MANDATE</div>
+              <div class="text-2xl font-black text-white cine-shadow">STRICT UBO DISCLOSURE</div>
             </div>
-            <div class="anim-up-2 fg-glass border border-slate-700 rounded-2xl p-4">
-              <div class="flex justify-around items-center">
-                <div class="flex flex-col items-center gap-1.5">
-                  <div class="w-4 h-4 rounded-full bg-red-500 relative flex items-center justify-center"><span class="absolute w-8 h-8 rounded-full border border-red-500 animate-ping"></span></div>
-                  <span class="text-xs font-mono font-bold text-red-300">MAURITIUS</span>
-                </div>
-                <svg viewBox="0 0 100 20" class="w-24 h-5"><path d="M 5 10 L 95 10" stroke="#F59E0B" stroke-dasharray="4 4" stroke-width="2" class="svg-draw-fast"/></svg>
-                <div class="flex flex-col items-center gap-1.5">
-                  <div class="w-4 h-4 rounded-full bg-red-500 relative flex items-center justify-center"><span class="absolute w-8 h-8 rounded-full border border-red-500 animate-ping"></span></div>
-                  <span class="text-xs font-mono font-bold text-red-300">CAYMAN ISLANDS</span>
-                </div>
+            <div class="anim-up-2 flex items-center gap-6 pt-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
+                <span class="text-sm font-mono font-black text-red-300 cine-shadow">MAURITIUS</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
+                <span class="text-sm font-mono font-black text-red-300 cine-shadow">CAYMAN ISLANDS</span>
               </div>
             </div>
           </div>`
       },
       {
-        id: 9, phase: 2, phaseName: "THE ATTACK", start: 43, end: 49, glow: "#EF4444",
+        id: 9, phase: 2, phaseName: "THE ATTACK", start: 43, end: 49, glow: "#EF4444", sfx: "whoosh",
         title: "China Bazooka Stimulus Rotation",
         caption: "Isi dauran China ne 'Bazooka Stimulus' announce kiya.",
         renderBG: () => makeNewspaperBG({
-          paper: "FINANCIAL TIMES ASIA", date: "BEIJING DESK", tag: "STIMULUS BLITZ",
-          headline: "CHINA UNLEASHES 'BAZOOKA STIMULUS' TO LURE GLOBAL FUNDS",
-          highlight: "BAZOOKA STIMULUS",
-          sub: "Cheap Chinese valuations trigger rapid emerging market capital rotation.",
-          tone: "crimson", pan: "a"
+          paper: "FINANCIAL TIMES ASIA", date: "BEIJING DESK", tag: "STIMULUS",
+          headline: "CHINA UNLEASHES 'BAZOOKA STIMULUS' TO LURE GLOBAL FUNDS", highlight: "BAZOOKA STIMULUS",
+          sub: "Cheap Chinese valuations trigger rapid emerging market capital rotation.", tone: "crimson", pan: "out"
         }),
         renderFG: () => `
-          <div class="w-full space-y-4 text-center">
-            <div class="anim-drop-2 fg-glass border border-red-500/50 rounded-2xl p-5 shadow-2xl">
-              <div class="text-xs font-mono text-amber-400 font-bold mb-1">GLOBAL ROTATION TRIGGER</div>
-              <div class="text-3xl font-black text-white tracking-tight">"BAZOOKA STIMULUS"</div>
-              <div class="text-xs text-slate-300 mt-2">Wall Street Pivots Out of Expensive Indian Equities</div>
-            </div>
-            <div class="anim-up-1 fg-glass border border-slate-700 rounded-xl p-3.5 flex items-center justify-around">
-              <div class="text-xs font-mono font-bold text-red-300">INDIA (SELL)</div>
+          <div class="w-full space-y-5 text-center">
+            <div class="anim-drop-1 text-xs font-mono text-amber-400 font-bold tracking-[0.2em] cine-shadow">CAPITAL ROTATION</div>
+            <div class="anim-drop-2 text-4xl font-black text-white tracking-tight cine-shadow">"BAZOOKA STIMULUS"</div>
+            <div class="anim-up-1 flex items-center justify-center gap-4 pt-2">
+              <span class="text-sm font-mono font-black text-red-400 cine-shadow">INDIA (SELL)</span>
               <svg viewBox="0 0 120 30" class="w-28 h-8">
-                <path d="M 10 20 Q 60 2 110 20" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round" class="svg-draw-fast" />
-                <polygon points="110,20 100,15 103,24" fill="#EF4444" />
+                <path d="M 10 20 Q 60 2 110 20" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round" class="svg-draw-fast" />
+                <polygon points="110,20 100,14 103,25" fill="#EF4444" />
               </svg>
-              <div class="text-xs font-mono font-bold text-amber-400">CHINA (BUY)</div>
+              <span class="text-sm font-mono font-black text-amber-400 cine-shadow">CHINA (BUY)</span>
             </div>
           </div>`
       },
       {
-        id: 10, phase: 2, phaseName: "THE ATTACK", start: 49, end: 55, glow: "#EF4444",
-        title: "₹1.6 Lakh Crore Record FII Dump",
+        id: 10, phase: 2, phaseName: "THE ATTACK", start: 49, end: 55, glow: "#EF4444", sfx: "boom",
+        defaultBgUrl: "./assets/images%20(1).jpg", bgClass: "cam-vscroll",
+        title: "₹1.6 Lakh Crore Record FII Dump (NSDL Table)",
         caption: "China rally aur Indian market ko short karne ke irade se foreign institutions ne 1.6 lakh crore ka record dump mara!",
-        renderBG: () => makeNewspaperBG({
-          paper: "BLOOMBERG TERMINAL", date: "FII FLOW TRACKER", tag: "RECORD SELL-OFF",
-          headline: "FOREIGN FUNDS UNLOAD RECORD ₹1.6 LAKH CRORE IN INDIAN EQUITIES",
-          highlight: "₹1.6 LAKH CRORE",
-          sub: "Aggressive index short positions built alongside massive cash market selling.",
-          tone: "crimson", pan: "b"
-        }),
         renderFG: () => `
           <div class="w-full text-center space-y-4">
-            <div class="anim-drop-2 fg-glass border-2 border-red-500/60 rounded-2xl p-6 shadow-2xl">
-              <div class="text-xs font-mono font-bold text-red-400 tracking-widest uppercase mb-2">RECORD FII SELL-OFF</div>
-              <div class="text-5xl font-black text-red-500 font-mono tracking-tight">
-                ₹<span class="odo" data-target="160000" data-comma="true">0</span>+
-              </div>
-              <div class="text-xl font-black text-white font-mono mt-1">CRORE DUMPED</div>
+            <div class="anim-drop-1 text-xs font-mono font-bold text-red-400 tracking-[0.22em] uppercase cine-shadow">NSDL VERIFIED RECORD DUMP</div>
+            <div class="anim-drop-2 text-6xl font-black text-red-500 font-mono tracking-tight cine-shadow">
+              ₹<span class="odo" data-target="160000" data-comma="true">0</span>+
             </div>
-            <div class="anim-up-2 flex justify-center gap-3">
-              <span class="px-3 py-1.5 rounded-lg fg-glass border border-red-500/40 text-red-300 font-mono text-xs font-bold">HEAVY SHORTS</span>
-              <span class="px-3 py-1.5 rounded-lg fg-glass border border-slate-700 text-slate-200 font-mono text-xs font-bold">3.4X BIGGER THAN 2008</span>
+            <div class="anim-drop-3 text-2xl font-black text-white font-mono cine-shadow">CRORE SOLD OFF</div>
+            <div class="anim-stamp inline-block px-4 py-1.5 bg-red-600 text-white font-mono text-xs font-black tracking-wider uppercase shadow-2xl">
+              3.4X BIGGER THAN 2008
             </div>
           </div>`
       },
 
-      // THE SHIFT & RETAIL SHIELD (55-85s)
+      // THE RETAIL SHIELD (55-85s)
       {
-        id: 11, phase: 3, phaseName: "THE SHIELD", start: 55, end: 62, glow: "#F59E0B",
+        id: 11, phase: 3, phaseName: "THE SHIELD", start: 55, end: 62, glow: "#F59E0B", sfx: "boom",
+        defaultBgUrl: "./assets/KoshaCapital_SENSEX_1Y_2026-12-01.png", bgClass: "cam-chart-floor",
         title: "50,000 Crash Target vs 71,292 Floor",
         caption: "2008 ki tarah is baar bhi market ko 40 se 50% crash hokar 50,000 par tootna chahiye tha. Lekin fall sirf 17% par ruk gaya aur Sensex 71,292 ke floor par sambhal gaya!",
-        renderBG: () => makeNewspaperBG({
-          paper: "DALAL STREET JOURNAL", date: "THE 71,292 FLOOR", tag: "CRASH DEFIED",
-          headline: "PREDICTIONS OF 50,000 CRASH FAIL AS SENSEX HOLDS 71,292 FLOOR",
-          highlight: "50,000 CRASH FAIL",
-          sub: "Instead of a 45% historical meltdown, drawdown stays capped at just 17.2%.",
-          tone: "terminal", pan: "a"
-        }),
         renderFG: () => `
           <div class="w-full space-y-3">
-            <div class="fg-glass border border-slate-700 rounded-2xl p-4 relative">
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-[10px] font-mono text-red-400 font-bold">TARGET: 50,000 (-45%)</span>
-                <span class="text-[10px] font-mono text-emerald-400 font-bold">FLOOR: 71,292 (-17%)</span>
-              </div>
-              <svg viewBox="0 0 360 185" class="w-full h-44 overflow-visible">
-                <path d="M 15 20 L 90 50 L 160 88 L 235 92 L 330 88" fill="none" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" class="svg-draw-fast" />
-                <path d="M 160 88 L 240 135 L 335 172" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="6 5" class="svg-draw-delay" />
-                <line x1="10" y1="94" x2="350" y2="94" stroke="#F59E0B" stroke-width="3.5" />
-                <text x="16" y="112" fill="#FDE047" font-size="11" font-family="JetBrains Mono" font-weight="bold">SHIELD FLOOR: 71,292 (-17%)</text>
-                <text x="195" y="180" fill="#EF4444" font-size="10" font-family="JetBrains Mono" font-weight="bold">50k CRASH PREVENTED</text>
-              </svg>
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-mono text-red-400 font-black cine-shadow">TARGET: 50,000 (-45%)</span>
+              <span class="text-xs font-mono text-emerald-400 font-black cine-shadow">FLOOR: 71,292 (-17%)</span>
             </div>
+            <svg viewBox="0 0 360 175" class="w-full h-44 overflow-visible">
+              <path d="M 15 15 L 90 48 L 160 88 L 235 92 L 330 88" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" class="svg-draw-fast" />
+              <path d="M 160 88 L 240 135 L 335 170" fill="none" stroke="#EF4444" stroke-width="3" stroke-dasharray="7 5" class="svg-draw-delay" />
+              <line x1="10" y1="94" x2="350" y2="94" stroke="#FDE047" stroke-width="4" />
+              <text x="16" y="114" fill="#FDE047" font-size="12" font-family="JetBrains Mono" font-weight="bold">SHIELD FLOOR: 71,292</text>
+              <text x="190" y="176" fill="#EF4444" font-size="11" font-family="JetBrains Mono" font-weight="bold">50k CRASH PREVENTED</text>
+            </svg>
           </div>`
       },
       {
-        id: 12, phase: 3, phaseName: "THE SHIELD", start: 62, end: 69, glow: "#10B981",
+        id: 12, phase: 3, phaseName: "THE SHIELD", start: 62, end: 69, glow: "#10B981", sfx: "whoosh",
         title: "Demat Boom: 4 Cr ➔ 18.5+ Crore",
         caption: "Kyunki FIIs Bharat ka SIP revolution bhool gaye the. 2020 ke 4 crore Demat accounts 18.5 crore cross kar chuke the,",
         renderBG: () => makeNewspaperBG({
-          paper: "CDSL / NSDL REPORT", date: "RETAIL SURGE", tag: "HISTORIC MILESTONE",
-          headline: "INDIA'S DEMAT ACCOUNTS EXPLODE PAST 18.5 CRORE INVESTORS",
-          highlight: "18.5 CRORE INVESTORS",
-          sub: "Household equity participation jumps 4.5x in under six years.",
-          tone: "emerald", pan: "b"
+          paper: "CDSL / NSDL REPORT", date: "RETAIL SURGE", tag: "MILESTONE",
+          headline: "INDIA'S DEMAT ACCOUNTS EXPLODE PAST 18.5 CRORE INVESTORS", highlight: "18.5 CRORE INVESTORS",
+          sub: "Household equity participation jumps 4.5x in under six years.", tone: "emerald", pan: "in"
         }),
         renderFG: () => `
-          <div class="w-full space-y-4">
-            <div class="fg-glass border border-emerald-500/40 rounded-2xl p-5 space-y-4">
-              <div class="text-center">
-                <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">SILENT REVOLUTION</span>
-                <h3 class="text-lg font-black text-white mt-1.5">DEMAT ACCOUNT SURGE</h3>
+          <div class="w-full space-y-6">
+            <div class="anim-drop-1 text-center">
+              <div class="text-xs font-mono font-bold text-emerald-400 tracking-widest uppercase cine-shadow">THE SILENT REVOLUTION</div>
+              <div class="text-2xl font-black text-white mt-1 cine-shadow">DEMAT ACCOUNTS SURGE</div>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1 cine-shadow"><span class="text-slate-300">2020</span><span class="text-white font-bold">4.0 CRORE</span></div>
+                <div class="w-full h-4 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-sky-400 rounded-full bar-grow-x" style="width:22%;"></div></div>
               </div>
               <div>
-                <div class="flex justify-between text-xs font-mono mb-1.5">
-                  <span class="text-slate-400">MARCH 2020</span>
-                  <span class="text-slate-200 font-bold">4.0 CRORE</span>
-                </div>
-                <div class="w-full h-5 bg-slate-800 rounded-full overflow-hidden">
-                  <div class="h-full bg-sky-500 rounded-full bar-grow-x" style="width: 22%;"></div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between text-xs font-mono mb-1.5">
-                  <span class="text-emerald-400 font-bold">2025 - 2026</span>
-                  <span class="text-emerald-400 font-black text-lg odo" data-target="18.5" data-decimals="1" data-suffix=" CRORE+">0 CRORE+</span>
-                </div>
-                <div class="w-full h-6 bg-slate-800 rounded-full overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-emerald-500 to-green-400 rounded-full bar-grow-x" style="width: 96%;"></div>
-                </div>
+                <div class="flex justify-between text-xs font-mono mb-1 cine-shadow"><span class="text-emerald-400 font-bold">2025 - 2026</span><span class="text-emerald-400 font-black text-xl odo" data-target="18.5" data-decimals="1" data-suffix=" CRORE+">0 CRORE+</span></div>
+                <div class="w-full h-5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-500 to-green-300 rounded-full bar-grow-x" style="width:96%;"></div></div>
               </div>
             </div>
           </div>`
       },
       {
-        id: 13, phase: 3, phaseName: "THE SHIELD", start: 69, end: 76, glow: "#10B981",
+        id: 13, phase: 3, phaseName: "THE SHIELD", start: 69, end: 76, glow: "#10B981", sfx: "shutter",
         title: "Monthly SIP Record: ₹25,322 Cr/Month",
         caption: "aur monthly SIP 25,322 crore rupaye ke all-time high par pahunch chuki thi!",
         renderBG: () => makeNewspaperBG({
           paper: "AMFI MONTHLY BULLETIN", date: "RECORD INFLOWS", tag: "SIP FORTRESS",
-          headline: "SYSTEMATIC INVESTMENT PLANS HIT ALL-TIME RECORD ₹25,322 CRORE",
-          highlight: "RECORD ₹25,322 CRORE",
-          sub: "Over 10 crore active monthly auto-debits fuel domestic mutual funds.",
-          tone: "emerald", pan: "a"
+          headline: "SYSTEMATIC INVESTMENT PLANS HIT ALL-TIME RECORD ₹25,322 CRORE", highlight: "RECORD ₹25,322 CRORE",
+          sub: "Over 10 crore active monthly auto-debits fuel domestic mutual funds.", tone: "emerald", pan: "out"
         }),
         renderFG: () => `
-          <div class="w-full text-center space-y-4">
-            <div class="anim-drop-2 fg-glass border-2 border-emerald-500/60 rounded-2xl p-6 shadow-2xl">
-              <div class="text-xs font-mono font-bold text-emerald-400 tracking-widest uppercase mb-2">MONTHLY AUTO-DEBIT ENGINE</div>
-              <div class="text-5xl font-black text-emerald-400 font-mono">
-                ₹<span class="odo" data-target="25322" data-comma="true">0</span>
-              </div>
-              <div class="text-base font-black text-white font-mono mt-1.5">CRORE / MONTH</div>
-              <div class="text-[11px] font-mono text-emerald-300 mt-2">10+ Crore Active Retail SIPs</div>
+          <div class="w-full text-center space-y-3">
+            <div class="anim-drop-1 text-xs font-mono font-bold text-emerald-400 tracking-[0.22em] uppercase cine-shadow">MONTHLY AUTO-DEBIT</div>
+            <div class="anim-drop-2 text-6xl font-black text-emerald-400 font-mono cine-shadow">
+              ₹<span class="odo" data-target="25322" data-comma="true">0</span>
             </div>
+            <div class="anim-drop-3 text-xl font-black text-white font-mono cine-shadow">CRORE / MONTH</div>
+            <div class="anim-up-2 text-xs font-mono text-emerald-300 font-bold cine-shadow">10+ CRORE ACTIVE SIPs</div>
           </div>`
       },
       {
-        id: 14, phase: 3, phaseName: "THE SHIELD", start: 76, end: 85, glow: "#10B981",
+        id: 14, phase: 3, phaseName: "THE SHIELD", start: 76, end: 85, glow: "#10B981", sfx: "whoosh",
         title: "Karnal, Indore, Surat Absorb Wall Street",
         caption: "Karnal, Indore aur Surat ke middle class ne Domestic Funds ko itna cash diya ki unhone foreign funds ki saari equity holdings discount par absorb kar li.",
         renderBG: () => makeNewspaperBG({
-          paper: "BHARAT WEALTH CHRONICLE", date: "TIER-2 & TIER-3 RISE", tag: "B-30 CITIES LEAD",
-          headline: "RETAIL SAVERS FROM KARNAL, INDORE & SURAT ABSORB FII SELLING",
-          highlight: "KARNAL, INDORE & SURAT",
-          sub: "Domestic institutions deploy steady middle-class cash to buy quality stocks at a discount.",
-          tone: "emerald", pan: "b"
+          paper: "BHARAT WEALTH CHRONICLE", date: "B-30 CITIES RISE", tag: "TIER-2 & TIER-3",
+          headline: "RETAIL SAVERS FROM KARNAL, INDORE & SURAT ABSORB FII SELLING", highlight: "KARNAL, INDORE & SURAT",
+          sub: "Domestic institutions deploy steady middle-class cash to buy quality stocks at a discount.", tone: "emerald", pan: "in"
         }),
         renderFG: () => `
-          <div class="w-full space-y-4">
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="anim-up-1 fg-glass border border-emerald-500/60 rounded-xl p-3 text-center">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block animate-ping mb-1"></span>
-                <div class="text-xs font-black text-white">KARNAL</div>
-                <div class="text-[9px] font-mono text-emerald-300">SIP ENGINE</div>
+          <div class="w-full space-y-6 text-center">
+            <div class="grid grid-cols-3 gap-3">
+              <div class="anim-up-1">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block animate-ping mb-1"></span>
+                <div class="text-sm font-black text-white cine-shadow">KARNAL</div>
               </div>
-              <div class="anim-up-2 fg-glass border border-emerald-500/60 rounded-xl p-3 text-center">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block animate-ping mb-1"></span>
-                <div class="text-xs font-black text-white">INDORE</div>
-                <div class="text-[9px] font-mono text-emerald-300">SIP ENGINE</div>
+              <div class="anim-up-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block animate-ping mb-1"></span>
+                <div class="text-sm font-black text-white cine-shadow">INDORE</div>
               </div>
-              <div class="anim-up-2 fg-glass border border-emerald-500/60 rounded-xl p-3 text-center">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block animate-ping mb-1"></span>
-                <div class="text-xs font-black text-white">SURAT</div>
-                <div class="text-[9px] font-mono text-emerald-300">SIP ENGINE</div>
+              <div class="anim-up-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block animate-ping mb-1"></span>
+                <div class="text-sm font-black text-white cine-shadow">SURAT</div>
               </div>
             </div>
-            <div class="anim-stamp bg-gradient-to-r from-emerald-500 to-green-400 text-slate-950 rounded-xl p-3.5 text-center font-black text-xs uppercase tracking-wider shadow-2xl">
-              100% FII HOLDINGS ABSORBED AT DISCOUNT
+            <div class="anim-stamp px-4 py-2 bg-emerald-500 text-slate-950 font-black text-xs uppercase tracking-widest shadow-2xl inline-block">
+              100% FII HOLDINGS ABSORBED
             </div>
           </div>`
       },
 
-      // 84K ROCKET & VERDICT (85-115s)
+      // ROCKET & CONCLUSION (85-115s)
       {
-        id: 15, phase: 4, phaseName: "84K ROCKET", start: 85, end: 92, glow: "#EF4444",
+        id: 15, phase: 4, phaseName: "84K ROCKET", start: 85, end: 92, glow: "#EF4444", sfx: "boom",
         title: "China Stimulus Flop: Hang Seng -17%",
         caption: "Aur yahan FIIs ka sabse bada self-goal ho gaya! China ka stimulus flop hua, Hang Seng 17% toota aur foreign funds trap ho gaye.",
         renderBG: () => makeNewspaperBG({
-          paper: "REUTERS HONG KONG", date: "BREAKING MARKET NEWS", tag: "STIMULUS FLOP",
-          headline: "HANG SENG PLUNGES 17% AS CHINA STIMULUS PACKAGE DISAPPOINTS",
-          highlight: "STIMULUS PACKAGE DISAPPOINTS",
-          sub: "Weak consumer demand leaves foreign momentum funds trapped at highs.",
-          tone: "crimson", pan: "a"
+          paper: "REUTERS HONG KONG", date: "BREAKING NEWS", tag: "STIMULUS FLOP",
+          headline: "HANG SENG PLUNGES 17% AS CHINA STIMULUS PACKAGE DISAPPOINTS", highlight: "STIMULUS PACKAGE DISAPPOINTS",
+          sub: "Weak consumer demand leaves foreign momentum funds trapped at highs.", tone: "crimson", pan: "out"
         }),
         renderFG: () => `
-          <div class="w-full space-y-4">
-            <div class="fg-glass border border-red-500/40 rounded-2xl p-4 relative">
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-xs font-mono font-bold text-red-300">HANG SENG INDEX</span>
-                <span class="text-3xl font-black text-red-500 font-mono odo" data-target="17" data-prefix="-" data-suffix="%">0%</span>
-              </div>
-              <svg viewBox="0 0 360 120" class="w-full h-28">
-                <path d="M 15 20 L 90 35 L 155 30 L 220 82 L 335 110" fill="none" stroke="#EF4444" stroke-width="4.5" stroke-linecap="round" class="svg-draw-fast" />
-              </svg>
-              <div class="anim-stamp absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-6 py-2 border-4 border-red-500 bg-black/85 text-red-500 font-black text-2xl tracking-widest uppercase rounded-lg shadow-2xl">
-                FIIs TRAPPED
-              </div>
+          <div class="w-full space-y-4 relative">
+            <div class="flex justify-between items-center">
+              <span class="text-sm font-mono font-bold text-red-300 cine-shadow">HANG SENG INDEX</span>
+              <span class="text-5xl font-black text-red-500 font-mono odo cine-shadow" data-target="17" data-prefix="-" data-suffix="%">0%</span>
+            </div>
+            <svg viewBox="0 0 360 120" class="w-full h-32 overflow-visible">
+              <path d="M 15 18 L 90 35 L 155 30 L 220 82 L 335 112" fill="none" stroke="#EF4444" stroke-width="5.5" stroke-linecap="round" class="svg-draw-fast" />
+            </svg>
+            <div class="anim-stamp absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-6 py-2 border-4 border-red-500 bg-black/85 text-red-500 font-black text-2xl tracking-widest uppercase shadow-2xl">
+              FIIs TRAPPED
             </div>
           </div>`
       },
       {
-        id: 16, phase: 4, phaseName: "84K ROCKET", start: 92, end: 99, glow: "#F59E0B",
+        id: 16, phase: 4, phaseName: "84K ROCKET", start: 92, end: 99, glow: "#F59E0B", sfx: "shutter",
         title: "Derivatives Stop-Loss Triggered",
         caption: "Upar se Indian market par unke derivatives stop-loss trigger ho gaye.",
         renderBG: () => makeNewspaperBG({
           paper: "F&O DERIVATIVES DESK", date: "SHORT SQUEEZE", tag: "MARGIN CALL",
-          headline: "HEAVY FOREIGN SHORT POSITIONS FACE MASSIVE STOP-LOSS CASCADE",
-          highlight: "STOP-LOSS CASCADE",
-          sub: "Forced short-covering accelerates upward momentum across NSE & BSE.",
-          tone: "terminal", pan: "b"
+          headline: "HEAVY FOREIGN SHORT POSITIONS FACE MASSIVE STOP-LOSS CASCADE", highlight: "STOP-LOSS CASCADE",
+          sub: "Forced short-covering accelerates upward momentum across NSE & BSE.", tone: "terminal", pan: "in"
         }),
         renderFG: () => `
           <div class="w-full space-y-4 text-center">
-            <div class="anim-glitch inline-block px-4 py-1.5 rounded-lg bg-red-600 text-white font-mono text-xs font-black tracking-widest shadow-lg">
+            <div class="anim-glitch inline-block px-4 py-1.5 bg-red-600 text-white font-mono text-xs font-black tracking-widest shadow-2xl">
               MARGIN CALL ALERT
             </div>
-            <div class="anim-drop-2 fg-glass border-2 border-amber-500/60 rounded-2xl p-5 space-y-2 shadow-2xl">
-              <div class="text-xs font-mono text-amber-400">FII INDEX DERIVATIVES</div>
-              <div class="text-2xl font-black text-white">STOP-LOSSES TRIGGERED</div>
-              <div class="text-xs text-emerald-400 font-mono font-bold pt-1">PANIC SHORT-COVERING STARTED</div>
-            </div>
+            <div class="anim-drop-2 text-3xl font-black text-white cine-shadow">STOP-LOSSES TRIGGERED</div>
+            <div class="anim-up-2 text-xs text-emerald-400 font-mono font-bold tracking-widest cine-shadow">PANIC SHORT-COVERING INITIATED</div>
           </div>`
       },
       {
-        id: 17, phase: 4, phaseName: "84K ROCKET", start: 99, end: 107, glow: "#10B981",
+        id: 17, phase: 4, phaseName: "84K ROCKET", start: 99, end: 107, glow: "#10B981", sfx: "boom",
+        defaultBgUrl: "./assets/KoshaCapital_SENSEX_1Y_2026-12-01.png", bgClass: "cam-chart-rocket",
         title: "Sensex Vertical Rocket: 71,292 ➔ 84,000+",
         caption: "Panic short-covering aur retail ki 25,000 crore SIPs ne Sensex ko 71,292 se seedha 84,000 paar ka vertical rocket bana diya!",
-        renderBG: () => makeNewspaperBG({
-          paper: "DALAL STREET EXPRESS", date: "V-SHAPE SURGE", tag: "RECORD REBOUND",
-          headline: "SENSEX ROCKETS PAST 84,000 ON SHORT-COVERING & RETAIL SIP WAVE",
-          highlight: "ROCKETS PAST 84,000",
-          sub: "12,000+ point vertical surge forces sidelined foreign institutions to chase prices higher.",
-          tone: "emerald", pan: "a"
-        }),
         renderFG: () => `
           <div class="w-full space-y-3">
-            <div class="fg-glass border border-emerald-500/50 rounded-2xl p-4">
-              <div class="flex justify-between items-baseline mb-2">
-                <span class="text-3xl font-black text-emerald-400 font-mono odo" data-target="84328" data-comma="true" data-suffix="+">71,292</span>
-                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 font-mono text-xs font-black">+12,000 PTS</span>
-              </div>
-              <svg viewBox="0 0 360 155" class="w-full h-36 overflow-visible">
-                <path d="M 15 140 L 85 135 L 140 112 L 210 70 L 280 32 L 340 10" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" class="svg-draw-fast" />
-                <circle cx="340" cy="10" r="7" fill="#34D399" class="animate-ping" />
-                <text x="15" y="152" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono">71,292 FLOOR</text>
-                <text x="235" y="18" fill="#10B981" font-size="11" font-family="JetBrains Mono" font-weight="bold">84,000+ ROCKET</text>
-              </svg>
+            <div class="flex justify-between items-baseline">
+              <span class="text-5xl font-black text-emerald-400 font-mono odo cine-shadow" data-target="84328" data-comma="true" data-suffix="+">71,292</span>
+              <span class="px-2.5 py-1 bg-emerald-500 text-slate-950 font-mono text-xs font-black shadow-xl">+12,000 PTS</span>
             </div>
+            <svg viewBox="0 0 360 150" class="w-full h-36 overflow-visible">
+              <path d="M 15 138 L 85 132 L 140 110 L 210 68 L 280 30 L 340 8" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round" class="svg-draw-fast" />
+              <circle cx="340" cy="8" r="8" fill="#34D399" class="animate-ping" />
+            </svg>
           </div>`
       },
       {
-        id: 18, phase: 4, phaseName: "VERDICT", start: 107, end: 115, glow: "#F59E0B",
+        id: 18, phase: 4, phaseName: "VERDICT", start: 107, end: 115, glow: "#F59E0B", sfx: "boom",
+        defaultBgUrl: "./assets/asset_00_cover_wallstreet_vs_shield.jpg", bgClass: "cam-out",
         title: "New York Remote Broken — The Big Picture",
         caption: "Conclusion saaf hai: Dalal Street par ab New York ka remote control nahi chalta. Wall Street ki 30 saal puraani monopoly khatam. This is The Big Picture.",
-        renderBG: () => makeNewspaperBG({
-          paper: "THE BIG PICTURE EDITORIAL", date: "NEW ERA", tag: "STRUCTURAL SHIFT",
-          headline: "WALL STREET'S 30-YEAR MONOPOLY ON INDIAN MARKETS OFFICIALLY ENDS",
-          highlight: "MONOPOLY OFFICIALLY ENDS",
-          sub: "Domestic retail liquidity establishes a permanent new foundation on Dalal Street.",
-          tone: "terminal", pan: "b"
-        }),
         renderFG: () => `
-          <div class="w-full text-center fg-glass border border-amber-500/40 rounded-2xl p-6 space-y-5 shadow-2xl">
-            <div class="anim-drop-1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/45 text-red-300 font-mono text-[10px] font-bold">
+          <div class="w-full text-center space-y-6">
+            <div class="anim-drop-1 inline-flex items-center gap-2 px-3 py-1 bg-red-600/90 text-white font-mono text-[10px] font-black tracking-wider">
               <i class="fa-solid fa-link-slash"></i> NEW YORK REMOTE DISCONNECTED
             </div>
-            <div class="anim-drop-2 text-2xl font-black text-white leading-snug">
+            <div class="anim-drop-2 text-3xl font-black text-white leading-snug cine-shadow">
               30-YEAR WALL STREET<br/>MONOPOLY <span class="text-red-500 line-through">ENDED</span>
             </div>
-            <div class="anim-up-2 pt-3 border-t border-amber-500/30">
-              <div class="text-[11px] font-mono text-amber-400 tracking-[0.25em] uppercase mb-1">THIS IS</div>
-              <div class="text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500">
-                THE BIG PICTURE
-              </div>
+            <div class="anim-up-2 pt-3">
+              <div class="text-xs font-mono text-amber-300 tracking-[0.28em] uppercase mb-1 cine-shadow">THIS IS</div>
+              <div class="text-4xl font-black tracking-tight text-amber-400 cine-shadow">THE BIG PICTURE</div>
             </div>
           </div>`
       }
     ];
 
-    // Runtime Scene Configs (Background Snapshot + Foreground Visibility Toggle)
     const sceneConfigs = SCENES.map(s => ({
       id: s.id,
-      customBgUrl: null,
+      customBgUrl: s.defaultBgUrl || null,
       showFg: true
     }));
 
@@ -1091,32 +996,6 @@
     }
     window.addEventListener('resize', scaleReelStage);
 
-    function initParticles() {
-      const canvas = document.getElementById('bg-particles');
-      const ctx = canvas.getContext('2d');
-      const pts = Array.from({ length: 28 }, () => ({
-        x: Math.random() * 450,
-        y: Math.random() * 800,
-        r: Math.random() * 1.8 + 0.5,
-        vy: -(Math.random() * 0.4 + 0.15),
-        alpha: Math.random() * 0.45 + 0.15
-      }));
-
-      function draw() {
-        ctx.clearRect(0, 0, 450, 800);
-        pts.forEach(p => {
-          p.y += p.vy;
-          if (p.y < 0) p.y = 800;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(245, 158, 11, ${p.alpha})`;
-          ctx.fill();
-        });
-        requestAnimationFrame(draw);
-      }
-      draw();
-    }
-
     function getScaledSceneBounds(scene) {
       const ratio = totalDuration / BASE_DURATION;
       return { start: scene.start * ratio, end: scene.end * ratio };
@@ -1138,7 +1017,7 @@
         const useComma = el.dataset.comma === 'true';
         const decimals = parseInt(el.dataset.decimals || '0', 10);
         const startTime = performance.now();
-        const duration = 950;
+        const duration = 900;
 
         function tick(now) {
           const p = Math.min((now - startTime) / duration, 1);
@@ -1153,6 +1032,13 @@
       });
     }
 
+    function triggerSceneSFX(scene) {
+      if (!isPlaying) return;
+      if (scene.sfx === 'boom') playBassBoom(0.38);
+      else if (scene.sfx === 'shutter') { playShutterTick(); playWhoosh(0.24); }
+      else playWhoosh(0.26);
+    }
+
     function renderSceneStage(idx) {
       const scene = SCENES[idx];
       const cfg = sceneConfigs[idx];
@@ -1162,15 +1048,14 @@
       document.getElementById('ambient-glow').style.background = scene.glow;
       document.getElementById('hud-scene-tag').innerText = `${scene.phaseName} • ${String(scene.id).padStart(2, '0')}/18`;
 
-      // LAYER 1: Real Uploaded News Snapshot/Photo OR Archival Newspaper HTML
       if (cfg.customBgUrl) {
-        const panClass = idx % 2 === 0 ? 'bg-pan-a' : 'bg-pan-b';
-        bgLayer.innerHTML = `<img src="${cfg.customBgUrl}" class="w-full h-full object-cover ${panClass}" alt="${scene.title}" />`;
+        const animClass = scene.bgClass || (idx % 2 === 0 ? 'cam-in' : 'cam-out');
+        const fitClass = animClass === 'cam-vscroll' ? 'object-cover object-top' : 'object-cover object-center';
+        bgLayer.innerHTML = `<img src="${cfg.customBgUrl}" class="w-full h-full ${fitClass} ${animClass}" alt="${scene.title}" />`;
       } else {
         bgLayer.innerHTML = scene.renderBG();
       }
 
-      // LAYER 2: Foreground Kinetic Motion Graphics
       if (cfg.showFg) {
         fgStage.style.opacity = '1';
         fgStage.innerHTML = scene.renderFG();
@@ -1180,7 +1065,6 @@
         fgStage.innerHTML = '';
       }
 
-      // Sidebar active indicator
       document.querySelectorAll('.scene-row').forEach((row, rIdx) => {
         if (rIdx === idx) {
           row.classList.add('border-amber-500/80', 'bg-amber-500/10');
@@ -1190,6 +1074,8 @@
           row.classList.add('border-slate-800', 'bg-slate-900/50');
         }
       });
+
+      triggerSceneSFX(scene);
 
       if (isPlaying && !hasCustomAudio && useTtsFallback && lastSpokenSceneId !== scene.id) {
         speakText(scene.caption);
@@ -1207,7 +1093,7 @@
 
       let html = '';
       for (let i = winStart; i < winEnd; i++) {
-        html += `<span class="caption-word ${i === activeIdx ? 'caption-active' : 'text-slate-200'}">${words[i]}</span>`;
+        html += `<span class="caption-word ${i === activeIdx ? 'caption-active' : 'text-white/90'}">${words[i]}</span>`;
       }
       document.getElementById('kinetic-caption').innerHTML = html;
     }
@@ -1273,6 +1159,7 @@
     }
 
     function startPlayback() {
+      ensureAudioCtx();
       if (currentTime >= totalDuration) currentTime = 0;
       isPlaying = true;
       lastFrameTime = null;
@@ -1283,10 +1170,9 @@
         audioEl.currentTime = currentTime;
         audioEl.playbackRate = playbackSpeed;
         audioEl.play().catch(() => {});
-      } else if (useTtsFallback) {
-        lastSpokenSceneId = -1;
-        renderSceneStage(findSceneAtTime(currentTime));
       }
+      activeSceneIndex = -1; // force SFX on start
+      syncUI(currentTime);
       rafId = requestAnimationFrame(animationLoop);
     }
 
@@ -1324,7 +1210,11 @@
       if (hasCustomAudio) audioEl.playbackRate = playbackSpeed;
     }
 
-    // Audio Upload & Sync
+    function toggleSfx() {
+      sfxEnabled = document.getElementById('chk-sfx-enabled').checked;
+      if (sfxEnabled) ensureAudioCtx();
+    }
+
     function handleAudioUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1363,7 +1253,6 @@
       window.speechSynthesis.speak(u);
     }
 
-    // Background Snapshot Styles & Upload Controls
     function updateBgStyle(prop, val) {
       if (prop === 'brightness') {
         document.documentElement.style.setProperty('--bg-brightness', val / 100);
@@ -1391,7 +1280,7 @@
     }
 
     function resetSceneBg(idx) {
-      sceneConfigs[idx].customBgUrl = null;
+      sceneConfigs[idx].customBgUrl = SCENES[idx].defaultBgUrl || null;
       renderSceneManagerList();
       if (activeSceneIndex === idx) renderSceneStage(idx);
     }
@@ -1402,19 +1291,12 @@
       if (activeSceneIndex === idx) renderSceneStage(idx);
     }
 
-    function loadBundledCover() {
-      sceneConfigs[0].customBgUrl = './assets/asset_00_cover_wallstreet_vs_shield.jpg';
-      sceneConfigs[17].customBgUrl = './assets/asset_00_cover_wallstreet_vs_shield.jpg';
-      renderSceneManagerList();
-      renderSceneStage(activeSceneIndex >= 0 ? activeSceneIndex : 0);
-    }
-
     function renderSceneManagerList() {
       const container = document.getElementById('scene-manager-list');
       container.innerHTML = SCENES.map((s, idx) => {
         const cfg = sceneConfigs[idx];
         return `
-          <div onclick="scrubTo(${getScaledSceneBounds(s).start + 0.05})" class="scene-row p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 cursor-pointer hover:border-slate-600 transition flex items-center justify-between gap-2">
+          <div onclick="scrubTo(${getScaledSceneBounds(s).start + 0.05})" class="scene-row p-2 rounded-xl border border-slate-800 bg-slate-900/50 cursor-pointer hover:border-slate-600 transition flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-[10px] font-mono font-bold text-amber-400">#${String(s.id).padStart(2, '0')}</span>
@@ -1423,13 +1305,13 @@
               </div>
             </div>
             <div class="flex items-center gap-1 flex-shrink-0" onclick="event.stopPropagation()">
-              <button onclick="toggleSceneFg(${idx})" class="px-1.5 py-1 rounded text-[9px] font-mono font-bold border ${cfg.showFg ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-slate-800 text-slate-400 border-slate-700'}" title="Toggle Foreground SVG Graphs">
+              <button onclick="toggleSceneFg(${idx})" class="px-1.5 py-1 rounded text-[9px] font-mono font-bold border ${cfg.showFg ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-slate-800 text-slate-400 border-slate-700'}">
                 ${cfg.showFg ? 'FG ON' : 'PHOTO'}
               </button>
-              <button onclick="triggerBgUpload(${idx})" class="px-2 py-1 rounded text-[9px] font-mono font-bold border ${cfg.customBgUrl ? 'bg-sky-500/25 text-sky-300 border-sky-500/50' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'}" title="Upload Background News Snapshot">
-                <i class="fa-solid fa-newspaper mr-1"></i>${cfg.customBgUrl ? 'BG SET' : 'BG IMG'}
+              <button onclick="triggerBgUpload(${idx})" class="px-2 py-1 rounded text-[9px] font-mono font-bold border ${cfg.customBgUrl ? 'bg-sky-500/25 text-sky-300 border-sky-500/50' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'}">
+                <i class="fa-solid fa-image mr-1"></i>${cfg.customBgUrl ? 'REAL' : 'UPLOAD'}
               </button>
-              ${cfg.customBgUrl ? `<button onclick="resetSceneBg(${idx})" class="px-1.5 py-1 rounded bg-red-500/15 text-red-400 border border-red-500/30 text-[9px]" title="Revert to Archival Newspaper"><i class="fa-solid fa-xmark"></i></button>` : ''}
+              ${cfg.customBgUrl && cfg.customBgUrl !== s.defaultBgUrl ? `<button onclick="resetSceneBg(${idx})" class="px-1.5 py-1 rounded bg-red-500/15 text-red-400 border border-red-500/30 text-[9px]"><i class="fa-solid fa-rotate-left"></i></button>` : ''}
             </div>
           </div>`;
       }).join('');
@@ -1468,7 +1350,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'EP01_The_Big_Picture_DualLayer.webm';
+          a.download = 'EP01_The_Big_Picture_CinemaCut.webm';
           a.click();
           if (document.body.classList.contains('cinema-mode')) toggleCinemaMode();
           document.getElementById('record-btn-label').innerText = 'Record Clean Video (.webm)';
@@ -1489,7 +1371,6 @@
 
     window.onload = () => {
       scaleReelStage();
-      initParticles();
       renderSceneManagerList();
       syncUI(0);
     };
