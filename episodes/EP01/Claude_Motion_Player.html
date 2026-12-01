@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Big Picture — Motion Player</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#10B981;--r:#EF4444;--y:#F59E0B;--bg:#050811;--p:#0b1224;--tx:#e5e7eb}
+@media (prefers-color-scheme:light){:root{--p:#0b1224}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#02030a;color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:flex;overflow:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.mono,.odo{font-family:'JetBrains Mono',ui-monospace,monospace}
+#area{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;padding:12px}
+#wrap{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 0 50px #10b9812e}
+#frame{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.grid{position:absolute;inset:-100px;background-image:linear-gradient(#10b98116 2px,transparent 2px),linear-gradient(90deg,#10b98116 2px,transparent 2px);background-size:90px 90px;animation:gm 5s linear infinite}
+@keyframes gm{to{transform:translate(90px,90px)}}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,#000c 100%)}
+.ptc{position:absolute;bottom:-20px;border-radius:50%;animation:up linear infinite;opacity:0}
+@keyframes up{10%{opacity:.8}to{transform:translateY(-2000px);opacity:0}}
+#brand{position:absolute;top:56px;left:70px;right:70px;display:flex;justify-content:space-between;font:700 28px 'JetBrains Mono',monospace;color:#64748b;letter-spacing:4px}
+#brand b{color:var(--g)}
+#sc{position:absolute;inset:0;padding:130px 70px 250px;display:flex;flex-direction:column;align-items:center;animation:fade .3s both}
+.head{font-weight:800;font-size:100px;line-height:1.04;text-align:center;letter-spacing:-2px;text-shadow:0 0 40px #0008}
+.head .w{display:inline-block;white-space:nowrap}
+.head span.a{display:inline-block}
+.sub{font-size:40px;color:#94a3b8;text-align:center;margin-top:16px;font-weight:500}
+.viz{flex:1;width:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;margin-top:20px}
+.viz>img.kb{width:100%;max-height:100%;object-fit:contain;border-radius:20px;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.18) translate(-3%,2%)}}
+.big{font-weight:800;font-size:230px;line-height:1}
+.med{font-weight:800;font-size:130px;line-height:1}
+.card{border:2px solid #1f2a44;background:#0b1224dd;border-radius:28px;padding:34px 44px;text-align:center;box-shadow:0 0 40px #0006}
+.chip{font:700 34px 'JetBrains Mono',monospace;padding:14px 26px;border-radius:14px;border:2px solid}
+.stamp{font:800 64px 'JetBrains Mono',monospace;padding:18px 34px;border:8px solid;border-radius:16px;letter-spacing:2px;text-align:center;background:#050811dd}
+.blink{animation:pulse .7s infinite}
+.row{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+#cap{position:absolute;left:60px;right:60px;bottom:110px;text-align:center;font-size:42px;font-weight:700;line-height:1.3;color:#fff;background:#050811b8;padding:18px 26px;border-radius:20px;border:1px solid #1f2a44}
+#pb{position:absolute;left:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--g),var(--y));width:0}
+/* animation system */
+.a{animation-duration:var(--du,.7s);animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.inf{animation-iteration-count:infinite}
+.drop{animation-name:drop}.fade{animation-name:fade}.pop{animation-name:pop}.stamp-a{animation-name:stampa}
+.draw{animation-name:draw;stroke-dasharray:1;animation-timing-function:ease-out}
+.wipe{animation-name:wipe;animation-timing-function:linear}
+.growx{animation-name:growx;transform-origin:0 50%}.growy{animation-name:growy;transform-origin:50% 100%}
+.glitch{animation-name:glitch;animation-timing-function:steps(2)}
+.ping{animation-name:ping;transform-box:fill-box;transform-origin:center;animation-timing-function:ease-out}
+.fly{animation-name:fly;animation-timing-function:linear}
+.turn{animation-name:turn}.fillc{animation-name:fillv}.pulsea{animation-name:pulse}
+.snapl{animation-name:snapl}.snapr{animation-name:snapr}
+@keyframes drop{from{opacity:0;transform:translateY(-150px);filter:blur(16px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+@keyframes stampa{0%{opacity:0;transform:scale(3.6) rotate(-14deg)}60%{opacity:1;transform:scale(.92) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-7deg)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes glitch{0%,100%{transform:none}20%{transform:translate(-10px,3px)}40%{transform:translate(12px,-5px);filter:hue-rotate(90deg)}60%{transform:translate(-6px,-3px)}80%{transform:translate(8px,5px);filter:hue-rotate(-60deg)}}
+@keyframes pulse{50%{opacity:.3}}
+@keyframes ping{from{transform:scale(.3);opacity:.9}to{transform:scale(3.2);opacity:0}}
+@keyframes fly{0%{translate:0 0;opacity:0}15%{opacity:1}100%{translate:var(--dx) var(--dy);opacity:0}}
+@keyframes turn{from{fill:#EF4444}to{fill:#10B981}}
+@keyframes fillv{from{stroke-dasharray:0 100}to{stroke-dasharray:var(--v) 100}}
+@keyframes snapl{to{transform:translate(-90px,-30px) rotate(-8deg)}}
+@keyframes snapr{to{transform:translate(90px,30px) rotate(8deg)}}
+/* panel */
+#panel{width:340px;flex:none;background:#0a0f1d;border-left:1px solid #1f2a44;overflow:auto;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:12px}
+#panel h3{font:700 12px 'JetBrains Mono',monospace;color:var(--g);letter-spacing:2px;margin-top:2px}
+#panel button,#panel select,.fbtn{background:#111a30;color:var(--tx);border:1px solid #2a3860;border-radius:8px;padding:8px 10px;font:600 13px inherit;cursor:pointer;text-align:center}
+#panel button:hover,.fbtn:hover{border-color:var(--g)}
+#panel .r{display:flex;gap:6px}#panel .r>*{flex:1}
+input[type=range]{width:100%;accent-color:var(--g)}
+input[type=file]{display:none}
+.on{background:#064e3b!important;border-color:var(--g)!important}
+.sm{color:#7c8aa5;font-size:12px}
+body.cinema #panel{display:none}
+#hint{position:fixed;top:10px;left:10px;font:12px 'JetBrains Mono',monospace;color:#64748b;display:none}
+body.cinema #hint{display:block;opacity:.6}
+.paused *{animation-play-state:paused!important}
+@media(max-width:800px){body{flex-direction:column}#panel{width:100%;max-height:42vh;border-left:0;border-top:1px solid #1f2a44}}
+
+#bgl{position:absolute;inset:0;overflow:hidden;--br:.42;--bl:0px}
+.bgin{position:absolute;inset:0;filter:brightness(var(--br)) blur(var(--bl)) grayscale(.3) contrast(1.1)}
+.tint{position:absolute;inset:0;mix-blend-mode:color;opacity:.6}
+.kbw{position:absolute;inset:0;animation:kbg 18s ease-in-out infinite alternate}
+@keyframes kbg{from{transform:scale(1.05) translate(-2%,-1%)}to{transform:scale(1.3) translate(3%,2%)}}
+.pgw{position:absolute;left:50%;top:50%;display:flex;gap:40px;transform:translate(-50%,-50%) perspective(2000px) rotateY(-9deg) rotateX(5deg)}
+.pg{width:var(--w,1250px);height:1900px;padding:70px;overflow:hidden;position:relative;color:#1a1410;font-family:Georgia,'Times New Roman',serif;background:#e8dec8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .5 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.pg::after{content:'';position:absolute;inset:0;background:radial-gradient(#0003 1.5px,transparent 1.6px) 0 0/9px 9px;opacity:.5;pointer-events:none}
+.pg .mast{font:800 64px Georgia,serif;text-align:center;border-bottom:6px double #1a1410;padding-bottom:14px}
+.pg .dt{font:600 28px 'JetBrains Mono',monospace;text-align:center;margin:12px 0 30px;opacity:.7}
+.pg .hd{font-weight:900;font-size:var(--fs,130px);line-height:1.02;text-transform:uppercase}
+.pg .ph{height:340px;margin-top:36px;background:#3a3226;opacity:.6}
+.pg .cols{margin-top:36px;height:900px;background:repeating-linear-gradient(#1a141066 0 10px,transparent 10px 28px);-webkit-mask:repeating-linear-gradient(90deg,#000 0 31%,transparent 31% 33.33%);mask:repeating-linear-gradient(90deg,#000 0 31%,transparent 31% 33.33%)}
+.pg.t{background:#05080f;color:#fca5a5}.pg.t .mast{font-family:'JetBrains Mono',monospace;color:#ef4444;border-color:#ef4444;font-size:52px}.pg.t .hd{font-family:'JetBrains Mono',monospace}
+.tk{font:600 34px/1.5 'JetBrains Mono',monospace;white-space:pre;color:#22c55eaa;animation:scr 16s linear infinite}
+@keyframes scr{to{transform:translateY(-50%)}}
+.hlr{color:inherit;background:linear-gradient(#facc15cc,#facc15cc) no-repeat 0 88%/100% 62%;animation-name:hlsw;animation-duration:1s;animation-timing-function:ease-out}
+@keyframes hlsw{from{background-size:0 62%}to{background-size:100% 62%}}
+.viz svg{background:#050811a8;backdrop-filter:blur(8px);border-radius:24px;padding:14px}
+#cap{bottom:90px;background:none;border:0;padding:0;color:#FACC15;font-size:46px;font-weight:800;text-shadow:0 4px 0 #000,0 0 24px #000;-webkit-text-stroke:2px #000;paint-order:stroke fill}
+#cap span{display:inline-block;margin:0 .1em}
+.bnc{animation-name:bnc;animation-duration:.45s}
+@keyframes bnc{0%{opacity:0;transform:translateY(40px) scale(.6)}60%{opacity:1;transform:translateY(-14px) scale(1.15)}100%{opacity:1;transform:none}}
+
+.card{background:none!important;border:0!important;box-shadow:none;padding:0}
+.chip{border-color:transparent!important;background:none}
+.stamp{background:none;text-shadow:0 0 30px currentColor,0 4px 12px #000}
+.viz svg{background:none;backdrop-filter:none;padding:0;filter:drop-shadow(0 8px 16px #000)}
+.head,.viz{text-shadow:0 4px 28px #000,0 0 8px #000b}
+.vig{background:linear-gradient(#000e 0,transparent 24%,transparent 52%,#000f 100%),radial-gradient(ellipse at 50% 45%,transparent 45%,#000a 100%)}
+#brand{top:48px;font-size:22px;letter-spacing:5px;opacity:.65;color:#fff;justify-content:flex-start}
+#seg{position:absolute;top:26px;left:40px;right:40px;display:flex;gap:6px;height:5px;z-index:5}
+.sg{background:#ffffff30;border-radius:3px;overflow:hidden}.sg i{display:block;height:100%;width:0;background:#fff}
+#grain{position:absolute;inset:-200px;opacity:.07;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23f)'/></svg>");animation:gr .5s steps(5) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-60px,40px)}40%{transform:translate(50px,-70px)}60%{transform:translate(-30px,-50px)}80%{transform:translate(70px,60px)}100%{transform:translate(0,0)}}
+#cap{color:#fff;-webkit-text-stroke:0;text-shadow:0 4px 0 #000c,0 0 28px #000,0 8px 30px #000}
+.act{animation-name:act}
+@keyframes act{0%{color:#fff;transform:none}10%{color:#FDE047;transform:scale(1.28) translateY(-10px)}85%{color:#FDE047;transform:scale(1.1)}100%{color:#fff;transform:none}}
+.cam{position:absolute;inset:0;background-repeat:no-repeat}
+@keyframes cam{from{background-size:var(--z0);background-position:var(--p0)}to{background-size:var(--z1);background-position:var(--p1)}}
+.pgw{filter:drop-shadow(0 50px 50px #000c)}
+.pg.n{background:#1c1b18;color:#d6cfbd}.pg.d{background:#f1ede2}
+.pg::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent 49.7%,#0004 50%,#fff3 50.3%,transparent 50.6%),linear-gradient(0deg,transparent 33%,#0003 33.2%,transparent 33.6%)}
+.bt{column-count:4;column-gap:34px;column-rule:1px solid #1a141055;text-align:justify;hyphens:auto;font:23px/1.38 Georgia,serif;height:1050px;overflow:hidden;margin-top:30px}
+</style></head>
+<body>
+<div id="area"><div id="wrap"><div id="frame">
+<div id="bgl"></div><div class="grid"></div><div class="vig"></div><div id="ptcs"></div>
+<div id="brand"><span>TBP | THE BIG PICTURE</span><span id="tc" style="display:none"></span></div>
+<div id="sc"></div><div id="cap"></div><div id="seg"></div><div id="grain"></div>
+</div></div></div>
+<div id="hint">Cinema mode · press H or Esc to show controls</div>
+<aside id="panel">
+<h3>PLAYBACK</h3>
+<div class="r"><button id="bp">▶ Play</button><button id="br">⟲ Restart</button></div>
+<input type="range" id="scr" min="0" max="115" step="0.05" value="0">
+<div class="sm" id="info">Scene 1 / 19 · 0.0s</div>
+<div class="sm">Speed <b id="spv">1.00x</b></div>
+<input type="range" id="spd" min="0.8" max="1.2" step="0.01" value="1">
+<h3>VOICEOVER</h3>
+<label class="fbtn" for="aud">Upload My Voiceover Audio (.mp3/.wav)</label>
+<input type="file" id="aud" accept="audio/*"><div class="sm" id="an">No audio loaded — timeline runs on its own clock.</div>
+<button id="sy">● Sync Mode (tap scene starts)</button>
+<div class="r"><button id="sn">Next scene ▶ (N / Space)</button><button id="sr">Reset sync</button></div>
+<div class="sm" id="ss">Voiceover upload karo, Sync Mode dabao, phir har scene ki line shuru hote hi N / Space dabao.</div>
+<h3>ASSETS</h3>
+<label class="fbtn" for="fld">Select All 4 Asset Images (Ctrl+A in assets folder)</label><input type="file" id="fld" accept="image/*" multiple>
+<div id="chk" style="display:flex;flex-direction:column;gap:4px"></div>
+<div class="sm" id="fn">Auto-maps by exact filename. Also tries ./assets/ next to this file.</div>
+<h3>SOUND</h3>
+<button id="snd" class="on">Cinema Sound: ON</button>
+<div class="sm">SFX / Score volume</div><input type="range" id="vol" min="0" max="1" step="0.01" value="0.6">
+<h3>PER-SCENE CONTROLS (18 SCENES)</h3>
+<select id="ssel"></select>
+<label class="fbtn" for="bgu">Upload Background News Snapshot (Photo/Clipping)</label><input type="file" id="bgu" accept="image/*">
+<div class="sm">Background brightness</div><input type="range" id="bri" min="0.15" max="1" step="0.01" value="0.42">
+<div class="sm">Background blur</div><input type="range" id="blr" min="0" max="14" step="0.5" value="0">
+<div class="r"><button id="hfg">Hide Foreground SVG</button><button id="bgc">Reset BG</button></div>
+<label class="fbtn" for="img">Replace foreground chart with my PNG / JPG</label>
+<input type="file" id="img" accept="image/png,image/jpeg">
+<div class="r"><button id="tog">Use my image</button><button id="clr">Remove</button></div>
+<div class="sm" id="imn">Animated SVG is shown. Uploaded images get a slow pan/zoom.</div>
+<h3>OUTPUT</h3>
+<button id="bc">Clean Cinema Mode (Hide UI)</button>
+<button id="bcap" class="on">Captions: ON</button>
+<button id="brec">● Record screen (this tab)</button>
+<div class="sm" id="rn">Recording uses your browser’s tab capture and saves a .webm. Pick “This tab” and use Cinema Mode first.</div>
+</aside>
+<script>
+const $=id=>document.getElementById(id);
+const TOTAL=115;
+/* helpers */
+const E=(tag,cls,d,inner,st='')=>`<${tag} class="a ${cls}" data-d="${d}" style="${st}">${inner}</${tag}>`;
+const H=(txt,col='#fff',d=0)=>`<div class="head" style="color:${col}">`+txt.split(' ').map((w,wi)=>`<span class="w">`+[...w].map((ch,i)=>`<span class="a drop" data-d="${(d+(wi*4+i)*.035).toFixed(2)}">${ch}</span>`).join('')+`</span>`).join(' ')+`</div>`;
+const O=(f,t,s,u,o={})=>`<span class="odo ${o.c||''}" data-f="${f}" data-t="${t}" data-s="${s}" data-u="${u}" data-p="${o.pre||''}" data-x="${o.suf||''}" data-n="${o.dec||0}" style="${o.st||''}"></span>`;
+const SV=(inner,h=700)=>`<svg viewBox="0 0 900 ${h}" style="width:100%;overflow:visible"><g stroke="#1e293b" stroke-width="2">${[1,2,3,4,5].map(i=>`<line x1="0" x2="900" y1="${i*h/6}" y2="${i*h/6}"/>`).join('')}</g>${inner}</svg>`;
+const P=(d,c,s,du,w=9)=>`<path class="a draw" data-d="${s}" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" style="--du:${du}s;filter:drop-shadow(0 0 14px ${c})"/>`;
+const T=(x,y,txt,c,s,sz=34,d=0)=>`<text class="a fade" data-d="${d}" x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="700" font-family="JetBrains Mono,monospace" text-anchor="${s||'start'}">${txt}</text>`;
+const G='#10B981',R='#EF4444',Y='#F59E0B';
+const INDIA='M170 10 L215 30 L250 25 L260 70 L300 90 L330 130 L360 135 L340 165 L300 160 L270 180 L250 230 L225 300 L205 380 L185 440 L165 380 L130 320 L105 250 L40 215 L60 190 L110 175 L120 130 L150 80Z';
+const donut=(v,col,lab,d)=>`<div style="position:relative;width:440px;text-align:center"><svg viewBox="0 0 360 360" width="440"><g transform="rotate(-90 180 180)"><circle cx="180" cy="180" r="140" fill="none" stroke="#162038" stroke-width="36"/><circle class="a fillc" data-d="${d}" pathLength="100" cx="180" cy="180" r="140" fill="none" stroke="${col}" stroke-width="36" stroke-linecap="round" style="--v:${v};--du:2.2s;filter:drop-shadow(0 0 14px ${col})"/></g></svg><div style="position:absolute;top:130px;left:0;right:0;font-size:90px;font-weight:800;color:${col}">${O(0,v,d,2.2,{suf:'%'})}</div><div style="font-size:42px;font-weight:800;margin-top:6px">${lab}</div></div>`;
+/* scenes: s=start d=dur */
+const S=[
+{s:0,d:4,c:'Humaari economy ke saath pichle mahino mein kuch aisa ho sakta tha...',h:H('10X WORSE CRISIS',R),v:()=>E('div','pop',.3,'<div class="blink chip" style="color:'+R+';border-color:'+R+'">⚠ CRITICAL MARKET ALERT</div>')+E('div','glitch inf',0,`<div class="big" style="color:${R};text-shadow:0 0 70px ${R}">${O(0,10,.4,2.2,{suf:'X'})}</div>`,'--du:.5s')+E('div','drop',1.5,`<div class="med" style="color:#fff">WORSE</div>`)+SV(P('M0 40 L120 80 L200 60 L320 200 L420 170 L560 380 L700 340 L900 600',R,.6,3,8),640)},
+{s:4,d:4,c:'jo 2008 ke crash ya 1998 ke sanctions se bhi 10 guna zyada bhayanak hota!',h:H('2008 YA 1998 SE BHI',Y),v:()=>`<div class="row" style="flex-wrap:nowrap">`+E('div','pop',.3,`<div class="card blink" style="border-color:${R}"><div class="mono" style="color:${R};font-size:30px">LEHMAN</div><div style="font-size:64px;font-weight:800">2008<br>CRASH<br><span style="color:${R}">(-64%)</span></div></div>`)+E('div','fade',.7,`<div class="mono" style="font-size:50px;color:#64748b">VS</div>`)+E('div','pop',.9,`<div class="card blink" style="border-color:${Y}"><div class="mono" style="color:${Y};font-size:30px">POKHRAN</div><div style="font-size:64px;font-weight:800">1998<br>SANCTIONS<br><span style="color:${R}">(-36%)</span></div></div>`)+`</div>`+E('div','drop',2,`<div class="med" style="color:${R};font-size:100px">${O(0,10,2,1.5,{suf:'X THREAT'})}</div>`)},
+{s:8,d:7,c:'1998 mein jab Bharat ne Pokhran test kiya, America aur West ne sanctions thop kar Sensex ko 36% crash kar diya.',h:H('1998: SANCTIONS',R),v:()=>E('div','pop',.4,`<div class="card"><div class="mono" style="color:${Y};font-size:28px">BREAKING · MAY 1998</div><div style="font-size:44px;font-weight:800">POKHRAN-II → US & WEST IMPOSE SANCTIONS</div></div>`)+SV(P('M0 100 L90 120 L170 90 L260 200 L330 170 L420 330 L520 300 L620 440 L720 410 L900 500',R,1,3.5)+T(900,560,'SENSEX',R,'end',30,1),620)+E('div','pop',1.5,`<div class="med" style="color:${R}">${O(0,-36,1.2,3.5,{suf:'%'})}</div>`)},
+{s:15,d:6,c:'2008 mein unke khud ke bank doobe, lekin unhone India se paisa nikaal kar Sensex ko 64% dharashayi kar diya!',h:H('2008: LEHMAN',R),v:()=>`<div class="row">`+['LEHMAN','BEAR STEARNS','AIG','MERRILL'].map((b,i)=>E('div','drop',.3+i*.25,`<div class="chip" style="color:${R};border-color:${R}">${b} ✕</div>`)).join('')+`</div>`+SV(P('M0 60 L100 90 L180 160 L260 150 L340 330 L430 300 L520 520 L600 480 L700 600 L900 650',R,1,3.5,11)+T(900,700,'₹47,000 Cr OUTFLOW ↓',R,'end',30,1.5),700)+E('div','pop',1.5,`<div class="big" style="color:${R};font-size:190px">${O(0,-64,1.2,3.5,{suf:'%'})}</div>`)},
+{s:21,d:5,c:'Yeh weapon isliye chalta tha kyunki Indian market ke 50% tradable shares aur 70% volume par FIIs ka kabza tha.',h:H('FII KA KABZA',Y),v:()=>`<div class="row" style="flex-wrap:nowrap;gap:0">`+donut(50,Y,'TRADABLE SHARES',.4)+donut(70,R,'MARKET VOLUME',.8)+`</div>`+E('div','fade',3,`<div class="sub">Rule simple: India tarakki kare → capital kheench lo.</div>`)},
+{s:26,d:4,c:'Rule simple tha—India tarakki kare, foreign capital kheench kar inki economy ko ghutno par le aao.',h:'',v:()=>E('div','drop',0,`<div class="big" style="color:#fff;font-size:118px">PULL FOREIGN<br>CAPITAL</div>`)+E('div','pop',.8,`<div class="mono" style="font-size:150px;color:${Y}">↓</div>`)+E('div','glitch inf',1.2,`<div class="big" style="color:${R};font-size:150px;text-shadow:0 0 80px ${R}">MARKET ON<br>KNEES</div>`,'--du:.6s')},
+{s:30,d:6,c:'December 2025 mein Sensex 86,159 ke all-time high par tha aur India 7% growth ke saath world ki fastest growing economy.',h:H('ALL-TIME HIGH',G),v:()=>`<div class="med" style="color:${Y}">${O(60000,86159,.2,3.5,{st:'text-shadow:0 0 50px #F59E0B88'})}</div>`+SV(P('M0 520 L120 440 L220 470 L330 330 L440 360 L560 220 L680 250 L800 110 L900 70',Y,.2,3.5,11)+`<circle class="a ping inf" data-d="3.7" cx="900" cy="70" r="30" fill="${Y}" style="--du:1.2s"/>`+T(900,30,'SENSEX · DEC 2025',Y,'end',28,3.5),620)+E('div','pop',3.2,`<div class="card" style="border-color:${G}"><span class="mono" style="color:${G};font-size:60px;font-weight:700">GDP ${O(0,7,3.2,1.5,{suf:'%'})}</span><div class="mono" style="color:#94a3b8;font-size:26px">FASTEST GROWING MAJOR ECONOMY</div></div>`)},
+{s:36,d:7,c:'Pehle Bharat ne capital gains tax badhaya, phir SEBI ne UBO mandate laakar Mauritius aur Cayman Islands ke shell funds par transparency strict kar di.',h:H('THE CLAMPDOWN',R),v:()=>`<div class="row">`+E('div','stamp-a',.5,'<div class="stamp" style="color:'+R+';border-color:'+R+'">CAP-GAINS TAX ↑</div>')+E('div','stamp-a',1.4,'<div class="stamp" style="color:'+Y+';border-color:'+Y+'">SEBI · UBO RULE</div>')+`</div><svg viewBox="0 0 900 520" style="width:100%"><defs><pattern id="dp" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#1e293b"/></pattern></defs><rect width="900" height="520" fill="url(#dp)"/>`+P('M170 250 Q400 20 610 230',R,2.2,1.6,5)+P('M640 400 Q690 300 610 240',R,2.8,1.2,5)+[[170,250,'CAYMAN ISLANDS'],[640,400,'MAURITIUS'],[610,230,'INDIA']].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="${i<2?R:G}"/><circle class="a ping inf" data-d="${2+i*.3}" cx="${p[0]}" cy="${p[1]}" r="26" fill="${i<2?R:G}" style="--du:1.4s"/>`+T(p[0],p[1]+(i==2?-34:50),p[2],i<2?R:G,'middle',26,2+i*.3)).join('')+`</svg>`},
+{s:43,d:6,c:'Isi dauran China ne ‘Bazooka Stimulus’ announce kiya.',h:H('CHINA ’BAZOOKA’',Y),v:()=>E('div','pop',.3,`<div class="card" style="border-color:${Y}"><div style="font-size:90px">💥</div><div style="font-size:48px;font-weight:800">BAZOOKA STIMULUS</div></div>`)+SV(P('M0 500 L200 480 L330 240 L420 260 L520 120 L700 90',Y,.8,2.2)+T(700,60,'CHINA RALLY ▲',Y,'middle',28,2.5),560)+E('div','drop',3,`<div class="stamp" style="color:${R};border-color:${R};font-size:48px">FIIs: SHORT INDIA</div>`)+SV(P('M120 200 Q450 -40 780 200',Y,1.5,2.5,8)+T(120,250,'INDIA',G,'middle',30,1.5)+T(780,250,'CHINA',R,'middle',30,3),270)},
+{s:49,d:6,c:'China rally aur Indian market ko short karne ke irade se foreign institutions ne 1.6 lakh crore ka record dump mara!',h:H('RECORD DUMP',R),v:()=>`<div class="row" style="align-items:flex-end;height:260px;gap:18px">`+[40,70,110,150,200,250,300].map((h,i)=>E('div','growy',.4+i*.35,'',`width:70px;height:${h}px;background:linear-gradient(${R},#7f1d1d);border-radius:8px;box-shadow:0 0 24px ${R}66`)).join('')+`</div><div class="mono" style="color:${R};font-weight:700;text-shadow:0 0 60px ${R};font-size:140px;line-height:1">${O(0,160000,.3,4.5,{pre:'₹',suf:'+'})}</div>`+E('div','drop',3.5,`<div class="med" style="font-size:80px;color:#fff">CRORE DUMPED</div>`)+E('div','stamp-a',5,`<div class="stamp" style="color:${R};border-color:${R};font-size:46px">RECORD FII SELLING</div>`)},
+{s:55,d:7,c:'2008 ki tarah is baar bhi market ko 40 se 50% crash hokar 50,000 par tootna chahiye tha. Lekin fall sirf 17% par ruk gaya aur Sensex 71,292 ke floor par sambhal gaya!',h:H('EXPECTED vs REALITY',Y),v:()=>SV(`<g class="a wipe" data-d=".5" style="--du:3s"><path d="M60 80 L420 500 L840 560" fill="none" stroke="${R}" stroke-width="7" stroke-dasharray="14 14"/></g>`+P('M60 80 L420 253 L520 290 L640 220 L840 200',G,3.2,3.5,10)+`<line class="a wipe" data-d="1" x1="0" x2="900" y1="253" y2="253" stroke="${Y}" stroke-width="5" style="filter:drop-shadow(0 0 14px ${Y})"/>`+T(8,238,'FLOOR 71,292',Y,'start',30,1.5)+T(8,535,'PROJECTED 50,000',R,'start',28,2)+`<circle class="a ping inf" data-d="3.5" cx="420" cy="253" r="26" fill="${Y}" style="--du:1.2s"/>`,620)+`<div class="row" style="gap:50px">`+E('div','pop',2.5,`<div class="card" style="border-color:${R}"><div class="mono" style="color:${R};font-size:70px;font-weight:800">${O(0,-45,2.5,2,{suf:'%'})}</div><div class="mono sm" style="font-size:24px">EXPECTED</div></div>`)+E('div','pop',4,`<div class="card" style="border-color:${G}"><div class="mono" style="color:${G};font-size:70px;font-weight:800">${O(0,-17,4,2,{suf:'%'})}</div><div class="mono sm" style="font-size:24px">ACTUAL</div></div>`)+`</div>`},
+{s:62,d:7,c:'Kyunki FIIs Bharat ka SIP revolution bhool gaye the. 2020 ke 4 crore Demat accounts 18.5 crore cross kar chuke the,',h:H('DEMAT BOOM',G),v:()=>`<div style="width:100%;display:flex;flex-direction:column;gap:30px"><div><div class="mono" style="font-size:34px;color:#94a3b8">2020</div>`+E('div','growx',.5,'',`height:90px;width:22%;background:${Y};border-radius:12px;--du:1.2s`)+`<div class="med" style="color:${Y};font-size:80px">${O(0,4,.5,1.2,{suf:' Cr'})}</div></div><div><div class="mono" style="font-size:34px;color:#94a3b8">2025</div>`+E('div','growx',2,'',`height:90px;width:100%;background:linear-gradient(90deg,${G}88,${G});border-radius:12px;box-shadow:0 0 40px ${G}88;--du:3.5s`)+`<div class="big" style="color:${G};font-size:170px">${O(4,18.5,2,3.5,{suf:' Cr',dec:1})}</div></div></div>`+E('div','fade',5.5,`<div class="sub">Demat accounts · 4.6X in 5 years</div>`)},
+{s:69,d:7,c:'aur monthly SIP 25,322 crore rupaye ke all-time high par pahunch chuki thi!',h:H('THE SIP ENGINE',G),v:()=>`<div class="row" style="align-items:flex-end;height:380px;gap:12px;flex-wrap:nowrap">`+Array.from({length:12},(_,i)=>E('div','growy',.3+i*.3,'',`width:56px;height:${60+i*28}px;background:linear-gradient(${G},#065f46);border-radius:8px 8px 0 0;box-shadow:0 0 22px ${G}66`)).join('')+`</div><div class="mono" style="color:${G};font-weight:800;font-size:112px;text-shadow:0 0 50px ${G}88">${O(8000,25322,.3,4.2,{pre:'₹'})}</div>`+E('div','drop',4.5,`<div class="med" style="font-size:60px;color:#fff">CRORE / MONTH · ALL-TIME HIGH</div>`)},
+{s:76,d:8,c:'Chandigarh, Lucknow, Indore aur Surat ke middle class ne Domestic Funds ko itna cash diya ki unhone foreign funds ki saari equity holdings discount par absorb kar li.',h:H('THE RETAIL SHIELD',G),v:()=>{const c=[[190,62,'CHANDIGARH'],[258,128,'LUCKNOW'],[165,230,'INDORE'],[125,255,'SURAT']];return `<svg viewBox="0 0 400 460" style="width:760px;overflow:visible"><path class="a fade" data-d=".2" d="${INDIA}" fill="#0b1224" stroke="${G}" stroke-width="3" style="filter:drop-shadow(0 0 16px ${G}66)"/>`+[0,1,2,3].map(i=>`<rect class="a turn" data-d="${3+i*.9}" x="${150+i*22}" y="165" width="18" height="40" rx="3" fill="${R}" style="--du:.8s"/>`).join('')+c.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${G}"/><circle class="a ping inf" data-d="${.6+i*.3}" cx="${p[0]}" cy="${p[1]}" r="18" fill="${G}" style="--du:1.4s"/><text x="${p[0]+(p[0]>200?14:-14)}" y="${p[1]-14}" fill="#fff" font-size="20" font-weight="700" font-family="JetBrains Mono,monospace" text-anchor="${p[0]>200?'start':'end'}">${p[2]}</text>`+Array.from({length:6},(_,k)=>`<circle class="a fly inf" data-d="${1+k*.5+i*.17}" cx="${p[0]}" cy="${p[1]}" r="5" fill="${G}" style="--dx:${(185-p[0])}px;--dy:${(185-p[1])}px;--du:1.8s"/>`).join('')).join('')+`</svg>`+E('div','pop',4,`<div class="stamp" style="color:${G};border-color:${G};font-size:44px">FII EQUITY ABSORBED @ DISCOUNT</div>`)}},
+{s:84,d:8,c:'Aur yahan FIIs ka sabse bada self-goal ho gaya! China ka stimulus flop hua, Hang Seng 17% toota aur foreign funds trap ho gaye.',h:H('SELF-GOAL',R),v:()=>SV(P('M0 110 L130 90 L260 160 L380 150 L500 300 L640 330 L780 420 L900 470',R,.4,3.5,10)+T(0,60,'HANG SENG',R,'start',32,.5),560)+E('div','pop',2.5,`<div class="big" style="color:${R};font-size:180px">${O(0,-17,2.5,2.5,{suf:'%'})}</div>`)+E('div','stamp-a',4.5,`<div class="stamp" style="color:${R};border-color:${R}">FIIs TRAPPED</div>`)},
+{s:92,d:7,c:'Upar se Indian market par unke derivatives stop-loss trigger ho gaye.',h:H('STOP-LOSS TRIGGERED',Y),v:()=>E('div','blink',0,`<div class="chip" style="color:${R};border-color:${R}">⚠ DERIVATIVES ALERT</div>`)+['SHORT NIFTY 24,500 ▸ SL HIT','SHORT BANKNIFTY ▸ SL HIT','SHORT FUTURES ▸ SL HIT','SHORT CALLS ▸ SL HIT','STOP-LOSSES TRIGGERED — FORCED BUYBACK'].map((t,i)=>E('div','drop',.5+i*.6,`<div class="card mono" style="color:${i<4?Y:G};font-weight:700;font-size:38px;padding:20px 34px;width:900px;text-align:left">${t}</div>`)).join('')},
+{s:99,d:8,c:'Panic short-covering aur retail ki 25,000 crore SIPs ne Sensex ko 71,292 se seedha 84,000 paar ka vertical rocket bana diya!',h:H('THE 84,000 ROCKET',G),v:()=>SV(`<line x1="0" x2="900" y1="130" y2="130" stroke="${Y}" stroke-width="3" stroke-dasharray="12 10"/>`+T(8,110,'84,000',Y,'start',30,1)+P('M0 600 L120 570 L200 590 L300 480 L380 500 L470 330 L560 360 L640 190 L720 220 L800 60 L900 -10',G,.3,5,12)+`<circle class="a ping inf" data-d="5.3" cx="900" cy="-10" r="30" fill="${G}" style="--du:1s"/>`,680)+`<div class="mono" style="color:${G};font-weight:800;font-size:130px;text-shadow:0 0 60px ${G}">${O(71292,84328,.3,5,{suf:'+'})}</div>`+E('div','pop',5.5,`<div class="stamp" style="color:${G};border-color:${G};font-size:64px">🚀 ${O(0,12000,5.6,2,{pre:'+',suf:' PTS'})}</div>`)},
+{s:107,d:8,c:'Conclusion saaf hai: Dalal Street par ab New York ka remote control nahi chalta. Wall Street ki 30 saal puraani monopoly khatam. This is The Big Picture.',h:H('NY REMOTE DISCONNECTED',R),v:()=>E('div','pop',0,`<div class="card" style="border-color:${R}"><div class="mono" style="color:#94a3b8;font-size:28px">NEW YORK</div><div style="font-size:60px;font-weight:800">📡 WALL ST. CONTROL</div></div>`)+`<svg viewBox="0 0 400 140" style="width:520px;overflow:visible"><path class="a snapl" data-d="1" d="M0 70 L190 70" stroke="${R}" stroke-width="10" stroke-linecap="round" style="--du:.5s"/><path class="a snapr" data-d="1" d="M210 70 L400 70" stroke="${R}" stroke-width="10" stroke-linecap="round" style="--du:.5s"/><text class="a fade" data-d="1.2" x="200" y="130" fill="${R}" font-size="28" font-weight="700" text-anchor="middle" font-family="JetBrains Mono,monospace">✂ DISCONNECTED</text></svg>`+E('div','pop',1.8,`<div class="card" style="border-color:${G}"><div class="mono" style="color:${G};font-size:28px">DALAL STREET</div><div style="font-size:60px;font-weight:800">🇮🇳 DOMESTIC CONTROL</div></div>`)+E('div','drop',4,`<div style="font-size:92px;font-weight:800;color:${Y};text-shadow:0 0 50px ${Y}88;text-align:center;line-height:1">THIS IS THE BIG PICTURE</div>`)}
+];
+/* state */
+let t=0,playing=false,speed=1,cur=-1,last=performance.now(),audio=null,recorder=null;
+const over={},useOv={};
+const sc=$('sc'),frame=$('frame'),wrap=$('wrap');
+function sceneAt(x){for(let i=S.length-1;i>=0;i--)if(x>=S[i].s)return i;return 0}
+function render(i,lt){
+  cur=i;const o=S[i];
+  const viz=(over[i]&&useOv[i])?`<img class="kb" src="${over[i]}" alt="">`:o.v();
+  sc.innerHTML=o.h+`<div class="viz">${viz}</div>`;
+  sc.querySelectorAll('[data-d]').forEach(e=>e.style.animationDelay=(parseFloat(e.dataset.d)-lt)+'s');
+  sc.style.animation='none';sc.offsetHeight;sc.style.animation='';sc.style.animationDelay=(-lt)+'s';
+  capSet(o,lt);bgSet(i,lt);K=sceneK(i);sndCue(i,lt);
+  setRate();
+  $('info').textContent=`Scene ${i+1} / ${S.length} · ${o.d}s · ${t.toFixed(1)}s`;
+}
+/* wrap viz area: make first non-head children a flex column */
+var K=1,bgImg={},bri={},blr={},hfg={};
+const NM=['RELIANCE','HDFCBANK','INFY','TCS','ICICIBANK','SBIN','ITC','LT'];
+const hlr=(h,hl,d0)=>{[].concat(hl).forEach((q,i)=>{h=h.replace(q,`<mark class="a hlr" data-d="${d0+i*1.2}">${q}</mark>`)});return h};
+function pg(o,w,fs){let b;
+ if(o.k==='t'){let r='';for(let j=0;j<60;j++)r+=`${NM[j%8].padEnd(10)} ${(1000+(j*173)%2400).toFixed(2).padStart(8)} ${j%3?'▼':'▲'} ${(1+j%7*.4).toFixed(1)}%\n`;b=`<div class="cols" style="-webkit-mask:none;mask:none;background:none;overflow:hidden"><div class="tk">${r}${r}</div></div>`}
+ else b='<div class="ph"></div><div class="cols"></div>';
+ return `<div class="pg ${o.k}" style="--w:${w};--fs:${fs}"><div class="mast">${o.m}</div><div class="dt">${o.dt||''}</div><div class="hd">${hlr(o.h,o.hl,1)}</div>${b}</div>`}
+const bgHTML=sp=>`<div class="pgw">${sp.pg.map(o=>pg(o,sp.pg.length>1?'700px':'1250px',sp.pg.length>1?'84px':'132px')).join('')}</div>`;
+const p=(k,m,h,hl,dt)=>({k,m,h,hl,dt});
+const BG=[
+{tint:'#b91c1c',pg:[p('p','SENSEX LIVE · EMERGENCY','MARKET PANIC: SENSEX IN FREE-FALL','FREE-FALL','BREAKING NEWS')]},
+{tint:'#92400e',pg:[p('p','THE TIMES OF INDIA','INDIA TESTS NUCLEAR DEVICE','INDIA TESTS NUCLEAR DEVICE','Wednesday, May 13, 1998'),p('p','THE WALL STREET JOURNAL','LEHMAN FILES FOR BANKRUPTCY','LEHMAN FILES FOR BANKRUPTCY','Monday, September 15, 2008')]},
+{tint:'#92400e',pg:[p('p','THE HINDU','POKHRAN NUCLEAR TEST — US IMPOSES SANCTIONS','US IMPOSES SANCTIONS','Thursday, May 14, 1998')]},
+{tint:'#9f1239',pg:[p('p','THE WALL STREET JOURNAL','LEHMAN BROTHERS FILES FOR BANKRUPTCY','LEHMAN BROTHERS','Monday, September 15, 2008')]},
+{tint:'#1e3a8a',pg:[p('p','NYSE · FII DESK','FII TERMINAL: 50% SHARES · 70% VOLUME','70% VOLUME','INSTITUTIONAL FLOW')]},
+{tint:'#b91c1c',pg:[p('p','MARKET BLOODBATH','SENSEX BLOODBATH: FOREIGN CAPITAL FLEES','FOREIGN CAPITAL FLEES','RED ALERT')]},
+{tint:'#b45309',pg:[p('p','THE ECONOMIC TIMES','SENSEX HITS 86,159 — INDIA AT 7% GDP','86,159','DEC 2025')]},
+{tint:'#334155',pg:[p('p','THE ECONOMIC TIMES','UNION BUDGET HIKES CAPITAL GAINS TAX','CAPITAL GAINS TAX','Wednesday, July 24, 2024'),p('d','SEBI · OFFICIAL CIRCULAR','SEBI TIGHTENS UBO NORMS — MAURITIUS & CAYMAN ISLANDS',['MAURITIUS','CAYMAN ISLANDS'],'Beneficial Ownership Disclosure')]},
+{tint:'#b91c1c',pg:[p('p','FINANCIAL TIMES · BEIJING','CHINA BAZOOKA STIMULUS','BAZOOKA STIMULUS','Wednesday, September 25, 2024')]},
+{tint:'#b91c1c',pg:[p('p','FII SELL-OFF · ORDER BOOK','FIIs DUMP ₹1.6 LAKH CRORE — RECORD SELL-OFF','RECORD SELL-OFF','LIVE')]},
+{tint:'#7f1d1d',pg:[p('p','MARKET WATCH','CRASH FEAR: IS 50,000 NEXT?','50,000 NEXT?','ANALYSTS WARN')]},
+{tint:'#047857',pg:[p('p','THE ECONOMIC TIMES · AMFI','INDIA RETAIL INVESTOR BOOM: 18.5 CR DEMAT','RETAIL INVESTOR BOOM','AMFI DATA')]},
+{tint:'#047857',pg:[p('p','AMFI · SIP DATA','SIP INFLOWS HIT RECORD ₹25,322 CRORE','RECORD','MONTHLY')]},
+{tint:'#047857',pg:[p('p','DALAL STREET · BSE','CHANDIGARH · LUCKNOW · INDORE · SURAT: TIER-2 INDIA INVESTS','TIER-2 INDIA INVESTS','RETAIL INDIA')]},
+{tint:'#b91c1c',pg:[p('n','REUTERS · HONG KONG','HANG SENG PLUNGES 17% — CHINA STIMULUS DISAPPOINTS','CHINA STIMULUS DISAPPOINTS','HONG KONG, OCTOBER 2024')]},
+{tint:'#b45309',pg:[p('p','F&O DESK','SHORT SQUEEZE: DERIVATIVES STOP-LOSS HIT','SHORT SQUEEZE','FORCED COVERING')]},
+{tint:'#047857',pg:[p('p','BUSINESS STANDARD','SENSEX CROSSES 84,000','84,000','RECORD RALLY')]},
+{tint:'#334155',pg:[p('p','DALAL STREET · BSE','INDIA TAKES CONTROL','INDIA TAKES CONTROL','BSE TOWER'),p('p','WALL STREET','MONOPOLY ENDS','MONOPOLY ENDS','NEW YORK')]}];
+function ad(r,lt){r.querySelectorAll('[data-d]').forEach(e=>e.style.animationDelay=(parseFloat(e.dataset.d)-lt)+'s')}
+function bgApply(){const i=cur,b=$('bgl');b.style.setProperty('--br',dB(i));b.style.setProperty('--bl',(blr[i]??0)+'px');sc.style.visibility=hfg[i]?'hidden':''}
+function bgSet(i,lt){const b=$('bgl');
+ b.innerHTML=`<div class="bgin"><div class="kbw" style="animation-delay:${-lt}s">${bgImg[i]?`<img src="${bgImg[i]}" alt="" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.15) saturate(.7) sepia(.3)">`:bgHTML(BG[i])}</div></div><div class="tint" style="background:${BG[i].tint}"></div>`;
+ ad(b,lt);bgApply()}
+function capSet(o,lt){const w=o.c.split(' '),sp=(o.d*.86-.4)/w.length;$('cap').innerHTML=w.map((x,i)=>`<span class="a bnc" data-d="${(.3+i*sp).toFixed(2)}">${x}</span>`).join(' ');ad($('cap'),lt)}
+function setRate(){document.getAnimations().forEach(a=>{try{a.updatePlaybackRate(speed/K)}catch(e){}})}
+function odos(lt){
+  sc.querySelectorAll('.odo').forEach(e=>{
+    const f=+e.dataset.f,to=+e.dataset.t,s=+e.dataset.s,u=+e.dataset.u,n=+e.dataset.n;
+    let p=Math.min(1,Math.max(0,(lt-s)/u));p=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    const v=f+(to-f)*p;
+    e.textContent=e.dataset.p+v.toLocaleString('en-IN',{minimumFractionDigits:n,maximumFractionDigits:n})+e.dataset.x;
+  });
+}
+function seek(x,force){
+  t=Math.max(0,Math.min(TOTAL,x));
+  if(audio)try{audio.currentTime=t2a(t)}catch(e){}
+  render(sceneAt(t),t-S[sceneAt(t)].s);
+}
+function tick(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){
+    if(audio&&!audio.paused)t=a2t(audio.currentTime);else t+=dt*speed;
+    if(t>=TOTAL){t=TOTAL;setPlay(false);if(recorder&&recorder.state==='recording')recorder.stop()}
+    const i=sceneAt(t);if(i!==cur)render(i,t-S[i].s);
+  }
+  const i=sceneAt(t);odos(t-S[i].s);sndTick();
+  [...$('seg').children].forEach((c,j)=>{c.firstChild.style.width=Math.max(0,Math.min(1,(t-S[j].s)/S[j].d))*100+'%'});
+  const m=Math.floor(t/60),s=Math.floor(t%60);$('tc').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  if(document.activeElement!==$('scr'))$('scr').value=t;
+  if(playing)$('info').textContent=`Scene ${i+1} / ${S.length} · ${t.toFixed(1)}s`;
+  requestAnimationFrame(tick);
+}
+function setPlay(p){
+  playing=p;if(p){AU();ac.resume()}frame.classList.toggle('paused',!p);$('bp').textContent=p?'❚❚ Pause':'▶ Play';
+  if(audio){p?(audio.currentTime=t2a(t),audio.playbackRate=speed,audio.play().catch(()=>{})):audio.pause()}
+  document.querySelectorAll('#frame *').length;
+}
+frame.classList.add('paused');
+/* layout / scale */
+function fit(){
+  const a=$('area'),w=a.clientWidth-24,h=a.clientHeight-24,s=Math.min(w/1080,h/1920);
+  wrap.style.width=1080*s+'px';wrap.style.height=1920*s+'px';frame.style.transform=`scale(${s})`;
+}
+addEventListener('resize',fit);
+/* controls */
+$('bp').onclick=()=>{if(syncing){markNext();return}if(t>=TOTAL)seek(0);setPlay(!playing)};
+$('br').onclick=()=>{seek(0);setPlay(true)};
+$('scr').oninput=e=>{seek(+e.target.value)};
+$('spd').oninput=e=>{speed=+e.target.value;$('spv').textContent=speed.toFixed(2)+'x';if(audio)audio.playbackRate=speed;setRate()};
+$('aud').onchange=e=>{const f=e.target.files[0];if(!f)return;autoSync(f);if(audio)audio.pause();audio=new Audio(URL.createObjectURL(f));audio.playbackRate=speed;K=1;audio.onloadedmetadata=()=>{K=audio.duration/TOTAL;$('an').textContent='Loaded: '+f.name+' ('+audio.duration.toFixed(1)+'s) — timeline auto-fit ×'+K.toFixed(3);setRate();seek(t)};if(playing){audio.currentTime=t2a(t);audio.play().catch(()=>{})}};
+const ssel=$('ssel');S.forEach((o,i)=>ssel.add(new Option(`Scene ${i+1} · ${o.s}–${o.s+o.d}s`,i)));
+ssel.onchange=()=>{const i=+ssel.value;seek(S[i].s);refreshImg()};
+function refreshImg(){const i=+ssel.value;$('bri').value=dB(i);$('blr').value=blr[i]??0;$('hfg').classList.toggle('on',!!hfg[i]);$('imn').textContent=over[i]?(useOv[i]?'Showing YOUR image (pan/zoom).':'Image saved — showing animated SVG.'):'Animated SVG is shown. Uploaded images get a slow pan/zoom.';$('tog').classList.toggle('on',!!useOv[i])}
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=+ssel.value;over[i]=URL.createObjectURL(f);useOv[i]=true;refreshImg();seek(S[i].s)};
+$('tog').onclick=()=>{const i=+ssel.value;if(!over[i])return;useOv[i]=!useOv[i];refreshImg();seek(S[i].s)};
+$('clr').onclick=()=>{const i=+ssel.value;delete over[i];delete useOv[i];refreshImg();seek(S[i].s)};
+$('bcap').onclick=e=>{const b=e.target;b.classList.toggle('on');const on=b.classList.contains('on');b.textContent='Captions: '+(on?'ON':'OFF');$('cap').style.display=on?'':'none'};
+const cin=on=>{document.body.classList.toggle('cinema',on);setTimeout(fit,30)};
+$('bc').onclick=()=>cin(true);
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H'||e.key==='Escape')cin(!document.body.classList.contains('cinema')&&e.key!=='Escape');if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();$('bp').click()}});
+$('brec').onclick=async()=>{
+  if(recorder&&recorder.state==='recording'){recorder.stop();return}
+  try{
+    const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true,preferCurrentTab:true});
+    const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+    const ch=[];recorder=mime?new MediaRecorder(st,{mimeType:mime}):new MediaRecorder(st);
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size>0)ch.push(e.data)};
+    recorder.onstop=()=>{
+      st.getTracks().forEach(x=>x.stop());
+      cin(false);
+      if(!ch.length){$('rn').textContent='0 bytes recorded — poori 117s video chalne do, phir Stop dabao!';recorder=null;$('brec').textContent='● Record screen (this tab)';return}
+      const blob=new Blob(ch,{type:'video/webm'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download='EP01_The_Big_Picture.webm';document.body.appendChild(a);a.click();
+      $('rn').innerHTML='<a href="'+url+'" download="EP01_The_Big_Picture.webm" style="display:block;margin-top:8px;padding:10px;background:#10B981;color:#050811;font-weight:800;border-radius:8px;text-align:center;text-decoration:none">⬇ SAVE RECORDED VIDEO ('+(blob.size/1048576).toFixed(1)+' MB .webm)</a>';
+      recorder=null;$('brec').textContent='● Record screen (this tab)';
+    };
+    st.getVideoTracks()[0].onended=()=>{if(recorder&&recorder.state==='recording')recorder.stop()};
+    $('brec').textContent='■ Stop & save';$('rn').textContent='RECORDING LIVE! Poori 117s video khatam hone do, yeh apne aap save karega.';cin(true);setTimeout(()=>{seek(0);setPlay(true)},600);
+  }catch(err){$('rn').textContent='Recording error: '+(err&&err.message?err.message:'Blocked — use Win+Alt+R in Cinema Mode.')}
+};
+const sel=()=>{const i=+ssel.value;if(cur!==i)seek(S[i].s);return i};
+$('bgu').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=+ssel.value;bgImg[i]=URL.createObjectURL(f);seek(S[i].s)};
+$('bri').oninput=e=>{bri[sel()]=+e.target.value;bgApply()};
+$('blr').oninput=e=>{blr[sel()]=+e.target.value;bgApply()};
+$('hfg').onclick=()=>{const i=sel();hfg[i]=!hfg[i];refreshImg();bgApply()};
+$('bgc').onclick=()=>{const i=+ssel.value;delete bgImg[i];delete bri[i];delete blr[i];delete hfg[i];refreshImg();seek(S[i].s)};
+
+const TORN=(()=>{let a=[],r=n=>((n*9301+49297)%233280)/233280;for(let i=0;i<=20;i++)a.push(`${i*5}% ${r(i)*1.2}%`);for(let i=1;i<=20;i++)a.push(`${100-r(i+30)*1.2}% ${i*5}%`);for(let i=19;i>=0;i--)a.push(`${i*5}% ${100-r(i+60)*1.2}%`);for(let i=19;i>0;i--)a.push(`${r(i+90)*1.2}% ${i*5}%`);return `polygon(${a.join(',')})`})();
+const BTX='Foreign portfolio investors turned net sellers for the third straight session, dealers said, as the benchmark gave up early gains in afternoon trade. Analysts cautioned that volatility could persist until fresh triggers emerge from the central bank and the corporate earnings season. Domestic institutions, led by mutual funds, absorbed a large part of the selling, cushioning the fall in the broader market. Brokerages revised their targets while the rupee held steady against the dollar amid cautious sentiment across Asian markets. ';
+function pg(o,w,fs){return `<div class="pg ${o.k}" style="--w:${w};--fs:${fs};clip-path:${TORN}"><div class="mast">${o.m}</div><div class="dt">${o.dt||''}</div><div class="hd">${hlr(o.h,o.hl,1)}</div><div class="bt">${BTX.repeat(8)}</div></div>`}
+const AS={},AF={cover:'asset_00_cover_wallstreet_vs_shield.jpg',poko:'images.jpg',fii:'images (1).jpg',chart:'KoshaCapital_SENSEX_1Y_2026-12-01.png'};
+const ASM={0:'cover',17:'cover',2:'poko',9:'fii',6:'chart',10:'chart',16:'chart'};
+const CAM={6:['auto 150%','auto 175%','6% 28%','22% 36%'],10:['auto 190%','auto 220%','66% 92%','76% 96%'],16:['auto 170%','auto 270%','92% 40%','100% 6%'],9:['100% auto','100% auto','50% 0%','50% 100%']};
+const hasA=i=>bgImg[i]||(ASM[i]&&AS[ASM[i]]);
+const dB=i=>hasA(i)?.62:.42;
+function bgApply(){const i=cur,b=$('bgl');b.style.setProperty('--br',bri[i]??dB(i));b.style.setProperty('--bl',(blr[i]??0)+'px');sc.style.visibility=hfg[i]?'hidden':''}
+function bgSet(i,lt){const b=$('bgl'),d=S[i].d,k=ASM[i];let inner;
+ const kb=x=>`<div class="kbw" style="animation-delay:${-lt}s">${x}</div>`;
+ if(bgImg[i])inner=kb(`<img src="${bgImg[i]}" alt="" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.15) saturate(.8) sepia(.2)">`);
+ else if(k&&AS[k]){const c=CAM[i];inner=(k==='cover'||k==='poko')?kb(`<img src="${AS[k]}" alt="" style="width:100%;height:100%;object-fit:cover">`):`<div class="cam" style="background-image:url('${AS[k]}');--z0:${c[0]};--z1:${c[1]};--p0:${c[2]};--p1:${c[3]};animation:cam ${d}s ease-in-out both;animation-delay:${-lt}s"></div>`}
+ else inner=kb(bgHTML(BG[i]));
+ b.innerHTML=`<div class="bgin">${inner}</div><div class="tint" style="background:${BG[i].tint};opacity:${hasA(i)?.15:.6}"></div>`;
+ ad(b,lt);bgApply()}
+function capSet(o,lt){const w=o.c.split(' '),sp=(o.d*.88-.3)/w.length;$('cap').innerHTML=w.map((x,i)=>`<span class="a act" data-d="${(.3+i*sp).toFixed(2)}" style="--du:${sp.toFixed(2)}s">${x}</span>`).join(' ');ad($('cap'),lt)}
+/* sound */
+var ac=null,mg,dg,lp,nb=0,snd=true,vol=.6,cues=[];
+function AU(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=vol;mg.connect(ac.destination);dg=ac.createGain();dg.gain.value=0;lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=160;[[46,'sine',1],[46.7,'sawtooth',.35],[92.3,'triangle',.2]].forEach(([f,ty,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(lp);o.start()});lp.connect(dg);dg.connect(mg)}
+function env(g,a,pk,dur,t0){g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(pk,t0+a);g.gain.exponentialRampToValueAtTime(.0001,t0+dur)}
+function noise(len,type,f0,f1,pk,att){if(!ac||!snd)return;const n=ac.currentTime,b=ac.createBuffer(1,Math.ceil(ac.sampleRate*(len+.05)),ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type=type;f.frequency.setValueAtTime(f0,n);f.frequency.exponentialRampToValueAtTime(f1,n+len);env(g,att,pk,len,n);s.connect(f);f.connect(g);g.connect(mg);s.start(n)}
+function tone(f0,f1,pk,dur){if(!ac||!snd)return;const n=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+dur*.6);env(g,.01,pk,dur,n);o.connect(g);g.connect(mg);o.start(n);o.stop(n+dur+.1)}
+const boom=()=>{tone(95,32,1,1.4);noise(.5,'lowpass',500,100,.4,.01)},whoosh=()=>noise(.6,'bandpass',300,3200,.35,.25),tickS=()=>noise(.012,'highpass',2500,2600,.7,.002),thump=v=>tone(62,38,v*.8,.22);
+const CUE={0:[1.6],3:[1.5],9:[4.6],14:[4.5],16:[5.5]};
+function sndCue(i,lt){cues.forEach(clearTimeout);cues=[];if(!ac||!playing||!snd)return;whoosh();tickS();(CUE[i]||[]).forEach(c=>{if(c>lt)cues.push(setTimeout(boom,(c-lt)/(speed/K)*1000))})}
+function sndTick(){if(!ac)return;const on=playing&&snd,pr=Math.min(1,Math.max(0,(t-84)/23));dg.gain.setTargetAtTime(on?.1+.22*pr:0,ac.currentTime,.3);lp.frequency.setTargetAtTime(150+500*pr,ac.currentTime,.3);if(on&&ac.currentTime>=nb){thump(.9);setTimeout(()=>thump(.5),230);nb=ac.currentTime+1.25-.6*pr}}
+$('seg').innerHTML=S.map(o=>`<div class="sg" style="flex:${o.d}"><i></i></div>`).join('');
+function useFiles(fl){[...fl].forEach(f=>{for(const k in AF)if(f.name.toLowerCase()===AF[k].toLowerCase())AS[k]=URL.createObjectURL(f)});$('fn').textContent=Object.keys(AS).length+'/4 assets mapped: '+Object.keys(AS).join(', ');seek(t)}
+let _ck='';function chk(){const h=Object.keys(AF).map(k=>{const ok=!!AS[k];return `<div class="mono" style="color:${ok?'#10B981':'#EF4444'};font-size:12px;word-break:break-all">${ok?'✓ Loaded':'✗ Missing'} — ${AF[k]}</div>`}).join('');if(h!==_ck){_ck=h;$('chk').innerHTML=h}}
+$('fld').onchange=e=>{useFiles(e.target.files);chk()};chk();setInterval(chk,600);
+
+$('snd').onclick=e=>{snd=!snd;e.target.classList.toggle('on',snd);e.target.textContent='Cinema Sound: '+(snd?'ON':'OFF')};
+$('vol').oninput=e=>{vol=+e.target.value;if(mg)mg.gain.value=vol};
+for(const k in AF){const im=new Image();im.onload=()=>{AS[k]='./assets/'+encodeURI(AF[k]);$('fn').textContent=Object.keys(AS).length+'/4 assets mapped from ./assets/';seek(t)};im.src='./assets/'+encodeURI(AF[k])}
+var MK=null,syncing=false,syncIdx=0;
+try{const sv=JSON.parse(localStorage.getItem('tbp_marks')||'null');if(Array.isArray(sv)&&sv.length===18)MK=sv}catch(e){}
+function bnd(){const D=audio&&audio.duration?audio.duration:TOTAL,b=[];let p=0;for(let i=0;i<18;i++){if(MK&&MK[i]!=null){b[i]=MK[i];p=i}else{const m=b[p]!=null?b[p]:0;b[i]=m+(S[i].s-S[p].s)/(TOTAL-S[p].s)*(D-m)}}b.push(D);return b}
+function a2t(a){if(syncing){const kd=audio.duration/TOTAL;return S[syncIdx].s+Math.min((a-MK[syncIdx])/kd,S[syncIdx].d-.01)}const b=bnd();let i=17;while(i>0&&a<b[i])i--;return S[i].s+(a-b[i])/(b[i+1]-b[i])*S[i].d}
+function t2a(x){const b=bnd(),i=sceneAt(x);return b[i]+(x-S[i].s)/S[i].d*(b[i+1]-b[i])}
+function sceneK(i){const b=bnd();return(b[i+1]-b[i])/S[i].d}
+const ssSet=m=>$('ss').textContent=m;
+function startSync(){if(!audio||!audio.duration){ssSet('Pehle voiceover upload karo.');return}syncing=true;MK=[0];syncIdx=0;seek(0);setPlay(true);ssSet('Scene 1/18 chal raha hai — jaise hi agli scene ki line shuru ho, N / Space dabao.');audio.onended=endSync}
+function endSync(){if(!syncing)return;syncing=false;MK=bnd().slice(0,18);try{localStorage.setItem('tbp_marks',JSON.stringify(MK))}catch(e){}setPlay(false);seek(0);ssSet('Sync saved ✓ — ab Play dabao, har scene tumhari awaaz se aligned hai.')}
+function markNext(){if(!syncing)return;if(syncIdx>=17){endSync();return}const a=audio.currentTime;if(a<=MK[syncIdx]+.4)return;MK[++syncIdx]=a;ssSet('Scene '+(syncIdx+1)+'/18 · mark @ '+a.toFixed(2)+'s'+(syncIdx==17?' — last scene; voiceover khatam hone do ya N dabao.':''))}
+$('sy').onclick=startSync;$('sn').onclick=markNext;
+$('sr').onclick=()=>{syncing=false;MK=null;try{localStorage.removeItem('tbp_marks')}catch(e){}ssSet('Reset ho gaya — uniform auto-fit wapas.');setRate();seek(t)};
+addEventListener('keydown',e=>{if((e.key==='n'||e.key==='N')&&syncing)markNext()});
+async function autoSync(f){
+ MK=null;syncing=false;ssSet('Auto-sync: voiceover analyze ho raha hai…');
+ try{
+  const cx=new (window.AudioContext||window.webkitAudioContext)();
+  const buf=await cx.decodeAudioData(await f.arrayBuffer());cx.close();
+  const d=buf.getChannelData(0),w=Math.floor(buf.sampleRate*.02),n=Math.floor(d.length/w),r=new Float32Array(n);
+  for(let i=0;i<n;i++){let q=0;for(let j=0;j<w;j++){const v=d[i*w+j];q+=v*v}r[i]=Math.sqrt(q/w)}
+  const sr=[...r].sort((a,b)=>a-b),thr=Math.max(sr[Math.floor(n*.2)]*2,sr[n-1]*.03);
+  let i0=0,i1=n-1;while(i0<n&&r[i0]<thr)i0++;while(i1>0&&r[i1]<thr)i1--;
+  const s0=i0*.02,s1=i1*.02,cands=[];let st=-1;
+  for(let i=0;i<=n;i++){const q=i<n&&r[i]<thr;if(q&&st<0)st=i;if(!q&&st>=0){const len=(i-st)*.02;if(len>=.18)cands.push({t:i*.02-.05,len});st=-1}}
+  const W=S.map(o=>o.c.split(' ').length),tot=W.reduce((a,b)=>a+b,0),e=[0];let cu=0;
+  for(let i=1;i<18;i++){cu+=W[i-1];e[i]=s0+(s1-s0)*cu/tot;cands.push({t:e[i],len:0})}
+  cands.sort((a,b)=>a.t-b.t);
+  const C=cands.length,INF=1e9,back=[];let prev=null;
+  for(let i=1;i<=17;i++){const cur=new Array(C).fill(INF),bk=new Array(C).fill(-1);
+   for(let k=0;k<C;k++){const c=cands[k],cost=Math.abs(c.t-e[i])-3*Math.min(c.len,.8);
+    if(i==1){if(c.t>=2.5)cur[k]=cost}else{let best=INF,bj=-1;for(let j=0;j<k;j++)if(prev[j]<best&&cands[j].t+2.5<=c.t){best=prev[j];bj=j}if(bj>=0){cur[k]=best+cost;bk[k]=bj}}}
+   back.push(bk);prev=cur}
+  let k=0;for(let j=1;j<C;j++)if(prev[j]<prev[k])k=j;
+  if(prev[k]>=INF)throw 0;
+  const m=[];for(let i=17;i>=1;i--){m[i]=cands[k].t;k=back[i-1][k]}
+  MK=[0].concat(m.slice(1));
+  setRate();seek(t);
+  ssSet('Auto-sync ✓ — voiceover ke pauses se saare 18 scenes apne aap align ho gaye. Seedha Play dabao.');
+ }catch(err){MK=null;ssSet('Auto-sync nahi ho paya (audio decode fail) — uniform fit chalega; chaho to Sync Mode use karo.')}
+}
+/* particles */
+$('ptcs').innerHTML=Array.from({length:22},(_,i)=>{const c=[G,Y,'#fff'][i%3],z=3+(i*7)%6;return `<div class="ptc" style="left:${(i*47)%1080}px;width:${z}px;height:${z}px;background:${c};box-shadow:0 0 12px ${c};animation-duration:${7+(i*3)%9}s;animation-delay:-${(i*5)%11}s"></div>`}).join('');
+if(location.protocol.startsWith('http')){
+  fetch('./assets/multi-speaker.mp3').then(r=>r.ok?r.blob():null).then(b=>{
+    if(!b)return;
+    const f=new File([b],'multi-speaker.mp3',{type:'audio/mpeg'});
+    autoSync(f);
+    audio=new Audio(URL.createObjectURL(b));
+    audio.playbackRate=speed;K=1;
+    audio.onloadedmetadata=()=>{K=audio.duration/TOTAL;$('an').textContent='Auto-loaded: multi-speaker.mp3 ('+audio.duration.toFixed(1)+'s) — timeline auto-fit ×'+K.toFixed(3);setRate();seek(t)};
+  }).catch(()=>{});
+}
+fit();seek(0);requestAnimationFrame(tick);
+</script>
+</body></html>
